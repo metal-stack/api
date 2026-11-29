@@ -5,43 +5,58 @@
 package adminv2connect
 
 import (
-	connect "connectrpc.com/connect"
+	connect "connectrpc.com/connect/v2"
 	context "context"
-	errors "errors"
 	v2 "github.com/metal-stack/api/go/metalstack/admin/v2"
-	http "net/http"
-	strings "strings"
+	sync "sync"
 )
-
-// This is a compile-time assertion to ensure that this generated file and the connect package are
-// compatible. If you get a compiler error that this constant is not defined, this code was
-// generated with a version of connect newer than the one compiled into your binary. You can fix the
-// problem by either regenerating this code with an older version of connect or updating the connect
-// version compiled into your binary.
-const _ = connect.IsAtLeastVersion1_13_0
 
 const (
 	// HousekeepingServiceName is the fully-qualified name of the HousekeepingService service.
 	HousekeepingServiceName = "metalstack.admin.v2.HousekeepingService"
 )
 
-// These constants are the fully-qualified names of the RPCs defined in this package. They're
-// exposed at runtime as Spec.Procedure and as the final two segments of the HTTP route.
+// These constants are the procedure names of the RPCs defined in this package. They're exposed at
+// runtime as Spec.Procedure and as the final two segments of the HTTP route.
 //
 // Note that these are different from the fully-qualified method names used by
 // google.golang.org/protobuf/reflect/protoreflect. To convert from these constants to
 // reflection-formatted method names, remove the leading slash and convert the remaining slash to a
 // period.
 const (
-	// HousekeepingServiceMachineLivelinessProcedure is the fully-qualified name of the
-	// HousekeepingService's MachineLiveliness RPC.
+	// HousekeepingServiceMachineLivelinessProcedure is the procedure name of the HousekeepingService's
+	// MachineLiveliness RPC.
 	HousekeepingServiceMachineLivelinessProcedure = "/metalstack.admin.v2.HousekeepingService/MachineLiveliness"
-	// HousekeepingServiceMachineVPNConnectedProcedure is the fully-qualified name of the
+	// HousekeepingServiceMachineVPNConnectedProcedure is the procedure name of the
 	// HousekeepingService's MachineVPNConnected RPC.
 	HousekeepingServiceMachineVPNConnectedProcedure = "/metalstack.admin.v2.HousekeepingService/MachineVPNConnected"
-	// HousekeepingServiceMachineResurrectProcedure is the fully-qualified name of the
-	// HousekeepingService's MachineResurrect RPC.
+	// HousekeepingServiceMachineResurrectProcedure is the procedure name of the HousekeepingService's
+	// MachineResurrect RPC.
 	HousekeepingServiceMachineResurrectProcedure = "/metalstack.admin.v2.HousekeepingService/MachineResurrect"
+)
+
+var (
+	housekeepingServiceMachineLivelinessSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v2.File_metalstack_admin_v2_housekeeping_proto.Services().ByName("HousekeepingService").Methods().ByName("MachineLiveliness"),
+			Procedure:  HousekeepingServiceMachineLivelinessProcedure,
+		}
+	})
+	housekeepingServiceMachineVPNConnectedSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v2.File_metalstack_admin_v2_housekeeping_proto.Services().ByName("HousekeepingService").Methods().ByName("MachineVPNConnected"),
+			Procedure:  HousekeepingServiceMachineVPNConnectedProcedure,
+		}
+	})
+	housekeepingServiceMachineResurrectSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v2.File_metalstack_admin_v2_housekeeping_proto.Services().ByName("HousekeepingService").Methods().ByName("MachineResurrect"),
+			Procedure:  HousekeepingServiceMachineResurrectProcedure,
+		}
+	})
 )
 
 // HousekeepingServiceClient is a client for the metalstack.admin.v2.HousekeepingService service.
@@ -55,69 +70,9 @@ type HousekeepingServiceClient interface {
 }
 
 // NewHousekeepingServiceClient constructs a client for the metalstack.admin.v2.HousekeepingService
-// service. By default, it uses the Connect protocol with the binary Protobuf Codec, asks for
-// gzipped responses, and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply
-// the connect.WithGRPC() or connect.WithGRPCWeb() options.
-//
-// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
-// http://api.acme.com or https://acme.com/grpc).
-func NewHousekeepingServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) HousekeepingServiceClient {
-	baseURL = strings.TrimRight(baseURL, "/")
-	housekeepingServiceMethods := v2.File_metalstack_admin_v2_housekeeping_proto.Services().ByName("HousekeepingService").Methods()
-	return &housekeepingServiceClient{
-		machineLiveliness: connect.NewClient[v2.HousekeepingServiceMachineLivelinessRequest, v2.HousekeepingServiceMachineLivelinessResponse](
-			httpClient,
-			baseURL+HousekeepingServiceMachineLivelinessProcedure,
-			connect.WithSchema(housekeepingServiceMethods.ByName("MachineLiveliness")),
-			connect.WithClientOptions(opts...),
-		),
-		machineVPNConnected: connect.NewClient[v2.HousekeepingServiceMachineVPNConnectedRequest, v2.HousekeepingServiceMachineVPNConnectedResponse](
-			httpClient,
-			baseURL+HousekeepingServiceMachineVPNConnectedProcedure,
-			connect.WithSchema(housekeepingServiceMethods.ByName("MachineVPNConnected")),
-			connect.WithClientOptions(opts...),
-		),
-		machineResurrect: connect.NewClient[v2.HousekeepingServiceMachineResurrectRequest, v2.HousekeepingServiceMachineResurrectResponse](
-			httpClient,
-			baseURL+HousekeepingServiceMachineResurrectProcedure,
-			connect.WithSchema(housekeepingServiceMethods.ByName("MachineResurrect")),
-			connect.WithClientOptions(opts...),
-		),
-	}
-}
-
-// housekeepingServiceClient implements HousekeepingServiceClient.
-type housekeepingServiceClient struct {
-	machineLiveliness   *connect.Client[v2.HousekeepingServiceMachineLivelinessRequest, v2.HousekeepingServiceMachineLivelinessResponse]
-	machineVPNConnected *connect.Client[v2.HousekeepingServiceMachineVPNConnectedRequest, v2.HousekeepingServiceMachineVPNConnectedResponse]
-	machineResurrect    *connect.Client[v2.HousekeepingServiceMachineResurrectRequest, v2.HousekeepingServiceMachineResurrectResponse]
-}
-
-// MachineLiveliness calls metalstack.admin.v2.HousekeepingService.MachineLiveliness.
-func (c *housekeepingServiceClient) MachineLiveliness(ctx context.Context, req *v2.HousekeepingServiceMachineLivelinessRequest) (*v2.HousekeepingServiceMachineLivelinessResponse, error) {
-	response, err := c.machineLiveliness.CallUnary(ctx, connect.NewRequest(req))
-	if response != nil {
-		return response.Msg, err
-	}
-	return nil, err
-}
-
-// MachineVPNConnected calls metalstack.admin.v2.HousekeepingService.MachineVPNConnected.
-func (c *housekeepingServiceClient) MachineVPNConnected(ctx context.Context, req *v2.HousekeepingServiceMachineVPNConnectedRequest) (*v2.HousekeepingServiceMachineVPNConnectedResponse, error) {
-	response, err := c.machineVPNConnected.CallUnary(ctx, connect.NewRequest(req))
-	if response != nil {
-		return response.Msg, err
-	}
-	return nil, err
-}
-
-// MachineResurrect calls metalstack.admin.v2.HousekeepingService.MachineResurrect.
-func (c *housekeepingServiceClient) MachineResurrect(ctx context.Context, req *v2.HousekeepingServiceMachineResurrectRequest) (*v2.HousekeepingServiceMachineResurrectResponse, error) {
-	response, err := c.machineResurrect.CallUnary(ctx, connect.NewRequest(req))
-	if response != nil {
-		return response.Msg, err
-	}
-	return nil, err
+// service. Multiple service clients may share a single connect.Client.
+func NewHousekeepingServiceClient(client *connect.Client) HousekeepingServiceClient {
+	return &housekeepingServiceClient{client: client}
 }
 
 // HousekeepingServiceHandler is an implementation of the metalstack.admin.v2.HousekeepingService
@@ -131,56 +86,94 @@ type HousekeepingServiceHandler interface {
 	MachineResurrect(context.Context, *v2.HousekeepingServiceMachineResurrectRequest) (*v2.HousekeepingServiceMachineResurrectResponse, error)
 }
 
-// NewHousekeepingServiceHandler builds an HTTP handler from the service implementation. It returns
-// the path on which to mount the handler and the handler itself.
-//
-// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
-// and JSON codecs. They also support gzip compression.
-func NewHousekeepingServiceHandler(svc HousekeepingServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
-	housekeepingServiceMethods := v2.File_metalstack_admin_v2_housekeeping_proto.Services().ByName("HousekeepingService").Methods()
-	housekeepingServiceMachineLivelinessHandler := connect.NewUnaryHandlerSimple(
-		HousekeepingServiceMachineLivelinessProcedure,
-		svc.MachineLiveliness,
-		connect.WithSchema(housekeepingServiceMethods.ByName("MachineLiveliness")),
-		connect.WithHandlerOptions(opts...),
+// RegisterHousekeepingServiceHandler registers svc as the metalstack.admin.v2.HousekeepingService
+// implementation on server.
+func RegisterHousekeepingServiceHandler(server *connect.Server, svc HousekeepingServiceHandler) {
+	adapter := housekeepingServiceHandler{svc: svc}
+	server.Register(
+		connect.Method{Spec: housekeepingServiceMachineLivelinessSpec(), Handler: adapter.machineLiveliness},
+		connect.Method{Spec: housekeepingServiceMachineVPNConnectedSpec(), Handler: adapter.machineVPNConnected},
+		connect.Method{Spec: housekeepingServiceMachineResurrectSpec(), Handler: adapter.machineResurrect},
 	)
-	housekeepingServiceMachineVPNConnectedHandler := connect.NewUnaryHandlerSimple(
-		HousekeepingServiceMachineVPNConnectedProcedure,
-		svc.MachineVPNConnected,
-		connect.WithSchema(housekeepingServiceMethods.ByName("MachineVPNConnected")),
-		connect.WithHandlerOptions(opts...),
-	)
-	housekeepingServiceMachineResurrectHandler := connect.NewUnaryHandlerSimple(
-		HousekeepingServiceMachineResurrectProcedure,
-		svc.MachineResurrect,
-		connect.WithSchema(housekeepingServiceMethods.ByName("MachineResurrect")),
-		connect.WithHandlerOptions(opts...),
-	)
-	return "/metalstack.admin.v2.HousekeepingService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		switch r.URL.Path {
-		case HousekeepingServiceMachineLivelinessProcedure:
-			housekeepingServiceMachineLivelinessHandler.ServeHTTP(w, r)
-		case HousekeepingServiceMachineVPNConnectedProcedure:
-			housekeepingServiceMachineVPNConnectedHandler.ServeHTTP(w, r)
-		case HousekeepingServiceMachineResurrectProcedure:
-			housekeepingServiceMachineResurrectHandler.ServeHTTP(w, r)
-		default:
-			http.NotFound(w, r)
-		}
-	})
 }
 
 // UnimplementedHousekeepingServiceHandler returns CodeUnimplemented from all methods.
 type UnimplementedHousekeepingServiceHandler struct{}
 
 func (UnimplementedHousekeepingServiceHandler) MachineLiveliness(context.Context, *v2.HousekeepingServiceMachineLivelinessRequest) (*v2.HousekeepingServiceMachineLivelinessResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("metalstack.admin.v2.HousekeepingService.MachineLiveliness is not implemented"))
+	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.admin.v2.HousekeepingService.MachineLiveliness is not implemented")
 }
 
 func (UnimplementedHousekeepingServiceHandler) MachineVPNConnected(context.Context, *v2.HousekeepingServiceMachineVPNConnectedRequest) (*v2.HousekeepingServiceMachineVPNConnectedResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("metalstack.admin.v2.HousekeepingService.MachineVPNConnected is not implemented"))
+	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.admin.v2.HousekeepingService.MachineVPNConnected is not implemented")
 }
 
 func (UnimplementedHousekeepingServiceHandler) MachineResurrect(context.Context, *v2.HousekeepingServiceMachineResurrectRequest) (*v2.HousekeepingServiceMachineResurrectResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("metalstack.admin.v2.HousekeepingService.MachineResurrect is not implemented"))
+	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.admin.v2.HousekeepingService.MachineResurrect is not implemented")
+}
+
+type housekeepingServiceClient struct {
+	client *connect.Client
+}
+
+func (c *housekeepingServiceClient) MachineLiveliness(ctx context.Context, req *v2.HousekeepingServiceMachineLivelinessRequest) (*v2.HousekeepingServiceMachineLivelinessResponse, error) {
+	var res v2.HousekeepingServiceMachineLivelinessResponse
+	if err := c.client.CallUnary(ctx, housekeepingServiceMachineLivelinessSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *housekeepingServiceClient) MachineVPNConnected(ctx context.Context, req *v2.HousekeepingServiceMachineVPNConnectedRequest) (*v2.HousekeepingServiceMachineVPNConnectedResponse, error) {
+	var res v2.HousekeepingServiceMachineVPNConnectedResponse
+	if err := c.client.CallUnary(ctx, housekeepingServiceMachineVPNConnectedSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *housekeepingServiceClient) MachineResurrect(ctx context.Context, req *v2.HousekeepingServiceMachineResurrectRequest) (*v2.HousekeepingServiceMachineResurrectResponse, error) {
+	var res v2.HousekeepingServiceMachineResurrectResponse
+	if err := c.client.CallUnary(ctx, housekeepingServiceMachineResurrectSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+type housekeepingServiceHandler struct{ svc HousekeepingServiceHandler }
+
+func (h housekeepingServiceHandler) machineLiveliness(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v2.HousekeepingServiceMachineLivelinessRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.MachineLiveliness(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h housekeepingServiceHandler) machineVPNConnected(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v2.HousekeepingServiceMachineVPNConnectedRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.MachineVPNConnected(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h housekeepingServiceHandler) machineResurrect(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v2.HousekeepingServiceMachineResurrectRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.MachineResurrect(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
 }

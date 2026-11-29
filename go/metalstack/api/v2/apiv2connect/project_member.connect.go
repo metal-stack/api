@@ -5,52 +5,85 @@
 package apiv2connect
 
 import (
-	connect "connectrpc.com/connect"
+	connect "connectrpc.com/connect/v2"
 	context "context"
-	errors "errors"
 	v2 "github.com/metal-stack/api/go/metalstack/api/v2"
-	http "net/http"
-	strings "strings"
+	sync "sync"
 )
-
-// This is a compile-time assertion to ensure that this generated file and the connect package are
-// compatible. If you get a compiler error that this constant is not defined, this code was
-// generated with a version of connect newer than the one compiled into your binary. You can fix the
-// problem by either regenerating this code with an older version of connect or updating the connect
-// version compiled into your binary.
-const _ = connect.IsAtLeastVersion1_13_0
 
 const (
 	// ProjectMemberServiceName is the fully-qualified name of the ProjectMemberService service.
 	ProjectMemberServiceName = "metalstack.api.v2.ProjectMemberService"
 )
 
-// These constants are the fully-qualified names of the RPCs defined in this package. They're
-// exposed at runtime as Spec.Procedure and as the final two segments of the HTTP route.
+// These constants are the procedure names of the RPCs defined in this package. They're exposed at
+// runtime as Spec.Procedure and as the final two segments of the HTTP route.
 //
 // Note that these are different from the fully-qualified method names used by
 // google.golang.org/protobuf/reflect/protoreflect. To convert from these constants to
 // reflection-formatted method names, remove the leading slash and convert the remaining slash to a
 // period.
 const (
-	// ProjectMemberServiceListProcedure is the fully-qualified name of the ProjectMemberService's List
-	// RPC.
+	// ProjectMemberServiceListProcedure is the procedure name of the ProjectMemberService's List RPC.
 	ProjectMemberServiceListProcedure = "/metalstack.api.v2.ProjectMemberService/List"
-	// ProjectMemberServiceGetProcedure is the fully-qualified name of the ProjectMemberService's Get
-	// RPC.
+	// ProjectMemberServiceGetProcedure is the procedure name of the ProjectMemberService's Get RPC.
 	ProjectMemberServiceGetProcedure = "/metalstack.api.v2.ProjectMemberService/Get"
-	// ProjectMemberServiceCreateProcedure is the fully-qualified name of the ProjectMemberService's
-	// Create RPC.
+	// ProjectMemberServiceCreateProcedure is the procedure name of the ProjectMemberService's Create
+	// RPC.
 	ProjectMemberServiceCreateProcedure = "/metalstack.api.v2.ProjectMemberService/Create"
-	// ProjectMemberServiceDeleteProcedure is the fully-qualified name of the ProjectMemberService's
-	// Delete RPC.
+	// ProjectMemberServiceDeleteProcedure is the procedure name of the ProjectMemberService's Delete
+	// RPC.
 	ProjectMemberServiceDeleteProcedure = "/metalstack.api.v2.ProjectMemberService/Delete"
-	// ProjectMemberServiceUpdateProcedure is the fully-qualified name of the ProjectMemberService's
-	// Update RPC.
+	// ProjectMemberServiceUpdateProcedure is the procedure name of the ProjectMemberService's Update
+	// RPC.
 	ProjectMemberServiceUpdateProcedure = "/metalstack.api.v2.ProjectMemberService/Update"
-	// ProjectMemberServiceLeaveProcedure is the fully-qualified name of the ProjectMemberService's
-	// Leave RPC.
+	// ProjectMemberServiceLeaveProcedure is the procedure name of the ProjectMemberService's Leave RPC.
 	ProjectMemberServiceLeaveProcedure = "/metalstack.api.v2.ProjectMemberService/Leave"
+)
+
+var (
+	projectMemberServiceListSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v2.File_metalstack_api_v2_project_member_proto.Services().ByName("ProjectMemberService").Methods().ByName("List"),
+			Procedure:  ProjectMemberServiceListProcedure,
+		}
+	})
+	projectMemberServiceGetSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v2.File_metalstack_api_v2_project_member_proto.Services().ByName("ProjectMemberService").Methods().ByName("Get"),
+			Procedure:  ProjectMemberServiceGetProcedure,
+		}
+	})
+	projectMemberServiceCreateSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v2.File_metalstack_api_v2_project_member_proto.Services().ByName("ProjectMemberService").Methods().ByName("Create"),
+			Procedure:  ProjectMemberServiceCreateProcedure,
+		}
+	})
+	projectMemberServiceDeleteSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v2.File_metalstack_api_v2_project_member_proto.Services().ByName("ProjectMemberService").Methods().ByName("Delete"),
+			Procedure:  ProjectMemberServiceDeleteProcedure,
+		}
+	})
+	projectMemberServiceUpdateSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v2.File_metalstack_api_v2_project_member_proto.Services().ByName("ProjectMemberService").Methods().ByName("Update"),
+			Procedure:  ProjectMemberServiceUpdateProcedure,
+		}
+	})
+	projectMemberServiceLeaveSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v2.File_metalstack_api_v2_project_member_proto.Services().ByName("ProjectMemberService").Methods().ByName("Leave"),
+			Procedure:  ProjectMemberServiceLeaveProcedure,
+		}
+	})
 )
 
 // ProjectMemberServiceClient is a client for the metalstack.api.v2.ProjectMemberService service.
@@ -70,117 +103,9 @@ type ProjectMemberServiceClient interface {
 }
 
 // NewProjectMemberServiceClient constructs a client for the metalstack.api.v2.ProjectMemberService
-// service. By default, it uses the Connect protocol with the binary Protobuf Codec, asks for
-// gzipped responses, and sends uncompressed requests. To use the gRPC or gRPC-Web protocols, supply
-// the connect.WithGRPC() or connect.WithGRPCWeb() options.
-//
-// The URL supplied here should be the base URL for the Connect or gRPC server (for example,
-// http://api.acme.com or https://acme.com/grpc).
-func NewProjectMemberServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...connect.ClientOption) ProjectMemberServiceClient {
-	baseURL = strings.TrimRight(baseURL, "/")
-	projectMemberServiceMethods := v2.File_metalstack_api_v2_project_member_proto.Services().ByName("ProjectMemberService").Methods()
-	return &projectMemberServiceClient{
-		list: connect.NewClient[v2.ProjectMemberServiceListRequest, v2.ProjectMemberServiceListResponse](
-			httpClient,
-			baseURL+ProjectMemberServiceListProcedure,
-			connect.WithSchema(projectMemberServiceMethods.ByName("List")),
-			connect.WithClientOptions(opts...),
-		),
-		get: connect.NewClient[v2.ProjectMemberServiceGetRequest, v2.ProjectMemberServiceGetResponse](
-			httpClient,
-			baseURL+ProjectMemberServiceGetProcedure,
-			connect.WithSchema(projectMemberServiceMethods.ByName("Get")),
-			connect.WithClientOptions(opts...),
-		),
-		create: connect.NewClient[v2.ProjectMemberServiceCreateRequest, v2.ProjectMemberServiceCreateResponse](
-			httpClient,
-			baseURL+ProjectMemberServiceCreateProcedure,
-			connect.WithSchema(projectMemberServiceMethods.ByName("Create")),
-			connect.WithClientOptions(opts...),
-		),
-		delete: connect.NewClient[v2.ProjectMemberServiceDeleteRequest, v2.ProjectMemberServiceDeleteResponse](
-			httpClient,
-			baseURL+ProjectMemberServiceDeleteProcedure,
-			connect.WithSchema(projectMemberServiceMethods.ByName("Delete")),
-			connect.WithClientOptions(opts...),
-		),
-		update: connect.NewClient[v2.ProjectMemberServiceUpdateRequest, v2.ProjectMemberServiceUpdateResponse](
-			httpClient,
-			baseURL+ProjectMemberServiceUpdateProcedure,
-			connect.WithSchema(projectMemberServiceMethods.ByName("Update")),
-			connect.WithClientOptions(opts...),
-		),
-		leave: connect.NewClient[v2.ProjectMemberServiceLeaveRequest, v2.ProjectMemberServiceLeaveResponse](
-			httpClient,
-			baseURL+ProjectMemberServiceLeaveProcedure,
-			connect.WithSchema(projectMemberServiceMethods.ByName("Leave")),
-			connect.WithClientOptions(opts...),
-		),
-	}
-}
-
-// projectMemberServiceClient implements ProjectMemberServiceClient.
-type projectMemberServiceClient struct {
-	list   *connect.Client[v2.ProjectMemberServiceListRequest, v2.ProjectMemberServiceListResponse]
-	get    *connect.Client[v2.ProjectMemberServiceGetRequest, v2.ProjectMemberServiceGetResponse]
-	create *connect.Client[v2.ProjectMemberServiceCreateRequest, v2.ProjectMemberServiceCreateResponse]
-	delete *connect.Client[v2.ProjectMemberServiceDeleteRequest, v2.ProjectMemberServiceDeleteResponse]
-	update *connect.Client[v2.ProjectMemberServiceUpdateRequest, v2.ProjectMemberServiceUpdateResponse]
-	leave  *connect.Client[v2.ProjectMemberServiceLeaveRequest, v2.ProjectMemberServiceLeaveResponse]
-}
-
-// List calls metalstack.api.v2.ProjectMemberService.List.
-func (c *projectMemberServiceClient) List(ctx context.Context, req *v2.ProjectMemberServiceListRequest) (*v2.ProjectMemberServiceListResponse, error) {
-	response, err := c.list.CallUnary(ctx, connect.NewRequest(req))
-	if response != nil {
-		return response.Msg, err
-	}
-	return nil, err
-}
-
-// Get calls metalstack.api.v2.ProjectMemberService.Get.
-func (c *projectMemberServiceClient) Get(ctx context.Context, req *v2.ProjectMemberServiceGetRequest) (*v2.ProjectMemberServiceGetResponse, error) {
-	response, err := c.get.CallUnary(ctx, connect.NewRequest(req))
-	if response != nil {
-		return response.Msg, err
-	}
-	return nil, err
-}
-
-// Create calls metalstack.api.v2.ProjectMemberService.Create.
-func (c *projectMemberServiceClient) Create(ctx context.Context, req *v2.ProjectMemberServiceCreateRequest) (*v2.ProjectMemberServiceCreateResponse, error) {
-	response, err := c.create.CallUnary(ctx, connect.NewRequest(req))
-	if response != nil {
-		return response.Msg, err
-	}
-	return nil, err
-}
-
-// Delete calls metalstack.api.v2.ProjectMemberService.Delete.
-func (c *projectMemberServiceClient) Delete(ctx context.Context, req *v2.ProjectMemberServiceDeleteRequest) (*v2.ProjectMemberServiceDeleteResponse, error) {
-	response, err := c.delete.CallUnary(ctx, connect.NewRequest(req))
-	if response != nil {
-		return response.Msg, err
-	}
-	return nil, err
-}
-
-// Update calls metalstack.api.v2.ProjectMemberService.Update.
-func (c *projectMemberServiceClient) Update(ctx context.Context, req *v2.ProjectMemberServiceUpdateRequest) (*v2.ProjectMemberServiceUpdateResponse, error) {
-	response, err := c.update.CallUnary(ctx, connect.NewRequest(req))
-	if response != nil {
-		return response.Msg, err
-	}
-	return nil, err
-}
-
-// Leave calls metalstack.api.v2.ProjectMemberService.Leave.
-func (c *projectMemberServiceClient) Leave(ctx context.Context, req *v2.ProjectMemberServiceLeaveRequest) (*v2.ProjectMemberServiceLeaveResponse, error) {
-	response, err := c.leave.CallUnary(ctx, connect.NewRequest(req))
-	if response != nil {
-		return response.Msg, err
-	}
-	return nil, err
+// service. Multiple service clients may share a single connect.Client.
+func NewProjectMemberServiceClient(client *connect.Client) ProjectMemberServiceClient {
+	return &projectMemberServiceClient{client: client}
 }
 
 // ProjectMemberServiceHandler is an implementation of the metalstack.api.v2.ProjectMemberService
@@ -200,92 +125,169 @@ type ProjectMemberServiceHandler interface {
 	Leave(context.Context, *v2.ProjectMemberServiceLeaveRequest) (*v2.ProjectMemberServiceLeaveResponse, error)
 }
 
-// NewProjectMemberServiceHandler builds an HTTP handler from the service implementation. It returns
-// the path on which to mount the handler and the handler itself.
-//
-// By default, handlers support the Connect, gRPC, and gRPC-Web protocols with the binary Protobuf
-// and JSON codecs. They also support gzip compression.
-func NewProjectMemberServiceHandler(svc ProjectMemberServiceHandler, opts ...connect.HandlerOption) (string, http.Handler) {
-	projectMemberServiceMethods := v2.File_metalstack_api_v2_project_member_proto.Services().ByName("ProjectMemberService").Methods()
-	projectMemberServiceListHandler := connect.NewUnaryHandlerSimple(
-		ProjectMemberServiceListProcedure,
-		svc.List,
-		connect.WithSchema(projectMemberServiceMethods.ByName("List")),
-		connect.WithHandlerOptions(opts...),
+// RegisterProjectMemberServiceHandler registers svc as the metalstack.api.v2.ProjectMemberService
+// implementation on server.
+func RegisterProjectMemberServiceHandler(server *connect.Server, svc ProjectMemberServiceHandler) {
+	adapter := projectMemberServiceHandler{svc: svc}
+	server.Register(
+		connect.Method{Spec: projectMemberServiceListSpec(), Handler: adapter.list},
+		connect.Method{Spec: projectMemberServiceGetSpec(), Handler: adapter.get},
+		connect.Method{Spec: projectMemberServiceCreateSpec(), Handler: adapter.create},
+		connect.Method{Spec: projectMemberServiceDeleteSpec(), Handler: adapter.delete},
+		connect.Method{Spec: projectMemberServiceUpdateSpec(), Handler: adapter.update},
+		connect.Method{Spec: projectMemberServiceLeaveSpec(), Handler: adapter.leave},
 	)
-	projectMemberServiceGetHandler := connect.NewUnaryHandlerSimple(
-		ProjectMemberServiceGetProcedure,
-		svc.Get,
-		connect.WithSchema(projectMemberServiceMethods.ByName("Get")),
-		connect.WithHandlerOptions(opts...),
-	)
-	projectMemberServiceCreateHandler := connect.NewUnaryHandlerSimple(
-		ProjectMemberServiceCreateProcedure,
-		svc.Create,
-		connect.WithSchema(projectMemberServiceMethods.ByName("Create")),
-		connect.WithHandlerOptions(opts...),
-	)
-	projectMemberServiceDeleteHandler := connect.NewUnaryHandlerSimple(
-		ProjectMemberServiceDeleteProcedure,
-		svc.Delete,
-		connect.WithSchema(projectMemberServiceMethods.ByName("Delete")),
-		connect.WithHandlerOptions(opts...),
-	)
-	projectMemberServiceUpdateHandler := connect.NewUnaryHandlerSimple(
-		ProjectMemberServiceUpdateProcedure,
-		svc.Update,
-		connect.WithSchema(projectMemberServiceMethods.ByName("Update")),
-		connect.WithHandlerOptions(opts...),
-	)
-	projectMemberServiceLeaveHandler := connect.NewUnaryHandlerSimple(
-		ProjectMemberServiceLeaveProcedure,
-		svc.Leave,
-		connect.WithSchema(projectMemberServiceMethods.ByName("Leave")),
-		connect.WithHandlerOptions(opts...),
-	)
-	return "/metalstack.api.v2.ProjectMemberService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		switch r.URL.Path {
-		case ProjectMemberServiceListProcedure:
-			projectMemberServiceListHandler.ServeHTTP(w, r)
-		case ProjectMemberServiceGetProcedure:
-			projectMemberServiceGetHandler.ServeHTTP(w, r)
-		case ProjectMemberServiceCreateProcedure:
-			projectMemberServiceCreateHandler.ServeHTTP(w, r)
-		case ProjectMemberServiceDeleteProcedure:
-			projectMemberServiceDeleteHandler.ServeHTTP(w, r)
-		case ProjectMemberServiceUpdateProcedure:
-			projectMemberServiceUpdateHandler.ServeHTTP(w, r)
-		case ProjectMemberServiceLeaveProcedure:
-			projectMemberServiceLeaveHandler.ServeHTTP(w, r)
-		default:
-			http.NotFound(w, r)
-		}
-	})
 }
 
 // UnimplementedProjectMemberServiceHandler returns CodeUnimplemented from all methods.
 type UnimplementedProjectMemberServiceHandler struct{}
 
 func (UnimplementedProjectMemberServiceHandler) List(context.Context, *v2.ProjectMemberServiceListRequest) (*v2.ProjectMemberServiceListResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("metalstack.api.v2.ProjectMemberService.List is not implemented"))
+	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.ProjectMemberService.List is not implemented")
 }
 
 func (UnimplementedProjectMemberServiceHandler) Get(context.Context, *v2.ProjectMemberServiceGetRequest) (*v2.ProjectMemberServiceGetResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("metalstack.api.v2.ProjectMemberService.Get is not implemented"))
+	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.ProjectMemberService.Get is not implemented")
 }
 
 func (UnimplementedProjectMemberServiceHandler) Create(context.Context, *v2.ProjectMemberServiceCreateRequest) (*v2.ProjectMemberServiceCreateResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("metalstack.api.v2.ProjectMemberService.Create is not implemented"))
+	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.ProjectMemberService.Create is not implemented")
 }
 
 func (UnimplementedProjectMemberServiceHandler) Delete(context.Context, *v2.ProjectMemberServiceDeleteRequest) (*v2.ProjectMemberServiceDeleteResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("metalstack.api.v2.ProjectMemberService.Delete is not implemented"))
+	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.ProjectMemberService.Delete is not implemented")
 }
 
 func (UnimplementedProjectMemberServiceHandler) Update(context.Context, *v2.ProjectMemberServiceUpdateRequest) (*v2.ProjectMemberServiceUpdateResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("metalstack.api.v2.ProjectMemberService.Update is not implemented"))
+	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.ProjectMemberService.Update is not implemented")
 }
 
 func (UnimplementedProjectMemberServiceHandler) Leave(context.Context, *v2.ProjectMemberServiceLeaveRequest) (*v2.ProjectMemberServiceLeaveResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("metalstack.api.v2.ProjectMemberService.Leave is not implemented"))
+	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.ProjectMemberService.Leave is not implemented")
+}
+
+type projectMemberServiceClient struct {
+	client *connect.Client
+}
+
+func (c *projectMemberServiceClient) List(ctx context.Context, req *v2.ProjectMemberServiceListRequest) (*v2.ProjectMemberServiceListResponse, error) {
+	var res v2.ProjectMemberServiceListResponse
+	if err := c.client.CallUnary(ctx, projectMemberServiceListSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *projectMemberServiceClient) Get(ctx context.Context, req *v2.ProjectMemberServiceGetRequest) (*v2.ProjectMemberServiceGetResponse, error) {
+	var res v2.ProjectMemberServiceGetResponse
+	if err := c.client.CallUnary(ctx, projectMemberServiceGetSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *projectMemberServiceClient) Create(ctx context.Context, req *v2.ProjectMemberServiceCreateRequest) (*v2.ProjectMemberServiceCreateResponse, error) {
+	var res v2.ProjectMemberServiceCreateResponse
+	if err := c.client.CallUnary(ctx, projectMemberServiceCreateSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *projectMemberServiceClient) Delete(ctx context.Context, req *v2.ProjectMemberServiceDeleteRequest) (*v2.ProjectMemberServiceDeleteResponse, error) {
+	var res v2.ProjectMemberServiceDeleteResponse
+	if err := c.client.CallUnary(ctx, projectMemberServiceDeleteSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *projectMemberServiceClient) Update(ctx context.Context, req *v2.ProjectMemberServiceUpdateRequest) (*v2.ProjectMemberServiceUpdateResponse, error) {
+	var res v2.ProjectMemberServiceUpdateResponse
+	if err := c.client.CallUnary(ctx, projectMemberServiceUpdateSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+func (c *projectMemberServiceClient) Leave(ctx context.Context, req *v2.ProjectMemberServiceLeaveRequest) (*v2.ProjectMemberServiceLeaveResponse, error) {
+	var res v2.ProjectMemberServiceLeaveResponse
+	if err := c.client.CallUnary(ctx, projectMemberServiceLeaveSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
+}
+
+type projectMemberServiceHandler struct{ svc ProjectMemberServiceHandler }
+
+func (h projectMemberServiceHandler) list(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v2.ProjectMemberServiceListRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.List(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h projectMemberServiceHandler) get(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v2.ProjectMemberServiceGetRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.Get(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h projectMemberServiceHandler) create(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v2.ProjectMemberServiceCreateRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.Create(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h projectMemberServiceHandler) delete(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v2.ProjectMemberServiceDeleteRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.Delete(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h projectMemberServiceHandler) update(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v2.ProjectMemberServiceUpdateRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.Update(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
+
+func (h projectMemberServiceHandler) leave(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v2.ProjectMemberServiceLeaveRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.Leave(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
 }
