@@ -28,10 +28,6 @@ const (
 	TenantServiceCreateProcedure = "/metalstack.admin.v2.TenantService/Create"
 	// TenantServiceListProcedure is the procedure name of the TenantService's List RPC.
 	TenantServiceListProcedure = "/metalstack.admin.v2.TenantService/List"
-	// TenantServiceAddMemberProcedure is the procedure name of the TenantService's AddMember RPC.
-	TenantServiceAddMemberProcedure = "/metalstack.admin.v2.TenantService/AddMember"
-	// TenantServiceRemoveMemberProcedure is the procedure name of the TenantService's RemoveMember RPC.
-	TenantServiceRemoveMemberProcedure = "/metalstack.admin.v2.TenantService/RemoveMember"
 )
 
 var (
@@ -49,20 +45,6 @@ var (
 			Procedure:  TenantServiceListProcedure,
 		}
 	})
-	tenantServiceAddMemberSpec = sync.OnceValue(func() connect.Spec {
-		return connect.Spec{
-			StreamType: connect.StreamTypeUnary,
-			Schema:     v2.File_metalstack_admin_v2_tenant_proto.Services().ByName("TenantService").Methods().ByName("AddMember"),
-			Procedure:  TenantServiceAddMemberProcedure,
-		}
-	})
-	tenantServiceRemoveMemberSpec = sync.OnceValue(func() connect.Spec {
-		return connect.Spec{
-			StreamType: connect.StreamTypeUnary,
-			Schema:     v2.File_metalstack_admin_v2_tenant_proto.Services().ByName("TenantService").Methods().ByName("RemoveMember"),
-			Procedure:  TenantServiceRemoveMemberProcedure,
-		}
-	})
 )
 
 // TenantServiceClient is a client for the metalstack.admin.v2.TenantService service.
@@ -71,10 +53,6 @@ type TenantServiceClient interface {
 	Create(context.Context, *v2.TenantServiceCreateRequest) (*v2.TenantServiceCreateResponse, error)
 	// Returns the list of all tenants.
 	List(context.Context, *v2.TenantServiceListRequest) (*v2.TenantServiceListResponse, error)
-	// Add a member to a tenant.
-	AddMember(context.Context, *v2.TenantServiceAddMemberRequest) (*v2.TenantServiceAddMemberResponse, error)
-	// RemoveMember removes a member from a tenant.
-	RemoveMember(context.Context, *v2.TenantServiceRemoveMemberRequest) (*v2.TenantServiceRemoveMemberResponse, error)
 }
 
 // NewTenantServiceClient constructs a client for the metalstack.admin.v2.TenantService service.
@@ -89,10 +67,6 @@ type TenantServiceHandler interface {
 	Create(context.Context, *v2.TenantServiceCreateRequest) (*v2.TenantServiceCreateResponse, error)
 	// Returns the list of all tenants.
 	List(context.Context, *v2.TenantServiceListRequest) (*v2.TenantServiceListResponse, error)
-	// Add a member to a tenant.
-	AddMember(context.Context, *v2.TenantServiceAddMemberRequest) (*v2.TenantServiceAddMemberResponse, error)
-	// RemoveMember removes a member from a tenant.
-	RemoveMember(context.Context, *v2.TenantServiceRemoveMemberRequest) (*v2.TenantServiceRemoveMemberResponse, error)
 }
 
 // RegisterTenantServiceHandler registers svc as the metalstack.admin.v2.TenantService
@@ -102,8 +76,6 @@ func RegisterTenantServiceHandler(server *connect.Server, svc TenantServiceHandl
 	server.Register(
 		connect.Method{Spec: tenantServiceCreateSpec(), Handler: adapter.create},
 		connect.Method{Spec: tenantServiceListSpec(), Handler: adapter.list},
-		connect.Method{Spec: tenantServiceAddMemberSpec(), Handler: adapter.addMember},
-		connect.Method{Spec: tenantServiceRemoveMemberSpec(), Handler: adapter.removeMember},
 	)
 }
 
@@ -116,14 +88,6 @@ func (UnimplementedTenantServiceHandler) Create(context.Context, *v2.TenantServi
 
 func (UnimplementedTenantServiceHandler) List(context.Context, *v2.TenantServiceListRequest) (*v2.TenantServiceListResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.admin.v2.TenantService.List is not implemented")
-}
-
-func (UnimplementedTenantServiceHandler) AddMember(context.Context, *v2.TenantServiceAddMemberRequest) (*v2.TenantServiceAddMemberResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.admin.v2.TenantService.AddMember is not implemented")
-}
-
-func (UnimplementedTenantServiceHandler) RemoveMember(context.Context, *v2.TenantServiceRemoveMemberRequest) (*v2.TenantServiceRemoveMemberResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.admin.v2.TenantService.RemoveMember is not implemented")
 }
 
 type tenantServiceClient struct {
@@ -141,22 +105,6 @@ func (c *tenantServiceClient) Create(ctx context.Context, req *v2.TenantServiceC
 func (c *tenantServiceClient) List(ctx context.Context, req *v2.TenantServiceListRequest) (*v2.TenantServiceListResponse, error) {
 	var res v2.TenantServiceListResponse
 	if err := c.client.CallUnary(ctx, tenantServiceListSpec(), req, &res); err != nil {
-		return nil, err
-	}
-	return &res, nil
-}
-
-func (c *tenantServiceClient) AddMember(ctx context.Context, req *v2.TenantServiceAddMemberRequest) (*v2.TenantServiceAddMemberResponse, error) {
-	var res v2.TenantServiceAddMemberResponse
-	if err := c.client.CallUnary(ctx, tenantServiceAddMemberSpec(), req, &res); err != nil {
-		return nil, err
-	}
-	return &res, nil
-}
-
-func (c *tenantServiceClient) RemoveMember(ctx context.Context, req *v2.TenantServiceRemoveMemberRequest) (*v2.TenantServiceRemoveMemberResponse, error) {
-	var res v2.TenantServiceRemoveMemberResponse
-	if err := c.client.CallUnary(ctx, tenantServiceRemoveMemberSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -182,30 +130,6 @@ func (h tenantServiceHandler) list(ctx context.Context, _ connect.Spec, stream c
 		return err
 	}
 	res, err := h.svc.List(ctx, &req)
-	if err != nil {
-		return err
-	}
-	return stream.Send(res)
-}
-
-func (h tenantServiceHandler) addMember(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v2.TenantServiceAddMemberRequest
-	if err := stream.Receive(&req); err != nil {
-		return err
-	}
-	res, err := h.svc.AddMember(ctx, &req)
-	if err != nil {
-		return err
-	}
-	return stream.Send(res)
-}
-
-func (h tenantServiceHandler) removeMember(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v2.TenantServiceRemoveMemberRequest
-	if err := stream.Receive(&req); err != nil {
-		return err
-	}
-	res, err := h.svc.RemoveMember(ctx, &req)
 	if err != nil {
 		return err
 	}

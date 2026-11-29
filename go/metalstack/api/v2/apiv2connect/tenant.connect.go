@@ -34,14 +34,6 @@ const (
 	TenantServiceUpdateProcedure = "/metalstack.api.v2.TenantService/Update"
 	// TenantServiceDeleteProcedure is the procedure name of the TenantService's Delete RPC.
 	TenantServiceDeleteProcedure = "/metalstack.api.v2.TenantService/Delete"
-	// TenantServiceLeaveProcedure is the procedure name of the TenantService's Leave RPC.
-	TenantServiceLeaveProcedure = "/metalstack.api.v2.TenantService/Leave"
-	// TenantServiceAddMemberProcedure is the procedure name of the TenantService's AddMember RPC.
-	TenantServiceAddMemberProcedure = "/metalstack.api.v2.TenantService/AddMember"
-	// TenantServiceRemoveMemberProcedure is the procedure name of the TenantService's RemoveMember RPC.
-	TenantServiceRemoveMemberProcedure = "/metalstack.api.v2.TenantService/RemoveMember"
-	// TenantServiceUpdateMemberProcedure is the procedure name of the TenantService's UpdateMember RPC.
-	TenantServiceUpdateMemberProcedure = "/metalstack.api.v2.TenantService/UpdateMember"
 	// TenantServiceInviteProcedure is the procedure name of the TenantService's Invite RPC.
 	TenantServiceInviteProcedure = "/metalstack.api.v2.TenantService/Invite"
 	// TenantServiceInviteAcceptProcedure is the procedure name of the TenantService's InviteAccept RPC.
@@ -88,34 +80,6 @@ var (
 			StreamType: connect.StreamTypeUnary,
 			Schema:     v2.File_metalstack_api_v2_tenant_proto.Services().ByName("TenantService").Methods().ByName("Delete"),
 			Procedure:  TenantServiceDeleteProcedure,
-		}
-	})
-	tenantServiceLeaveSpec = sync.OnceValue(func() connect.Spec {
-		return connect.Spec{
-			StreamType: connect.StreamTypeUnary,
-			Schema:     v2.File_metalstack_api_v2_tenant_proto.Services().ByName("TenantService").Methods().ByName("Leave"),
-			Procedure:  TenantServiceLeaveProcedure,
-		}
-	})
-	tenantServiceAddMemberSpec = sync.OnceValue(func() connect.Spec {
-		return connect.Spec{
-			StreamType: connect.StreamTypeUnary,
-			Schema:     v2.File_metalstack_api_v2_tenant_proto.Services().ByName("TenantService").Methods().ByName("AddMember"),
-			Procedure:  TenantServiceAddMemberProcedure,
-		}
-	})
-	tenantServiceRemoveMemberSpec = sync.OnceValue(func() connect.Spec {
-		return connect.Spec{
-			StreamType: connect.StreamTypeUnary,
-			Schema:     v2.File_metalstack_api_v2_tenant_proto.Services().ByName("TenantService").Methods().ByName("RemoveMember"),
-			Procedure:  TenantServiceRemoveMemberProcedure,
-		}
-	})
-	tenantServiceUpdateMemberSpec = sync.OnceValue(func() connect.Spec {
-		return connect.Spec{
-			StreamType: connect.StreamTypeUnary,
-			Schema:     v2.File_metalstack_api_v2_tenant_proto.Services().ByName("TenantService").Methods().ByName("UpdateMember"),
-			Procedure:  TenantServiceUpdateMemberProcedure,
 		}
 	})
 	tenantServiceInviteSpec = sync.OnceValue(func() connect.Spec {
@@ -167,14 +131,6 @@ type TenantServiceClient interface {
 	Update(context.Context, *v2.TenantServiceUpdateRequest) (*v2.TenantServiceUpdateResponse, error)
 	// Delete a tenant.
 	Delete(context.Context, *v2.TenantServiceDeleteRequest) (*v2.TenantServiceDeleteResponse, error)
-	// Leave removes a member from a tenant.
-	Leave(context.Context, *v2.TenantServiceLeaveRequest) (*v2.TenantServiceLeaveResponse, error)
-	// AddMember adds a member to a tenant.
-	AddMember(context.Context, *v2.TenantServiceAddMemberRequest) (*v2.TenantServiceAddMemberResponse, error)
-	// RemoveMember removes a member from a tenant.
-	RemoveMember(context.Context, *v2.TenantServiceRemoveMemberRequest) (*v2.TenantServiceRemoveMemberResponse, error)
-	// UpdateMember update a member of a tenant.
-	UpdateMember(context.Context, *v2.TenantServiceUpdateMemberRequest) (*v2.TenantServiceUpdateMemberResponse, error)
 	// Invite a user to a tenant.
 	Invite(context.Context, *v2.TenantServiceInviteRequest) (*v2.TenantServiceInviteResponse, error)
 	// InviteAccept is called from a user to accept an invitation.
@@ -205,14 +161,6 @@ type TenantServiceHandler interface {
 	Update(context.Context, *v2.TenantServiceUpdateRequest) (*v2.TenantServiceUpdateResponse, error)
 	// Delete a tenant.
 	Delete(context.Context, *v2.TenantServiceDeleteRequest) (*v2.TenantServiceDeleteResponse, error)
-	// Leave removes a member from a tenant.
-	Leave(context.Context, *v2.TenantServiceLeaveRequest) (*v2.TenantServiceLeaveResponse, error)
-	// AddMember adds a member to a tenant.
-	AddMember(context.Context, *v2.TenantServiceAddMemberRequest) (*v2.TenantServiceAddMemberResponse, error)
-	// RemoveMember removes a member from a tenant.
-	RemoveMember(context.Context, *v2.TenantServiceRemoveMemberRequest) (*v2.TenantServiceRemoveMemberResponse, error)
-	// UpdateMember update a member of a tenant.
-	UpdateMember(context.Context, *v2.TenantServiceUpdateMemberRequest) (*v2.TenantServiceUpdateMemberResponse, error)
 	// Invite a user to a tenant.
 	Invite(context.Context, *v2.TenantServiceInviteRequest) (*v2.TenantServiceInviteResponse, error)
 	// InviteAccept is called from a user to accept an invitation.
@@ -235,10 +183,6 @@ func RegisterTenantServiceHandler(server *connect.Server, svc TenantServiceHandl
 		connect.Method{Spec: tenantServiceGetSpec(), Handler: adapter.get},
 		connect.Method{Spec: tenantServiceUpdateSpec(), Handler: adapter.update},
 		connect.Method{Spec: tenantServiceDeleteSpec(), Handler: adapter.delete},
-		connect.Method{Spec: tenantServiceLeaveSpec(), Handler: adapter.leave},
-		connect.Method{Spec: tenantServiceAddMemberSpec(), Handler: adapter.addMember},
-		connect.Method{Spec: tenantServiceRemoveMemberSpec(), Handler: adapter.removeMember},
-		connect.Method{Spec: tenantServiceUpdateMemberSpec(), Handler: adapter.updateMember},
 		connect.Method{Spec: tenantServiceInviteSpec(), Handler: adapter.invite},
 		connect.Method{Spec: tenantServiceInviteAcceptSpec(), Handler: adapter.inviteAccept},
 		connect.Method{Spec: tenantServiceInviteDeleteSpec(), Handler: adapter.inviteDelete},
@@ -268,22 +212,6 @@ func (UnimplementedTenantServiceHandler) Update(context.Context, *v2.TenantServi
 
 func (UnimplementedTenantServiceHandler) Delete(context.Context, *v2.TenantServiceDeleteRequest) (*v2.TenantServiceDeleteResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.TenantService.Delete is not implemented")
-}
-
-func (UnimplementedTenantServiceHandler) Leave(context.Context, *v2.TenantServiceLeaveRequest) (*v2.TenantServiceLeaveResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.TenantService.Leave is not implemented")
-}
-
-func (UnimplementedTenantServiceHandler) AddMember(context.Context, *v2.TenantServiceAddMemberRequest) (*v2.TenantServiceAddMemberResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.TenantService.AddMember is not implemented")
-}
-
-func (UnimplementedTenantServiceHandler) RemoveMember(context.Context, *v2.TenantServiceRemoveMemberRequest) (*v2.TenantServiceRemoveMemberResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.TenantService.RemoveMember is not implemented")
-}
-
-func (UnimplementedTenantServiceHandler) UpdateMember(context.Context, *v2.TenantServiceUpdateMemberRequest) (*v2.TenantServiceUpdateMemberResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.TenantService.UpdateMember is not implemented")
 }
 
 func (UnimplementedTenantServiceHandler) Invite(context.Context, *v2.TenantServiceInviteRequest) (*v2.TenantServiceInviteResponse, error) {
@@ -345,38 +273,6 @@ func (c *tenantServiceClient) Update(ctx context.Context, req *v2.TenantServiceU
 func (c *tenantServiceClient) Delete(ctx context.Context, req *v2.TenantServiceDeleteRequest) (*v2.TenantServiceDeleteResponse, error) {
 	var res v2.TenantServiceDeleteResponse
 	if err := c.client.CallUnary(ctx, tenantServiceDeleteSpec(), req, &res); err != nil {
-		return nil, err
-	}
-	return &res, nil
-}
-
-func (c *tenantServiceClient) Leave(ctx context.Context, req *v2.TenantServiceLeaveRequest) (*v2.TenantServiceLeaveResponse, error) {
-	var res v2.TenantServiceLeaveResponse
-	if err := c.client.CallUnary(ctx, tenantServiceLeaveSpec(), req, &res); err != nil {
-		return nil, err
-	}
-	return &res, nil
-}
-
-func (c *tenantServiceClient) AddMember(ctx context.Context, req *v2.TenantServiceAddMemberRequest) (*v2.TenantServiceAddMemberResponse, error) {
-	var res v2.TenantServiceAddMemberResponse
-	if err := c.client.CallUnary(ctx, tenantServiceAddMemberSpec(), req, &res); err != nil {
-		return nil, err
-	}
-	return &res, nil
-}
-
-func (c *tenantServiceClient) RemoveMember(ctx context.Context, req *v2.TenantServiceRemoveMemberRequest) (*v2.TenantServiceRemoveMemberResponse, error) {
-	var res v2.TenantServiceRemoveMemberResponse
-	if err := c.client.CallUnary(ctx, tenantServiceRemoveMemberSpec(), req, &res); err != nil {
-		return nil, err
-	}
-	return &res, nil
-}
-
-func (c *tenantServiceClient) UpdateMember(ctx context.Context, req *v2.TenantServiceUpdateMemberRequest) (*v2.TenantServiceUpdateMemberResponse, error) {
-	var res v2.TenantServiceUpdateMemberResponse
-	if err := c.client.CallUnary(ctx, tenantServiceUpdateMemberSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -478,54 +374,6 @@ func (h tenantServiceHandler) delete(ctx context.Context, _ connect.Spec, stream
 		return err
 	}
 	res, err := h.svc.Delete(ctx, &req)
-	if err != nil {
-		return err
-	}
-	return stream.Send(res)
-}
-
-func (h tenantServiceHandler) leave(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v2.TenantServiceLeaveRequest
-	if err := stream.Receive(&req); err != nil {
-		return err
-	}
-	res, err := h.svc.Leave(ctx, &req)
-	if err != nil {
-		return err
-	}
-	return stream.Send(res)
-}
-
-func (h tenantServiceHandler) addMember(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v2.TenantServiceAddMemberRequest
-	if err := stream.Receive(&req); err != nil {
-		return err
-	}
-	res, err := h.svc.AddMember(ctx, &req)
-	if err != nil {
-		return err
-	}
-	return stream.Send(res)
-}
-
-func (h tenantServiceHandler) removeMember(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v2.TenantServiceRemoveMemberRequest
-	if err := stream.Receive(&req); err != nil {
-		return err
-	}
-	res, err := h.svc.RemoveMember(ctx, &req)
-	if err != nil {
-		return err
-	}
-	return stream.Send(res)
-}
-
-func (h tenantServiceHandler) updateMember(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v2.TenantServiceUpdateMemberRequest
-	if err := stream.Receive(&req); err != nil {
-		return err
-	}
-	res, err := h.svc.UpdateMember(ctx, &req)
 	if err != nil {
 		return err
 	}

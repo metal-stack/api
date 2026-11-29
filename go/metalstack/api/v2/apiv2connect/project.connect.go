@@ -34,16 +34,6 @@ const (
 	ProjectServiceDeleteProcedure = "/metalstack.api.v2.ProjectService/Delete"
 	// ProjectServiceUpdateProcedure is the procedure name of the ProjectService's Update RPC.
 	ProjectServiceUpdateProcedure = "/metalstack.api.v2.ProjectService/Update"
-	// ProjectServiceLeaveProcedure is the procedure name of the ProjectService's Leave RPC.
-	ProjectServiceLeaveProcedure = "/metalstack.api.v2.ProjectService/Leave"
-	// ProjectServiceAddMemberProcedure is the procedure name of the ProjectService's AddMember RPC.
-	ProjectServiceAddMemberProcedure = "/metalstack.api.v2.ProjectService/AddMember"
-	// ProjectServiceRemoveMemberProcedure is the procedure name of the ProjectService's RemoveMember
-	// RPC.
-	ProjectServiceRemoveMemberProcedure = "/metalstack.api.v2.ProjectService/RemoveMember"
-	// ProjectServiceUpdateMemberProcedure is the procedure name of the ProjectService's UpdateMember
-	// RPC.
-	ProjectServiceUpdateMemberProcedure = "/metalstack.api.v2.ProjectService/UpdateMember"
 	// ProjectServiceInviteProcedure is the procedure name of the ProjectService's Invite RPC.
 	ProjectServiceInviteProcedure = "/metalstack.api.v2.ProjectService/Invite"
 	// ProjectServiceInviteAcceptProcedure is the procedure name of the ProjectService's InviteAccept
@@ -92,34 +82,6 @@ var (
 			StreamType: connect.StreamTypeUnary,
 			Schema:     v2.File_metalstack_api_v2_project_proto.Services().ByName("ProjectService").Methods().ByName("Update"),
 			Procedure:  ProjectServiceUpdateProcedure,
-		}
-	})
-	projectServiceLeaveSpec = sync.OnceValue(func() connect.Spec {
-		return connect.Spec{
-			StreamType: connect.StreamTypeUnary,
-			Schema:     v2.File_metalstack_api_v2_project_proto.Services().ByName("ProjectService").Methods().ByName("Leave"),
-			Procedure:  ProjectServiceLeaveProcedure,
-		}
-	})
-	projectServiceAddMemberSpec = sync.OnceValue(func() connect.Spec {
-		return connect.Spec{
-			StreamType: connect.StreamTypeUnary,
-			Schema:     v2.File_metalstack_api_v2_project_proto.Services().ByName("ProjectService").Methods().ByName("AddMember"),
-			Procedure:  ProjectServiceAddMemberProcedure,
-		}
-	})
-	projectServiceRemoveMemberSpec = sync.OnceValue(func() connect.Spec {
-		return connect.Spec{
-			StreamType: connect.StreamTypeUnary,
-			Schema:     v2.File_metalstack_api_v2_project_proto.Services().ByName("ProjectService").Methods().ByName("RemoveMember"),
-			Procedure:  ProjectServiceRemoveMemberProcedure,
-		}
-	})
-	projectServiceUpdateMemberSpec = sync.OnceValue(func() connect.Spec {
-		return connect.Spec{
-			StreamType: connect.StreamTypeUnary,
-			Schema:     v2.File_metalstack_api_v2_project_proto.Services().ByName("ProjectService").Methods().ByName("UpdateMember"),
-			Procedure:  ProjectServiceUpdateMemberProcedure,
 		}
 	})
 	projectServiceInviteSpec = sync.OnceValue(func() connect.Spec {
@@ -171,14 +133,6 @@ type ProjectServiceClient interface {
 	Delete(context.Context, *v2.ProjectServiceDeleteRequest) (*v2.ProjectServiceDeleteResponse, error)
 	// Update a project.
 	Update(context.Context, *v2.ProjectServiceUpdateRequest) (*v2.ProjectServiceUpdateResponse, error)
-	// Leave project.
-	Leave(context.Context, *v2.ProjectServiceLeaveRequest) (*v2.ProjectServiceLeaveResponse, error)
-	// AddMember adds a user to a project.
-	AddMember(context.Context, *v2.ProjectServiceAddMemberRequest) (*v2.ProjectServiceAddMemberResponse, error)
-	// RemoveMember removes a user from a project.
-	RemoveMember(context.Context, *v2.ProjectServiceRemoveMemberRequest) (*v2.ProjectServiceRemoveMemberResponse, error)
-	// UpdateMember updates a user for a project.
-	UpdateMember(context.Context, *v2.ProjectServiceUpdateMemberRequest) (*v2.ProjectServiceUpdateMemberResponse, error)
 	// Invite a user to a project.
 	Invite(context.Context, *v2.ProjectServiceInviteRequest) (*v2.ProjectServiceInviteResponse, error)
 	// InviteAccept is called by a user to accept an invitation.
@@ -209,14 +163,6 @@ type ProjectServiceHandler interface {
 	Delete(context.Context, *v2.ProjectServiceDeleteRequest) (*v2.ProjectServiceDeleteResponse, error)
 	// Update a project.
 	Update(context.Context, *v2.ProjectServiceUpdateRequest) (*v2.ProjectServiceUpdateResponse, error)
-	// Leave project.
-	Leave(context.Context, *v2.ProjectServiceLeaveRequest) (*v2.ProjectServiceLeaveResponse, error)
-	// AddMember adds a user to a project.
-	AddMember(context.Context, *v2.ProjectServiceAddMemberRequest) (*v2.ProjectServiceAddMemberResponse, error)
-	// RemoveMember removes a user from a project.
-	RemoveMember(context.Context, *v2.ProjectServiceRemoveMemberRequest) (*v2.ProjectServiceRemoveMemberResponse, error)
-	// UpdateMember updates a user for a project.
-	UpdateMember(context.Context, *v2.ProjectServiceUpdateMemberRequest) (*v2.ProjectServiceUpdateMemberResponse, error)
 	// Invite a user to a project.
 	Invite(context.Context, *v2.ProjectServiceInviteRequest) (*v2.ProjectServiceInviteResponse, error)
 	// InviteAccept is called by a user to accept an invitation.
@@ -239,10 +185,6 @@ func RegisterProjectServiceHandler(server *connect.Server, svc ProjectServiceHan
 		connect.Method{Spec: projectServiceCreateSpec(), Handler: adapter.create},
 		connect.Method{Spec: projectServiceDeleteSpec(), Handler: adapter.delete},
 		connect.Method{Spec: projectServiceUpdateSpec(), Handler: adapter.update},
-		connect.Method{Spec: projectServiceLeaveSpec(), Handler: adapter.leave},
-		connect.Method{Spec: projectServiceAddMemberSpec(), Handler: adapter.addMember},
-		connect.Method{Spec: projectServiceRemoveMemberSpec(), Handler: adapter.removeMember},
-		connect.Method{Spec: projectServiceUpdateMemberSpec(), Handler: adapter.updateMember},
 		connect.Method{Spec: projectServiceInviteSpec(), Handler: adapter.invite},
 		connect.Method{Spec: projectServiceInviteAcceptSpec(), Handler: adapter.inviteAccept},
 		connect.Method{Spec: projectServiceInviteDeleteSpec(), Handler: adapter.inviteDelete},
@@ -272,22 +214,6 @@ func (UnimplementedProjectServiceHandler) Delete(context.Context, *v2.ProjectSer
 
 func (UnimplementedProjectServiceHandler) Update(context.Context, *v2.ProjectServiceUpdateRequest) (*v2.ProjectServiceUpdateResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.ProjectService.Update is not implemented")
-}
-
-func (UnimplementedProjectServiceHandler) Leave(context.Context, *v2.ProjectServiceLeaveRequest) (*v2.ProjectServiceLeaveResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.ProjectService.Leave is not implemented")
-}
-
-func (UnimplementedProjectServiceHandler) AddMember(context.Context, *v2.ProjectServiceAddMemberRequest) (*v2.ProjectServiceAddMemberResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.ProjectService.AddMember is not implemented")
-}
-
-func (UnimplementedProjectServiceHandler) RemoveMember(context.Context, *v2.ProjectServiceRemoveMemberRequest) (*v2.ProjectServiceRemoveMemberResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.ProjectService.RemoveMember is not implemented")
-}
-
-func (UnimplementedProjectServiceHandler) UpdateMember(context.Context, *v2.ProjectServiceUpdateMemberRequest) (*v2.ProjectServiceUpdateMemberResponse, error) {
-	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.api.v2.ProjectService.UpdateMember is not implemented")
 }
 
 func (UnimplementedProjectServiceHandler) Invite(context.Context, *v2.ProjectServiceInviteRequest) (*v2.ProjectServiceInviteResponse, error) {
@@ -349,38 +275,6 @@ func (c *projectServiceClient) Delete(ctx context.Context, req *v2.ProjectServic
 func (c *projectServiceClient) Update(ctx context.Context, req *v2.ProjectServiceUpdateRequest) (*v2.ProjectServiceUpdateResponse, error) {
 	var res v2.ProjectServiceUpdateResponse
 	if err := c.client.CallUnary(ctx, projectServiceUpdateSpec(), req, &res); err != nil {
-		return nil, err
-	}
-	return &res, nil
-}
-
-func (c *projectServiceClient) Leave(ctx context.Context, req *v2.ProjectServiceLeaveRequest) (*v2.ProjectServiceLeaveResponse, error) {
-	var res v2.ProjectServiceLeaveResponse
-	if err := c.client.CallUnary(ctx, projectServiceLeaveSpec(), req, &res); err != nil {
-		return nil, err
-	}
-	return &res, nil
-}
-
-func (c *projectServiceClient) AddMember(ctx context.Context, req *v2.ProjectServiceAddMemberRequest) (*v2.ProjectServiceAddMemberResponse, error) {
-	var res v2.ProjectServiceAddMemberResponse
-	if err := c.client.CallUnary(ctx, projectServiceAddMemberSpec(), req, &res); err != nil {
-		return nil, err
-	}
-	return &res, nil
-}
-
-func (c *projectServiceClient) RemoveMember(ctx context.Context, req *v2.ProjectServiceRemoveMemberRequest) (*v2.ProjectServiceRemoveMemberResponse, error) {
-	var res v2.ProjectServiceRemoveMemberResponse
-	if err := c.client.CallUnary(ctx, projectServiceRemoveMemberSpec(), req, &res); err != nil {
-		return nil, err
-	}
-	return &res, nil
-}
-
-func (c *projectServiceClient) UpdateMember(ctx context.Context, req *v2.ProjectServiceUpdateMemberRequest) (*v2.ProjectServiceUpdateMemberResponse, error) {
-	var res v2.ProjectServiceUpdateMemberResponse
-	if err := c.client.CallUnary(ctx, projectServiceUpdateMemberSpec(), req, &res); err != nil {
 		return nil, err
 	}
 	return &res, nil
@@ -482,54 +376,6 @@ func (h projectServiceHandler) update(ctx context.Context, _ connect.Spec, strea
 		return err
 	}
 	res, err := h.svc.Update(ctx, &req)
-	if err != nil {
-		return err
-	}
-	return stream.Send(res)
-}
-
-func (h projectServiceHandler) leave(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v2.ProjectServiceLeaveRequest
-	if err := stream.Receive(&req); err != nil {
-		return err
-	}
-	res, err := h.svc.Leave(ctx, &req)
-	if err != nil {
-		return err
-	}
-	return stream.Send(res)
-}
-
-func (h projectServiceHandler) addMember(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v2.ProjectServiceAddMemberRequest
-	if err := stream.Receive(&req); err != nil {
-		return err
-	}
-	res, err := h.svc.AddMember(ctx, &req)
-	if err != nil {
-		return err
-	}
-	return stream.Send(res)
-}
-
-func (h projectServiceHandler) removeMember(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v2.ProjectServiceRemoveMemberRequest
-	if err := stream.Receive(&req); err != nil {
-		return err
-	}
-	res, err := h.svc.RemoveMember(ctx, &req)
-	if err != nil {
-		return err
-	}
-	return stream.Send(res)
-}
-
-func (h projectServiceHandler) updateMember(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
-	var req v2.ProjectServiceUpdateMemberRequest
-	if err := stream.Receive(&req); err != nil {
-		return err
-	}
-	res, err := h.svc.UpdateMember(ctx, &req)
 	if err != nil {
 		return err
 	}

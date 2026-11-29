@@ -24,11 +24,20 @@ const (
 // reflection-formatted method names, remove the leading slash and convert the remaining slash to a
 // period.
 const (
+	// ProjectServiceCreateProcedure is the procedure name of the ProjectService's Create RPC.
+	ProjectServiceCreateProcedure = "/metalstack.admin.v2.ProjectService/Create"
 	// ProjectServiceListProcedure is the procedure name of the ProjectService's List RPC.
 	ProjectServiceListProcedure = "/metalstack.admin.v2.ProjectService/List"
 )
 
 var (
+	projectServiceCreateSpec = sync.OnceValue(func() connect.Spec {
+		return connect.Spec{
+			StreamType: connect.StreamTypeUnary,
+			Schema:     v2.File_metalstack_admin_v2_project_proto.Services().ByName("ProjectService").Methods().ByName("Create"),
+			Procedure:  ProjectServiceCreateProcedure,
+		}
+	})
 	projectServiceListSpec = sync.OnceValue(func() connect.Spec {
 		return connect.Spec{
 			StreamType: connect.StreamTypeUnary,
@@ -40,6 +49,8 @@ var (
 
 // ProjectServiceClient is a client for the metalstack.admin.v2.ProjectService service.
 type ProjectServiceClient interface {
+	// Creates a new project.
+	Create(context.Context, *v2.ProjectServiceCreateRequest) (*v2.ProjectServiceCreateResponse, error)
 	// Returns the list of projects matching the filter criteria.
 	List(context.Context, *v2.ProjectServiceListRequest) (*v2.ProjectServiceListResponse, error)
 }
@@ -52,6 +63,8 @@ func NewProjectServiceClient(client *connect.Client) ProjectServiceClient {
 
 // ProjectServiceHandler is an implementation of the metalstack.admin.v2.ProjectService service.
 type ProjectServiceHandler interface {
+	// Creates a new project.
+	Create(context.Context, *v2.ProjectServiceCreateRequest) (*v2.ProjectServiceCreateResponse, error)
 	// Returns the list of projects matching the filter criteria.
 	List(context.Context, *v2.ProjectServiceListRequest) (*v2.ProjectServiceListResponse, error)
 }
@@ -61,6 +74,7 @@ type ProjectServiceHandler interface {
 func RegisterProjectServiceHandler(server *connect.Server, svc ProjectServiceHandler) {
 	adapter := projectServiceHandler{svc: svc}
 	server.Register(
+		connect.Method{Spec: projectServiceCreateSpec(), Handler: adapter.create},
 		connect.Method{Spec: projectServiceListSpec(), Handler: adapter.list},
 	)
 }
@@ -68,12 +82,24 @@ func RegisterProjectServiceHandler(server *connect.Server, svc ProjectServiceHan
 // UnimplementedProjectServiceHandler returns CodeUnimplemented from all methods.
 type UnimplementedProjectServiceHandler struct{}
 
+func (UnimplementedProjectServiceHandler) Create(context.Context, *v2.ProjectServiceCreateRequest) (*v2.ProjectServiceCreateResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.admin.v2.ProjectService.Create is not implemented")
+}
+
 func (UnimplementedProjectServiceHandler) List(context.Context, *v2.ProjectServiceListRequest) (*v2.ProjectServiceListResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, "metalstack.admin.v2.ProjectService.List is not implemented")
 }
 
 type projectServiceClient struct {
 	client *connect.Client
+}
+
+func (c *projectServiceClient) Create(ctx context.Context, req *v2.ProjectServiceCreateRequest) (*v2.ProjectServiceCreateResponse, error) {
+	var res v2.ProjectServiceCreateResponse
+	if err := c.client.CallUnary(ctx, projectServiceCreateSpec(), req, &res); err != nil {
+		return nil, err
+	}
+	return &res, nil
 }
 
 func (c *projectServiceClient) List(ctx context.Context, req *v2.ProjectServiceListRequest) (*v2.ProjectServiceListResponse, error) {
@@ -85,6 +111,18 @@ func (c *projectServiceClient) List(ctx context.Context, req *v2.ProjectServiceL
 }
 
 type projectServiceHandler struct{ svc ProjectServiceHandler }
+
+func (h projectServiceHandler) create(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
+	var req v2.ProjectServiceCreateRequest
+	if err := stream.Receive(&req); err != nil {
+		return err
+	}
+	res, err := h.svc.Create(ctx, &req)
+	if err != nil {
+		return err
+	}
+	return stream.Send(res)
+}
 
 func (h projectServiceHandler) list(ctx context.Context, _ connect.Spec, stream connect.ServerStream) error {
 	var req v2.ProjectServiceListRequest

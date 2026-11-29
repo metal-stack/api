@@ -20,6 +20,7 @@ type (
 		Audit() adminv2connect.AuditServiceClient
 		Component() adminv2connect.ComponentServiceClient
 		Filesystem() adminv2connect.FilesystemServiceClient
+		Housekeeping() adminv2connect.HousekeepingServiceClient
 		Image() adminv2connect.ImageServiceClient
 		IP() adminv2connect.IPServiceClient
 		Machine() adminv2connect.MachineServiceClient
@@ -40,6 +41,7 @@ type (
 		auditservice               adminv2connect.AuditServiceClient
 		componentservice           adminv2connect.ComponentServiceClient
 		filesystemservice          adminv2connect.FilesystemServiceClient
+		housekeepingservice        adminv2connect.HousekeepingServiceClient
 		imageservice               adminv2connect.ImageServiceClient
 		ipservice                  adminv2connect.IPServiceClient
 		machineservice             adminv2connect.MachineServiceClient
@@ -67,10 +69,12 @@ type (
 		Network() apiv2connect.NetworkServiceClient
 		Partition() apiv2connect.PartitionServiceClient
 		Project() apiv2connect.ProjectServiceClient
+		ProjectMember() apiv2connect.ProjectMemberServiceClient
 		Size() apiv2connect.SizeServiceClient
 		SizeImageConstraint() apiv2connect.SizeImageConstraintServiceClient
 		SizeReservation() apiv2connect.SizeReservationServiceClient
 		Tenant() apiv2connect.TenantServiceClient
+		TenantMember() apiv2connect.TenantMemberServiceClient
 		Token() apiv2connect.TokenServiceClient
 		User() apiv2connect.UserServiceClient
 		Version() apiv2connect.VersionServiceClient
@@ -87,10 +91,12 @@ type (
 		networkservice             apiv2connect.NetworkServiceClient
 		partitionservice           apiv2connect.PartitionServiceClient
 		projectservice             apiv2connect.ProjectServiceClient
+		projectmemberservice       apiv2connect.ProjectMemberServiceClient
 		sizeservice                apiv2connect.SizeServiceClient
 		sizeimageconstraintservice apiv2connect.SizeImageConstraintServiceClient
 		sizereservationservice     apiv2connect.SizeReservationServiceClient
 		tenantservice              apiv2connect.TenantServiceClient
+		tenantmemberservice        apiv2connect.TenantMemberServiceClient
 		tokenservice               apiv2connect.TokenServiceClient
 		userservice                apiv2connect.UserServiceClient
 		versionservice             apiv2connect.VersionServiceClient
@@ -118,6 +124,7 @@ func (c *client) Adminv2() Adminv2 {
 		auditservice:               adminv2connect.NewAuditServiceClient(c.httpClient),
 		componentservice:           adminv2connect.NewComponentServiceClient(c.httpClient),
 		filesystemservice:          adminv2connect.NewFilesystemServiceClient(c.httpClient),
+		housekeepingservice:        adminv2connect.NewHousekeepingServiceClient(c.httpClient),
 		imageservice:               adminv2connect.NewImageServiceClient(c.httpClient),
 		ipservice:                  adminv2connect.NewIPServiceClient(c.httpClient),
 		machineservice:             adminv2connect.NewMachineServiceClient(c.httpClient),
@@ -144,6 +151,9 @@ func (c *adminv2) Component() adminv2connect.ComponentServiceClient {
 }
 func (c *adminv2) Filesystem() adminv2connect.FilesystemServiceClient {
 	return c.filesystemservice
+}
+func (c *adminv2) Housekeeping() adminv2connect.HousekeepingServiceClient {
+	return c.housekeepingservice
 }
 func (c *adminv2) Image() adminv2connect.ImageServiceClient {
 	return c.imageservice
@@ -200,10 +210,12 @@ func (c *client) Apiv2() Apiv2 {
 		networkservice:             apiv2connect.NewNetworkServiceClient(c.httpClient),
 		partitionservice:           apiv2connect.NewPartitionServiceClient(c.httpClient),
 		projectservice:             apiv2connect.NewProjectServiceClient(c.httpClient),
+		projectmemberservice:       apiv2connect.NewProjectMemberServiceClient(c.httpClient),
 		sizeservice:                apiv2connect.NewSizeServiceClient(c.httpClient),
 		sizeimageconstraintservice: apiv2connect.NewSizeImageConstraintServiceClient(c.httpClient),
 		sizereservationservice:     apiv2connect.NewSizeReservationServiceClient(c.httpClient),
 		tenantservice:              apiv2connect.NewTenantServiceClient(c.httpClient),
+		tenantmemberservice:        apiv2connect.NewTenantMemberServiceClient(c.httpClient),
 		tokenservice:               apiv2connect.NewTokenServiceClient(c.httpClient),
 		userservice:                apiv2connect.NewUserServiceClient(c.httpClient),
 		versionservice:             apiv2connect.NewVersionServiceClient(c.httpClient),
@@ -241,6 +253,9 @@ func (c *apiv2) Partition() apiv2connect.PartitionServiceClient {
 func (c *apiv2) Project() apiv2connect.ProjectServiceClient {
 	return c.projectservice
 }
+func (c *apiv2) ProjectMember() apiv2connect.ProjectMemberServiceClient {
+	return c.projectmemberservice
+}
 func (c *apiv2) Size() apiv2connect.SizeServiceClient {
 	return c.sizeservice
 }
@@ -252,6 +267,9 @@ func (c *apiv2) SizeReservation() apiv2connect.SizeReservationServiceClient {
 }
 func (c *apiv2) Tenant() apiv2connect.TenantServiceClient {
 	return c.tenantservice
+}
+func (c *apiv2) TenantMember() apiv2connect.TenantMemberServiceClient {
+	return c.tenantmemberservice
 }
 func (c *apiv2) Token() apiv2connect.TokenServiceClient {
 	return c.tokenservice
