@@ -18,3 +18,10 @@ protolint:
 .PHONY: protoc
 protoc:
 	@$(MAKE)	_buf	CMD="generate -v"
+	@$(MAKE)	image
+
+# buf image with source info (comments) for the MCP tool descriptions,
+# embedded by go/client/mcpbridge.
+.PHONY: image
+image:
+	@$(MAKE)	_buf	CMD="build -o ../go/client/mcpbridge/api.binpb"

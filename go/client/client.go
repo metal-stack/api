@@ -3,10 +3,13 @@ package client
 
 import (
 	"context"
+	"errors"
 
 	"connectrpc.com/connect"
 	compress "github.com/klauspost/connect-compress/v2"
+	"github.com/modelcontextprotocol/go-sdk/mcp"
 
+	"github.com/metal-stack/api/go/client/mcpbridge"
 	"github.com/metal-stack/api/go/metalstack/admin/v2/adminv2connect"
 	"github.com/metal-stack/api/go/metalstack/api/v2/apiv2connect"
 	"github.com/metal-stack/api/go/metalstack/infra/v2/infrav2connect"
@@ -44,6 +47,8 @@ type (
 		Tenant() adminv2connect.TenantServiceClient
 		Token() adminv2connect.TokenServiceClient
 		VPN() adminv2connect.VPNServiceClient
+
+		EnableMCP(mcps *mcp.Server) error
 	}
 
 	adminv2 struct {
@@ -87,6 +92,8 @@ type (
 		Token() apiv2connect.TokenServiceClient
 		User() apiv2connect.UserServiceClient
 		Version() apiv2connect.VersionServiceClient
+
+		EnableMCP(mcps *mcp.Server) error
 	}
 
 	apiv2 struct {
@@ -117,6 +124,8 @@ type (
 		Component() infrav2connect.ComponentServiceClient
 		Event() infrav2connect.EventServiceClient
 		Switch() infrav2connect.SwitchServiceClient
+
+		EnableMCP(mcps *mcp.Server) error
 	}
 
 	infrav2 struct {
@@ -525,4 +534,61 @@ func (c *infrav2) Event() infrav2connect.EventServiceClient {
 }
 func (c *infrav2) Switch() infrav2connect.SwitchServiceClient {
 	return c.switchservice
+}
+
+func (c *adminv2) EnableMCP(mcps *mcp.Server) error {
+	return errors.Join(
+		mcpbridge.Register(mcps, adminv2connect.AuditServiceName, c.Audit(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.ComponentServiceName, c.Component(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.FilesystemServiceName, c.Filesystem(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.HousekeepingServiceName, c.Housekeeping(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.ImageServiceName, c.Image(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.IPServiceName, c.IP(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.MachineServiceName, c.Machine(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.NetworkServiceName, c.Network(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.PartitionServiceName, c.Partition(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.ProjectServiceName, c.Project(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.SizeServiceName, c.Size(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.SizeImageConstraintServiceName, c.SizeImageConstraint(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.SizeReservationServiceName, c.SizeReservation(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.SwitchServiceName, c.Switch(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.TaskServiceName, c.Task(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.TenantServiceName, c.Tenant(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.TokenServiceName, c.Token(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, adminv2connect.VPNServiceName, c.VPN(), mcpbridge.Options{}),
+	)
+}
+
+func (c *apiv2) EnableMCP(mcps *mcp.Server) error {
+	return errors.Join(
+		mcpbridge.Register(mcps, apiv2connect.AuditServiceName, c.Audit(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.FilesystemServiceName, c.Filesystem(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.HealthServiceName, c.Health(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.ImageServiceName, c.Image(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.IPServiceName, c.IP(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.MachineServiceName, c.Machine(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.MethodServiceName, c.Method(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.NetworkServiceName, c.Network(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.PartitionServiceName, c.Partition(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.ProjectServiceName, c.Project(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.ProjectMemberServiceName, c.ProjectMember(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.SizeServiceName, c.Size(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.SizeImageConstraintServiceName, c.SizeImageConstraint(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.SizeReservationServiceName, c.SizeReservation(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.TenantServiceName, c.Tenant(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.TenantMemberServiceName, c.TenantMember(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.TokenServiceName, c.Token(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.UserServiceName, c.User(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, apiv2connect.VersionServiceName, c.Version(), mcpbridge.Options{}),
+	)
+}
+
+func (c *infrav2) EnableMCP(mcps *mcp.Server) error {
+	return errors.Join(
+		mcpbridge.Register(mcps, infrav2connect.BMCServiceName, c.BMC(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, infrav2connect.BootServiceName, c.Boot(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, infrav2connect.ComponentServiceName, c.Component(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, infrav2connect.EventServiceName, c.Event(), mcpbridge.Options{}),
+		mcpbridge.Register(mcps, infrav2connect.SwitchServiceName, c.Switch(), mcpbridge.Options{}),
+	)
 }
