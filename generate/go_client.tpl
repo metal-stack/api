@@ -3,10 +3,13 @@ package client
 
 import (
 	"context"
+	"errors"
 
 	"connectrpc.com/connect"
 	compress "github.com/klauspost/connect-compress/v2"
+	"github.com/modelcontextprotocol/go-sdk/mcp"
 
+	"github.com/metal-stack/api/go/client/mcpbridge"
 {{ range $name, $api := . -}}
 	"github.com/metal-stack/api/go{{ $api.Path }}/{{ $api.Name }}connect"
 {{ end }}
@@ -29,6 +32,7 @@ type (
 {{ range $svc := $api.Services -}}
 	{{ $svc.Name | trimSuffix "Service" }}() {{ $name }}connect.{{ $svc.Name }}Client
 {{ end }}
+	EnableMCP(mcps *mcp.Server) error
 	}
 
     {{ $name }} struct {
@@ -60,5 +64,18 @@ func (c  *{{ $name }} ) {{ $svc.Name | trimSuffix "Service" }}() {{ $name }}conn
 	return c.{{ $svc.Name | lower }}
 }
 {{ end }}
+
+{{ end }}
+
+
+{{ range $name, $api := . -}}
+
+func (c  *{{ $name }} ) EnableMCP(mcps *mcp.Server) error {
+	return errors.Join(
+{{ range $svc := $api.Services -}}
+		mcpbridge.Register(mcps, {{ $name }}connect.{{ $svc.Name }}Name,  c.{{ $svc.Name | trimSuffix "Service" }}(), mcpbridge.Options{}),
+{{ end -}}
+	)
+}
 
 {{ end }}
