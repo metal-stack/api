@@ -59,7 +59,7 @@ type NetworkServiceClient interface {
 	Delete(context.Context, *v2.NetworkServiceDeleteRequest) (*v2.NetworkServiceDeleteResponse, error)
 	// Returns the list of all networks.
 	List(context.Context, *v2.NetworkServiceListRequest) (*v2.NetworkServiceListResponse, error)
-	// NetworksConsistent reports inconsistencies between the metal database and ipam
+	// Issues reports inconsistencies between the metal database and ipam
 	Issues(context.Context, *v2.NetworkServiceIssuesRequest) (*v2.NetworkServiceIssuesResponse, error)
 }
 
@@ -189,7 +189,7 @@ type NetworkServiceHandler interface {
 	Delete(context.Context, *v2.NetworkServiceDeleteRequest) (*v2.NetworkServiceDeleteResponse, error)
 	// Returns the list of all networks.
 	List(context.Context, *v2.NetworkServiceListRequest) (*v2.NetworkServiceListResponse, error)
-	// NetworksConsistent reports inconsistencies between the metal database and ipam
+	// Issues reports inconsistencies between the metal database and ipam
 	Issues(context.Context, *v2.NetworkServiceIssuesRequest) (*v2.NetworkServiceIssuesResponse, error)
 }
 

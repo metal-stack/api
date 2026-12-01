@@ -726,7 +726,7 @@ func (x *NetworkServiceListResponse) GetNetworks() []*v2.Network {
 	return nil
 }
 
-// NetworkServiceIssuesRequest is the request payload for a network consistent housekeeping request.
+// NetworkServiceIssuesRequest is the request payload for a network issues request.
 type NetworkServiceIssuesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -763,7 +763,7 @@ func (*NetworkServiceIssuesRequest) Descriptor() ([]byte, []int) {
 	return file_metalstack_admin_v2_network_proto_rawDescGZIP(), []int{10}
 }
 
-// HousekeepingServiceMachineResurrectResponse is the response payload for a network consistent housekeeping request.
+// NetworkServiceIssuesResponse is the response payload for a network issues request.
 type NetworkServiceIssuesResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Networks missing in ipam

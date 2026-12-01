@@ -37,7 +37,7 @@ service NetworkService {
     option (metalstack.api.v2.admin_roles) = ADMIN_ROLE_VIEWER;
     option (metalstack.api.v2.auditing) = AUDITING_EXCLUDED;
   }
-  // NetworksConsistent reports inconsistencies between the metal database and ipam
+  // Issues reports inconsistencies between the metal database and ipam
   rpc Issues(NetworkServiceIssuesRequest) returns (NetworkServiceIssuesResponse) {
     option (metalstack.api.v2.admin_roles) = ADMIN_ROLE_EDITOR;
     option (metalstack.api.v2.auditing) = AUDITING_INCLUDED;
@@ -159,10 +159,10 @@ message NetworkServiceListResponse {
   repeated metalstack.api.v2.Network networks = 1;
 }
 
-// NetworkServiceIssuesRequest is the request payload for a network consistent housekeeping request.
+// NetworkServiceIssuesRequest is the request payload for a network issues request.
 message NetworkServiceIssuesRequest {}
 
-// HousekeepingServiceMachineResurrectResponse is the response payload for a network consistent housekeeping request.
+// NetworkServiceIssuesResponse is the response payload for a network issues request.
 message NetworkServiceIssuesResponse {
   // Networks missing in ipam
   repeated metalstack.api.v2.Network networks_missing_in_ipam = 1;

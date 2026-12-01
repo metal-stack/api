@@ -350,7 +350,7 @@ export type NetworkServiceListResponse = Message<"metalstack.admin.v2.NetworkSer
  */
 export declare const NetworkServiceListResponseSchema: GenMessage<NetworkServiceListResponse>;
 /**
- * NetworkServiceIssuesRequest is the request payload for a network consistent housekeeping request.
+ * NetworkServiceIssuesRequest is the request payload for a network issues request.
  *
  * @generated from message metalstack.admin.v2.NetworkServiceIssuesRequest
  */
@@ -361,7 +361,7 @@ export type NetworkServiceIssuesRequest = Message<"metalstack.admin.v2.NetworkSe
  */
 export declare const NetworkServiceIssuesRequestSchema: GenMessage<NetworkServiceIssuesRequest>;
 /**
- * HousekeepingServiceMachineResurrectResponse is the response payload for a network consistent housekeeping request.
+ * NetworkServiceIssuesResponse is the response payload for a network issues request.
  *
  * @generated from message metalstack.admin.v2.NetworkServiceIssuesResponse
  */
@@ -453,7 +453,7 @@ export declare const NetworkService: GenService<{
         output: typeof NetworkServiceListResponseSchema;
     };
     /**
-     * NetworksConsistent reports inconsistencies between the metal database and ipam
+     * Issues reports inconsistencies between the metal database and ipam
      *
      * @generated from rpc metalstack.admin.v2.NetworkService.Issues
      */

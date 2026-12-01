@@ -420,7 +420,7 @@ export const NetworkServiceListResponseSchema: GenMessage<NetworkServiceListResp
   messageDesc(file_metalstack_admin_v2_network, 9);
 
 /**
- * NetworkServiceIssuesRequest is the request payload for a network consistent housekeeping request.
+ * NetworkServiceIssuesRequest is the request payload for a network issues request.
  *
  * @generated from message metalstack.admin.v2.NetworkServiceIssuesRequest
  */
@@ -435,7 +435,7 @@ export const NetworkServiceIssuesRequestSchema: GenMessage<NetworkServiceIssuesR
   messageDesc(file_metalstack_admin_v2_network, 10);
 
 /**
- * HousekeepingServiceMachineResurrectResponse is the response payload for a network consistent housekeeping request.
+ * NetworkServiceIssuesResponse is the response payload for a network issues request.
  *
  * @generated from message metalstack.admin.v2.NetworkServiceIssuesResponse
  */
@@ -533,7 +533,7 @@ export const NetworkService: GenService<{
     output: typeof NetworkServiceListResponseSchema;
   },
   /**
-   * NetworksConsistent reports inconsistencies between the metal database and ipam
+   * Issues reports inconsistencies between the metal database and ipam
    *
    * @generated from rpc metalstack.admin.v2.NetworkService.Issues
    */
