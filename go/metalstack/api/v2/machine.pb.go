@@ -2762,7 +2762,7 @@ type NeighborNic struct {
 	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	// Identifier the unique identifier of this network interface.
 	// This could either be a macaddress or alias of the interface, e.g. Eth1/1 on some switches.
-	Identifier *string `protobuf:"bytes,2,opt,name=identifier,proto3,oneof" json:"identifier,omitempty"`
+	Identifier string `protobuf:"bytes,2,opt,name=identifier,proto3" json:"identifier,omitempty"`
 	// Hostname the nic belongs to.
 	Hostname      string `protobuf:"bytes,3,opt,name=hostname,proto3" json:"hostname,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -2807,8 +2807,8 @@ func (x *NeighborNic) GetName() string {
 }
 
 func (x *NeighborNic) GetIdentifier() string {
-	if x != nil && x.Identifier != nil {
-		return *x.Identifier
+	if x != nil {
+		return x.Identifier
 	}
 	return ""
 }
@@ -4920,14 +4920,13 @@ const file_metalstack_api_v2_machine_proto_rawDesc = "" +
 	"\x05model\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\x05model\x12\x14\n" +
 	"\x05speed\x18\x06 \x01(\x04R\x05speed\x12<\n" +
 	"\tneighbors\x18\a \x03(\v2\x1e.metalstack.api.v2.NeighborNicR\tneighbors\x12\x1a\n" +
-	"\bhostname\x18\b \x01(\tR\bhostname\"\x88\x01\n" +
+	"\bhostname\x18\b \x01(\tR\bhostname\"t\n" +
 	"\vNeighborNic\x12\x1f\n" +
-	"\x04name\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x04name\x12-\n" +
+	"\x04name\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x04name\x12(\n" +
 	"\n" +
-	"identifier\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01H\x00R\n" +
-	"identifier\x88\x01\x01\x12\x1a\n" +
-	"\bhostname\x18\x03 \x01(\tR\bhostnameB\r\n" +
-	"\v_identifier\"I\n" +
+	"identifier\x18\x02 \x01(\tB\b\xbaH\x05r\x03\x18\x80\x01R\n" +
+	"identifier\x12\x1a\n" +
+	"\bhostname\x18\x03 \x01(\tR\bhostname\"I\n" +
 	"\x12MachineBlockDevice\x12\x1f\n" +
 	"\x04name\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x04name\x12\x12\n" +
 	"\x04size\x18\x02 \x01(\x04R\x04size\"o\n" +
@@ -5442,7 +5441,6 @@ func file_metalstack_api_v2_machine_proto_init() {
 	file_metalstack_api_v2_machine_proto_msgTypes[2].OneofWrappers = []any{}
 	file_metalstack_api_v2_machine_proto_msgTypes[5].OneofWrappers = []any{}
 	file_metalstack_api_v2_machine_proto_msgTypes[23].OneofWrappers = []any{}
-	file_metalstack_api_v2_machine_proto_msgTypes[28].OneofWrappers = []any{}
 	file_metalstack_api_v2_machine_proto_msgTypes[35].OneofWrappers = []any{}
 	file_metalstack_api_v2_machine_proto_msgTypes[41].OneofWrappers = []any{}
 	file_metalstack_api_v2_machine_proto_msgTypes[42].OneofWrappers = []any{}

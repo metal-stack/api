@@ -1096,9 +1096,9 @@ export type NeighborNic = Message<"metalstack.api.v2.NeighborNic"> & {
      * Identifier the unique identifier of this network interface.
      * This could either be a macaddress or alias of the interface, e.g. Eth1/1 on some switches.
      *
-     * @generated from field: optional string identifier = 2;
+     * @generated from field: string identifier = 2;
      */
-    identifier?: string | undefined;
+    identifier: string;
     /**
      * Hostname the nic belongs to.
      *
