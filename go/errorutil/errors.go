@@ -159,7 +159,7 @@ func NewUnimplemented(err error) error {
 
 // NewCodeDeadlineExceeded creates a new CodeDeadlineExceeded error (Connect Code 4) from an underlying error.
 func NewCodeDeadlineExceeded(err error) error {
-	return connect.NewError(connect.CodeUnimplemented, err)
+	return connect.NewError(connect.CodeDeadlineExceeded, err)
 }
 
 // IsNotFound reports whether the error is a Not Found error (Connect Code 5).
