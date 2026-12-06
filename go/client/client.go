@@ -31,6 +31,7 @@ type (
 		Filesystem() adminv2connect.FilesystemServiceClient
 		Housekeeping() adminv2connect.HousekeepingServiceClient
 		Image() adminv2connect.ImageServiceClient
+		Installation() adminv2connect.InstallationServiceClient
 		IP() adminv2connect.IPServiceClient
 		Machine() adminv2connect.MachineServiceClient
 		Network() adminv2connect.NetworkServiceClient
@@ -52,6 +53,7 @@ type (
 		filesystemservice          adminv2connect.FilesystemServiceClient
 		housekeepingservice        adminv2connect.HousekeepingServiceClient
 		imageservice               adminv2connect.ImageServiceClient
+		installationservice        adminv2connect.InstallationServiceClient
 		ipservice                  adminv2connect.IPServiceClient
 		machineservice             adminv2connect.MachineServiceClient
 		networkservice             adminv2connect.NetworkServiceClient
@@ -160,6 +162,12 @@ func (c *client) Adminv2() Adminv2 {
 			connect.WithInterceptors(c.interceptors...),
 			compress.WithAll(compress.LevelBalanced),
 		),
+		installationservice: adminv2connect.NewInstallationServiceClient(
+			c.config.HttpClient(),
+			c.config.BaseURL,
+			connect.WithInterceptors(c.interceptors...),
+			compress.WithAll(compress.LevelBalanced),
+		),
 		ipservice: adminv2connect.NewIPServiceClient(
 			c.config.HttpClient(),
 			c.config.BaseURL,
@@ -256,6 +264,9 @@ func (c *adminv2) Housekeeping() adminv2connect.HousekeepingServiceClient {
 }
 func (c *adminv2) Image() adminv2connect.ImageServiceClient {
 	return c.imageservice
+}
+func (c *adminv2) Installation() adminv2connect.InstallationServiceClient {
+	return c.installationservice
 }
 func (c *adminv2) IP() adminv2connect.IPServiceClient {
 	return c.ipservice

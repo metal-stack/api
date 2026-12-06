@@ -15,6 +15,8 @@ import { HousekeepingService as Adminv2HousekeepingService } from "./metalstack/
 
 import { ImageService as Adminv2ImageService } from "./metalstack/admin/v2/image_pb";
 
+import { InstallationService as Adminv2InstallationService } from "./metalstack/admin/v2/installation_pb";
+
 import { IPService as Adminv2IPService } from "./metalstack/admin/v2/ip_pb";
 
 import { MachineService as Adminv2MachineService } from "./metalstack/admin/v2/machine_pb";
@@ -123,6 +125,8 @@ export interface Adminv2 {
   housekeeping(): ConnectClient<typeof Adminv2HousekeepingService>;
 
   image(): ConnectClient<typeof Adminv2ImageService>;
+
+  installation(): ConnectClient<typeof Adminv2InstallationService>;
 
   ip(): ConnectClient<typeof Adminv2IPService>;
 
@@ -296,6 +300,8 @@ class Adminv2Impl implements Adminv2 {
 
   private _image?: ConnectClient<typeof Adminv2ImageService>;
 
+  private _installation?: ConnectClient<typeof Adminv2InstallationService>;
+
   private _ip?: ConnectClient<typeof Adminv2IPService>;
 
   private _machine?: ConnectClient<typeof Adminv2MachineService>;
@@ -361,6 +367,13 @@ class Adminv2Impl implements Adminv2 {
       this._image = createClient(Adminv2ImageService, this.transport);
     }
     return this._image;
+  }
+
+  installation(): ConnectClient<typeof Adminv2InstallationService> {
+    if (!this._installation) {
+      this._installation = createClient(Adminv2InstallationService, this.transport);
+    }
+    return this._installation;
   }
 
   ip(): ConnectClient<typeof Adminv2IPService> {

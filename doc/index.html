@@ -1449,6 +1449,41 @@
         
           
           <li>
+            <a href="#metalstack%2fadmin%2fv2%2finstallation.proto">metalstack/admin/v2/installation.proto</a>
+            <ul>
+              
+                <li>
+                  <a href="#metalstack.admin.v2.Installation"><span class="badge">M</span>Installation</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.admin.v2.InstallationServiceGetRequest"><span class="badge">M</span>InstallationServiceGetRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.admin.v2.InstallationServiceGetResponse"><span class="badge">M</span>InstallationServiceGetResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.admin.v2.InstallationServiceUpdateRequest"><span class="badge">M</span>InstallationServiceUpdateRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.admin.v2.InstallationServiceUpdateResponse"><span class="badge">M</span>InstallationServiceUpdateResponse</a>
+                </li>
+              
+              
+              
+              
+                <li>
+                  <a href="#metalstack.admin.v2.InstallationService"><span class="badge">S</span>InstallationService</a>
+                </li>
+              
+            </ul>
+          </li>
+        
+          
+          <li>
             <a href="#metalstack%2fapi%2fv2%2fip.proto">metalstack/api/v2/ip.proto</a>
             <ul>
               
@@ -5566,6 +5601,13 @@ TokenUpdate is not guarded with optlock in the backend. </p></td>
                   <td><a href="#string">string</a></td>
                   <td></td>
                   <td><p>BuildDate of the application. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>metal_stack_release_version</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>MetalStackReleaseVersion is the version of the metal-stack release </p></td>
                 </tr>
               
             </tbody>
@@ -12816,6 +12858,177 @@ if placement labels are provided, the machine candidate has an additional anti-a
                 <td><a href="#metalstack.admin.v2.ImageServiceUsageRequest">ImageServiceUsageRequest</a></td>
                 <td><a href="#metalstack.admin.v2.ImageServiceUsageResponse">ImageServiceUsageResponse</a></td>
                 <td><p>Returns the usage of images.</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+
+        
+    
+      
+      <div class="file-heading">
+        <h2 id="metalstack/admin/v2/installation.proto">metalstack/admin/v2/installation.proto</h2><a href="#title">Top</a>
+      </div>
+      <p></p>
+
+      
+        <h3 id="metalstack.admin.v2.Installation">Installation</h3>
+        <p>Installation describes this metal-stack installation</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of this installation, is generated once during installation. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>description</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Description of this installation </p></td>
+                </tr>
+              
+                <tr>
+                  <td>contact_details</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>ContactDetails contains contact information for support purposes. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.admin.v2.InstallationServiceGetRequest">InstallationServiceGetRequest</h3>
+        <p>InstallationServiceGetRequest is the request payload to get the installation details.</p>
+
+        
+
+        
+      
+        <h3 id="metalstack.admin.v2.InstallationServiceGetResponse">InstallationServiceGetResponse</h3>
+        <p>InstallationServiceGetResponse returns the actual installation.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>installation</td>
+                  <td><a href="#metalstack.admin.v2.Installation">Installation</a></td>
+                  <td></td>
+                  <td><p>Installation details </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.admin.v2.InstallationServiceUpdateRequest">InstallationServiceUpdateRequest</h3>
+        <p>InstallationServiceUpdateRequest is the request payload to update the installation details.</p><p>UUID can not be updated because it is generated once on initial installation.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>description</td>
+                  <td><a href="#string">string</a></td>
+                  <td>optional</td>
+                  <td><p>Description of this installation </p></td>
+                </tr>
+              
+                <tr>
+                  <td>contact_details</td>
+                  <td><a href="#string">string</a></td>
+                  <td>optional</td>
+                  <td><p>ContactDetails contains contact information for support purposes. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>update_meta</td>
+                  <td><a href="#metalstack.api.v2.UpdateMeta">metalstack.api.v2.UpdateMeta</a></td>
+                  <td></td>
+                  <td><p>UpdateMeta contains the timestamp and strategy to be used in this update request. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.admin.v2.InstallationServiceUpdateResponse">InstallationServiceUpdateResponse</h3>
+        <p>InstallationServiceUpdateRequest is the response payload to a update installation request.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>installation</td>
+                  <td><a href="#metalstack.admin.v2.Installation">Installation</a></td>
+                  <td></td>
+                  <td><p>Installation details </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+
+      
+
+      
+
+      
+        <h3 id="metalstack.admin.v2.InstallationService">InstallationService</h3>
+        <p>InstallationService provides details about the actual metal-stack installation.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Method Name</td><td>Request Type</td><td>Response Type</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>Get</td>
+                <td><a href="#metalstack.admin.v2.InstallationServiceGetRequest">InstallationServiceGetRequest</a></td>
+                <td><a href="#metalstack.admin.v2.InstallationServiceGetResponse">InstallationServiceGetResponse</a></td>
+                <td><p>Get the current installation details</p></td>
+              </tr>
+            
+              <tr>
+                <td>Update</td>
+                <td><a href="#metalstack.admin.v2.InstallationServiceUpdateRequest">InstallationServiceUpdateRequest</a></td>
+                <td><a href="#metalstack.admin.v2.InstallationServiceUpdateResponse">InstallationServiceUpdateResponse</a></td>
+                <td><p>Update the current installation details</p></td>
               </tr>
             
           </tbody>

@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package metalstack.admin.v2;
+
+import "buf/validate/validate.proto";
+import "metalstack/api/v2/common.proto";
+import "metalstack/api/v2/predefined_rules.proto";
+
+// InstallationService provides details about the actual metal-stack installation.
+service InstallationService {
+  // Get the current installation details
+  rpc Get(InstallationServiceGetRequest) returns (InstallationServiceGetResponse) {
+    option (metalstack.api.v2.admin_roles) = ADMIN_ROLE_VIEWER;
+    option (metalstack.api.v2.auditing) = AUDITING_EXCLUDED;
+  }
+  // Update the current installation details
+  rpc Update(InstallationServiceUpdateRequest) returns (InstallationServiceUpdateResponse) {
+    option (metalstack.api.v2.admin_roles) = ADMIN_ROLE_EDITOR;
+    option (metalstack.api.v2.auditing) = AUDITING_INCLUDED;
+  }
+}
+
+// Installation describes this metal-stack installation
+message Installation {
+  // UUID of this installation, is generated once during installation.
+  string uuid = 1 [(buf.validate.field).string.uuid = true];
+  // Description of this installation
+  string description = 2 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
+  // ContactDetails contains contact information for support purposes.
+  string contact_details = 3 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
+}
+
+// InstallationServiceGetRequest is the request payload to get the installation details.
+message InstallationServiceGetRequest {}
+
+// InstallationServiceGetResponse returns the actual installation.
+message InstallationServiceGetResponse {
+  // Installation details
+  Installation installation = 1;
+}
+
+// InstallationServiceUpdateRequest is the request payload to update the installation details.
+// UUID can not be updated because it is generated once on initial installation.
+message InstallationServiceUpdateRequest {
+  // Description of this installation
+  optional string description = 1 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
+  // ContactDetails contains contact information for support purposes.
+  optional string contact_details = 2 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
+  // UpdateMeta contains the timestamp and strategy to be used in this update request.
+  metalstack.api.v2.UpdateMeta update_meta = 3 [(buf.validate.field).required = true];
+}
+
+// InstallationServiceUpdateRequest is the response payload to a update installation request.
+message InstallationServiceUpdateResponse {
+  // Installation details
+  Installation installation = 1;
+}

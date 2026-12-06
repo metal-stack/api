@@ -7,6 +7,7 @@ import metalstack.admin.v2.component_connect as admin_component_connect
 import metalstack.admin.v2.filesystem_connect as admin_filesystem_connect
 import metalstack.admin.v2.housekeeping_connect as admin_housekeeping_connect
 import metalstack.admin.v2.image_connect as admin_image_connect
+import metalstack.admin.v2.installation_connect as admin_installation_connect
 import metalstack.admin.v2.ip_connect as admin_ip_connect
 import metalstack.admin.v2.machine_connect as admin_machine_connect
 import metalstack.admin.v2.network_connect as admin_network_connect
@@ -95,6 +96,9 @@ class Client:
 
         def image(self):
             return admin_image_connect.ImageServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
+
+        def installation(self):
+            return admin_installation_connect.InstallationServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
 
         def ip(self):
             return admin_ip_connect.IPServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)

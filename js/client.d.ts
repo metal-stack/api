@@ -5,6 +5,7 @@ import { ComponentService as Adminv2ComponentService } from "./metalstack/admin/
 import { FilesystemService as Adminv2FilesystemService } from "./metalstack/admin/v2/filesystem_pb";
 import { HousekeepingService as Adminv2HousekeepingService } from "./metalstack/admin/v2/housekeeping_pb";
 import { ImageService as Adminv2ImageService } from "./metalstack/admin/v2/image_pb";
+import { InstallationService as Adminv2InstallationService } from "./metalstack/admin/v2/installation_pb";
 import { IPService as Adminv2IPService } from "./metalstack/admin/v2/ip_pb";
 import { MachineService as Adminv2MachineService } from "./metalstack/admin/v2/machine_pb";
 import { NetworkService as Adminv2NetworkService } from "./metalstack/admin/v2/network_pb";
@@ -58,6 +59,7 @@ export interface Adminv2 {
     filesystem(): ConnectClient<typeof Adminv2FilesystemService>;
     housekeeping(): ConnectClient<typeof Adminv2HousekeepingService>;
     image(): ConnectClient<typeof Adminv2ImageService>;
+    installation(): ConnectClient<typeof Adminv2InstallationService>;
     ip(): ConnectClient<typeof Adminv2IPService>;
     machine(): ConnectClient<typeof Adminv2MachineService>;
     network(): ConnectClient<typeof Adminv2NetworkService>;
