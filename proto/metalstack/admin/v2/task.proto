@@ -82,6 +82,8 @@ message TaskServiceListRequest {
 message TaskServiceListResponse {
   // Tasks contains the list of requested tasks.
   repeated TaskInfo tasks = 1;
+  // NextPage is the page of tasks to return when paging was used.
+  optional uint32 next_page = 2;
 }
 
 // TaskInfo contains details of an asynchronous task.

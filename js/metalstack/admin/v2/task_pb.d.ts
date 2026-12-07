@@ -154,6 +154,12 @@ export type TaskServiceListResponse = Message<"metalstack.admin.v2.TaskServiceLi
      * @generated from field: repeated metalstack.admin.v2.TaskInfo tasks = 1;
      */
     tasks: TaskInfo[];
+    /**
+     * NextPage is the page of tasks to return when paging was used.
+     *
+     * @generated from field: optional uint32 next_page = 2;
+     */
+    nextPage?: number | undefined;
 };
 /**
  * Describes the message metalstack.admin.v2.TaskServiceListResponse.

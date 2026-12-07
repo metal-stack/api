@@ -442,7 +442,9 @@ func (x *TaskServiceListRequest) GetPage() uint32 {
 type TaskServiceListResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Tasks contains the list of requested tasks.
-	Tasks         []*TaskInfo `protobuf:"bytes,1,rep,name=tasks,proto3" json:"tasks,omitempty"`
+	Tasks []*TaskInfo `protobuf:"bytes,1,rep,name=tasks,proto3" json:"tasks,omitempty"`
+	// NextPage is the page of tasks to return when paging was used.
+	NextPage      *uint32 `protobuf:"varint,2,opt,name=next_page,json=nextPage,proto3,oneof" json:"next_page,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -482,6 +484,13 @@ func (x *TaskServiceListResponse) GetTasks() []*TaskInfo {
 		return x.Tasks
 	}
 	return nil
+}
+
+func (x *TaskServiceListResponse) GetNextPage() uint32 {
+	if x != nil && x.NextPage != nil {
+		return *x.NextPage
+	}
+	return 0
 }
 
 // TaskInfo contains details of an asynchronous task.
@@ -711,9 +720,12 @@ const file_metalstack_admin_v2_task_proto_rawDesc = "" +
 	"\x04page\x18\x03 \x01(\rH\x02R\x04page\x88\x01\x01B\b\n" +
 	"\x06_queueB\b\n" +
 	"\x06_countB\a\n" +
-	"\x05_page\"N\n" +
+	"\x05_page\"~\n" +
 	"\x17TaskServiceListResponse\x123\n" +
-	"\x05tasks\x18\x01 \x03(\v2\x1d.metalstack.admin.v2.TaskInfoR\x05tasks\"\xa4\x05\n" +
+	"\x05tasks\x18\x01 \x03(\v2\x1d.metalstack.admin.v2.TaskInfoR\x05tasks\x12 \n" +
+	"\tnext_page\x18\x02 \x01(\rH\x00R\bnextPage\x88\x01\x01B\f\n" +
+	"\n" +
+	"_next_page\"\xa4\x05\n" +
 	"\bTaskInfo\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05queue\x18\x02 \x01(\tR\x05queue\x12\x12\n" +
@@ -814,6 +826,7 @@ func file_metalstack_admin_v2_task_proto_init() {
 		return
 	}
 	file_metalstack_admin_v2_task_proto_msgTypes[6].OneofWrappers = []any{}
+	file_metalstack_admin_v2_task_proto_msgTypes[7].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
