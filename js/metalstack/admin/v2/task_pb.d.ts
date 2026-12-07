@@ -126,16 +126,18 @@ export type TaskServiceListRequest = Message<"metalstack.admin.v2.TaskServiceLis
     queue?: string | undefined;
     /**
      * Count is the number of tasks to return.
+     * If count and since is specified, whatever condition fires first gets active.
      *
      * @generated from field: optional uint32 count = 2;
      */
     count?: number | undefined;
     /**
-     * Page is the page of tasks to return.
+     * Since is the timespan since when from now the tasks should get returned.
+     * If count and since is specified, whatever condition fires first gets active.
      *
-     * @generated from field: optional uint32 page = 3;
+     * @generated from field: optional google.protobuf.Duration since = 3;
      */
-    page?: number | undefined;
+    since?: Duration | undefined;
 };
 /**
  * Describes the message metalstack.admin.v2.TaskServiceListRequest.
@@ -154,12 +156,6 @@ export type TaskServiceListResponse = Message<"metalstack.admin.v2.TaskServiceLi
      * @generated from field: repeated metalstack.admin.v2.TaskInfo tasks = 1;
      */
     tasks: TaskInfo[];
-    /**
-     * NextPage is the page of tasks to return when paging was used.
-     *
-     * @generated from field: optional uint32 next_page = 2;
-     */
-    nextPage?: number | undefined;
 };
 /**
  * Describes the message metalstack.admin.v2.TaskServiceListResponse.

@@ -73,17 +73,17 @@ message TaskServiceListRequest {
   // Will return tasks from all queues if not specified.
   optional string queue = 1;
   // Count is the number of tasks to return.
+  // If count and since is specified, whatever condition fires first gets active.
   optional uint32 count = 2;
-  // Page is the page of tasks to return.
-  optional uint32 page = 3;
+  // Since is the timespan since when from now the tasks should get returned.
+  // If count and since is specified, whatever condition fires first gets active.
+  optional google.protobuf.Duration since = 3;
 }
 
 // TaskServiceListResponse is the response payload for listing tasks.
 message TaskServiceListResponse {
   // Tasks contains the list of requested tasks.
   repeated TaskInfo tasks = 1;
-  // NextPage is the page of tasks to return when paging was used.
-  optional uint32 next_page = 2;
 }
 
 // TaskInfo contains details of an asynchronous task.

@@ -380,9 +380,11 @@ type TaskServiceListRequest struct {
 	// Will return tasks from all queues if not specified.
 	Queue *string `protobuf:"bytes,1,opt,name=queue,proto3,oneof" json:"queue,omitempty"`
 	// Count is the number of tasks to return.
+	// If count and since is specified, whatever condition fires first gets active.
 	Count *uint32 `protobuf:"varint,2,opt,name=count,proto3,oneof" json:"count,omitempty"`
-	// Page is the page of tasks to return.
-	Page          *uint32 `protobuf:"varint,3,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	// Since is the timespan since when from now the tasks should get returned.
+	// If count and since is specified, whatever condition fires first gets active.
+	Since         *durationpb.Duration `protobuf:"bytes,3,opt,name=since,proto3,oneof" json:"since,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -431,20 +433,18 @@ func (x *TaskServiceListRequest) GetCount() uint32 {
 	return 0
 }
 
-func (x *TaskServiceListRequest) GetPage() uint32 {
-	if x != nil && x.Page != nil {
-		return *x.Page
+func (x *TaskServiceListRequest) GetSince() *durationpb.Duration {
+	if x != nil {
+		return x.Since
 	}
-	return 0
+	return nil
 }
 
 // TaskServiceListResponse is the response payload for listing tasks.
 type TaskServiceListResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Tasks contains the list of requested tasks.
-	Tasks []*TaskInfo `protobuf:"bytes,1,rep,name=tasks,proto3" json:"tasks,omitempty"`
-	// NextPage is the page of tasks to return when paging was used.
-	NextPage      *uint32 `protobuf:"varint,2,opt,name=next_page,json=nextPage,proto3,oneof" json:"next_page,omitempty"`
+	Tasks         []*TaskInfo `protobuf:"bytes,1,rep,name=tasks,proto3" json:"tasks,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -484,13 +484,6 @@ func (x *TaskServiceListResponse) GetTasks() []*TaskInfo {
 		return x.Tasks
 	}
 	return nil
-}
-
-func (x *TaskServiceListResponse) GetNextPage() uint32 {
-	if x != nil && x.NextPage != nil {
-		return *x.NextPage
-	}
-	return 0
 }
 
 // TaskInfo contains details of an asynchronous task.
@@ -713,19 +706,16 @@ const file_metalstack_admin_v2_task_proto_rawDesc = "" +
 	"\x19TaskServiceDeleteResponse\"\x1a\n" +
 	"\x18TaskServiceQueuesRequest\"3\n" +
 	"\x19TaskServiceQueuesResponse\x12\x16\n" +
-	"\x06queues\x18\x01 \x03(\tR\x06queues\"\x84\x01\n" +
+	"\x06queues\x18\x01 \x03(\tR\x06queues\"\xa2\x01\n" +
 	"\x16TaskServiceListRequest\x12\x19\n" +
 	"\x05queue\x18\x01 \x01(\tH\x00R\x05queue\x88\x01\x01\x12\x19\n" +
-	"\x05count\x18\x02 \x01(\rH\x01R\x05count\x88\x01\x01\x12\x17\n" +
-	"\x04page\x18\x03 \x01(\rH\x02R\x04page\x88\x01\x01B\b\n" +
+	"\x05count\x18\x02 \x01(\rH\x01R\x05count\x88\x01\x01\x124\n" +
+	"\x05since\x18\x03 \x01(\v2\x19.google.protobuf.DurationH\x02R\x05since\x88\x01\x01B\b\n" +
 	"\x06_queueB\b\n" +
-	"\x06_countB\a\n" +
-	"\x05_page\"~\n" +
+	"\x06_countB\b\n" +
+	"\x06_since\"N\n" +
 	"\x17TaskServiceListResponse\x123\n" +
-	"\x05tasks\x18\x01 \x03(\v2\x1d.metalstack.admin.v2.TaskInfoR\x05tasks\x12 \n" +
-	"\tnext_page\x18\x02 \x01(\rH\x00R\bnextPage\x88\x01\x01B\f\n" +
-	"\n" +
-	"_next_page\"\xa4\x05\n" +
+	"\x05tasks\x18\x01 \x03(\v2\x1d.metalstack.admin.v2.TaskInfoR\x05tasks\"\xa4\x05\n" +
 	"\bTaskInfo\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05queue\x18\x02 \x01(\tR\x05queue\x12\x12\n" +
@@ -792,32 +782,33 @@ var file_metalstack_admin_v2_task_proto_goTypes = []any{
 	(*TaskServiceListRequest)(nil),    // 7: metalstack.admin.v2.TaskServiceListRequest
 	(*TaskServiceListResponse)(nil),   // 8: metalstack.admin.v2.TaskServiceListResponse
 	(*TaskInfo)(nil),                  // 9: metalstack.admin.v2.TaskInfo
-	(*timestamppb.Timestamp)(nil),     // 10: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),       // 11: google.protobuf.Duration
+	(*durationpb.Duration)(nil),       // 10: google.protobuf.Duration
+	(*timestamppb.Timestamp)(nil),     // 11: google.protobuf.Timestamp
 }
 var file_metalstack_admin_v2_task_proto_depIdxs = []int32{
 	9,  // 0: metalstack.admin.v2.TaskServiceGetResponse.task:type_name -> metalstack.admin.v2.TaskInfo
-	9,  // 1: metalstack.admin.v2.TaskServiceListResponse.tasks:type_name -> metalstack.admin.v2.TaskInfo
-	0,  // 2: metalstack.admin.v2.TaskInfo.state:type_name -> metalstack.admin.v2.TaskState
-	10, // 3: metalstack.admin.v2.TaskInfo.last_failed_at:type_name -> google.protobuf.Timestamp
-	11, // 4: metalstack.admin.v2.TaskInfo.timeout:type_name -> google.protobuf.Duration
-	10, // 5: metalstack.admin.v2.TaskInfo.deadline:type_name -> google.protobuf.Timestamp
-	10, // 6: metalstack.admin.v2.TaskInfo.next_process_at:type_name -> google.protobuf.Timestamp
-	11, // 7: metalstack.admin.v2.TaskInfo.retention:type_name -> google.protobuf.Duration
-	10, // 8: metalstack.admin.v2.TaskInfo.completed_at:type_name -> google.protobuf.Timestamp
-	1,  // 9: metalstack.admin.v2.TaskService.Get:input_type -> metalstack.admin.v2.TaskServiceGetRequest
-	3,  // 10: metalstack.admin.v2.TaskService.Delete:input_type -> metalstack.admin.v2.TaskServiceDeleteRequest
-	5,  // 11: metalstack.admin.v2.TaskService.Queues:input_type -> metalstack.admin.v2.TaskServiceQueuesRequest
-	7,  // 12: metalstack.admin.v2.TaskService.List:input_type -> metalstack.admin.v2.TaskServiceListRequest
-	2,  // 13: metalstack.admin.v2.TaskService.Get:output_type -> metalstack.admin.v2.TaskServiceGetResponse
-	4,  // 14: metalstack.admin.v2.TaskService.Delete:output_type -> metalstack.admin.v2.TaskServiceDeleteResponse
-	6,  // 15: metalstack.admin.v2.TaskService.Queues:output_type -> metalstack.admin.v2.TaskServiceQueuesResponse
-	8,  // 16: metalstack.admin.v2.TaskService.List:output_type -> metalstack.admin.v2.TaskServiceListResponse
-	13, // [13:17] is the sub-list for method output_type
-	9,  // [9:13] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	10, // 1: metalstack.admin.v2.TaskServiceListRequest.since:type_name -> google.protobuf.Duration
+	9,  // 2: metalstack.admin.v2.TaskServiceListResponse.tasks:type_name -> metalstack.admin.v2.TaskInfo
+	0,  // 3: metalstack.admin.v2.TaskInfo.state:type_name -> metalstack.admin.v2.TaskState
+	11, // 4: metalstack.admin.v2.TaskInfo.last_failed_at:type_name -> google.protobuf.Timestamp
+	10, // 5: metalstack.admin.v2.TaskInfo.timeout:type_name -> google.protobuf.Duration
+	11, // 6: metalstack.admin.v2.TaskInfo.deadline:type_name -> google.protobuf.Timestamp
+	11, // 7: metalstack.admin.v2.TaskInfo.next_process_at:type_name -> google.protobuf.Timestamp
+	10, // 8: metalstack.admin.v2.TaskInfo.retention:type_name -> google.protobuf.Duration
+	11, // 9: metalstack.admin.v2.TaskInfo.completed_at:type_name -> google.protobuf.Timestamp
+	1,  // 10: metalstack.admin.v2.TaskService.Get:input_type -> metalstack.admin.v2.TaskServiceGetRequest
+	3,  // 11: metalstack.admin.v2.TaskService.Delete:input_type -> metalstack.admin.v2.TaskServiceDeleteRequest
+	5,  // 12: metalstack.admin.v2.TaskService.Queues:input_type -> metalstack.admin.v2.TaskServiceQueuesRequest
+	7,  // 13: metalstack.admin.v2.TaskService.List:input_type -> metalstack.admin.v2.TaskServiceListRequest
+	2,  // 14: metalstack.admin.v2.TaskService.Get:output_type -> metalstack.admin.v2.TaskServiceGetResponse
+	4,  // 15: metalstack.admin.v2.TaskService.Delete:output_type -> metalstack.admin.v2.TaskServiceDeleteResponse
+	6,  // 16: metalstack.admin.v2.TaskService.Queues:output_type -> metalstack.admin.v2.TaskServiceQueuesResponse
+	8,  // 17: metalstack.admin.v2.TaskService.List:output_type -> metalstack.admin.v2.TaskServiceListResponse
+	14, // [14:18] is the sub-list for method output_type
+	10, // [10:14] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_metalstack_admin_v2_task_proto_init() }
@@ -826,7 +817,6 @@ func file_metalstack_admin_v2_task_proto_init() {
 		return
 	}
 	file_metalstack_admin_v2_task_proto_msgTypes[6].OneofWrappers = []any{}
-	file_metalstack_admin_v2_task_proto_msgTypes[7].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
