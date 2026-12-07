@@ -10,7 +10,7 @@ import "metalstack/api/v2/predefined_rules.proto";
 service VersionService {
   // Returns the version of the application.
   rpc Get(VersionServiceGetRequest) returns (VersionServiceGetResponse) {
-    option (visibility) = VISIBILITY_PUBLIC;
+    option (visibility) = VISIBILITY_SELF;
     option (auditing) = AUDITING_EXCLUDED;
   }
 }

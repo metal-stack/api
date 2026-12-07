@@ -480,14 +480,13 @@ var getServicePermissions = sync.OnceValue(func() *ServicePermissions {
 			Public: map[string]bool{
 				"/grpc.reflection.v1.ServerReflection/ServerReflectionInfo":      true,
 				"/grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo": true,
-				"/metalstack.api.v2.HealthService/Get":                           true,
 				"/metalstack.api.v2.MethodService/List":                          true,
-				"/metalstack.api.v2.VersionService/Get":                          true,
 			},
 			Self: map[string]bool{
 				"/metalstack.api.v2.EnvironmentService/Info":        true,
 				"/metalstack.api.v2.FilesystemService/Get":          true,
 				"/metalstack.api.v2.FilesystemService/List":         true,
+				"/metalstack.api.v2.HealthService/Get":              true,
 				"/metalstack.api.v2.ImageService/Get":               true,
 				"/metalstack.api.v2.ImageService/Latest":            true,
 				"/metalstack.api.v2.ImageService/List":              true,
@@ -513,6 +512,7 @@ var getServicePermissions = sync.OnceValue(func() *ServicePermissions {
 				"/metalstack.api.v2.TokenService/Revoke":            true,
 				"/metalstack.api.v2.TokenService/Update":            true,
 				"/metalstack.api.v2.UserService/Get":                true,
+				"/metalstack.api.v2.VersionService/Get":             true,
 			},
 			Admin: map[string]bool{
 				"/metalstack.admin.v2.AuditService/Get":                        true,

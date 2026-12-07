@@ -203,7 +203,7 @@ const file_metalstack_api_v2_version_proto_rawDesc = "" +
 	"\x19VersionServiceGetResponse\x124\n" +
 	"\aversion\x18\x01 \x01(\v2\x1a.metalstack.api.v2.VersionR\aversion2|\n" +
 	"\x0eVersionService\x12j\n" +
-	"\x03Get\x12+.metalstack.api.v2.VersionServiceGetRequest\x1a,.metalstack.api.v2.VersionServiceGetResponse\"\b\xd8\xf3\x18\x01\xe0\xf3\x18\x02B\xc2\x01\n" +
+	"\x03Get\x12+.metalstack.api.v2.VersionServiceGetRequest\x1a,.metalstack.api.v2.VersionServiceGetResponse\"\b\xd8\xf3\x18\x02\xe0\xf3\x18\x02B\xc2\x01\n" +
 	"\x15com.metalstack.api.v2B\fVersionProtoP\x01Z5github.com/metal-stack/api/go/metalstack/api/v2;apiv2\xa2\x02\x03MAX\xaa\x02\x11Metalstack.Api.V2\xca\x02\x11Metalstack\\Api\\V2\xe2\x02\x1dMetalstack\\Api\\V2\\GPBMetadata\xea\x02\x13Metalstack::Api::V2b\x06proto3"
 
 var (
