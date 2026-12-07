@@ -4,10 +4,10 @@ import pyqwest
 
 import metalstack.admin.v2.audit_connect as admin_audit_connect
 import metalstack.admin.v2.component_connect as admin_component_connect
+import metalstack.admin.v2.environment_connect as admin_environment_connect
 import metalstack.admin.v2.filesystem_connect as admin_filesystem_connect
 import metalstack.admin.v2.housekeeping_connect as admin_housekeeping_connect
 import metalstack.admin.v2.image_connect as admin_image_connect
-import metalstack.admin.v2.installation_connect as admin_installation_connect
 import metalstack.admin.v2.ip_connect as admin_ip_connect
 import metalstack.admin.v2.machine_connect as admin_machine_connect
 import metalstack.admin.v2.network_connect as admin_network_connect
@@ -23,6 +23,7 @@ import metalstack.admin.v2.token_connect as admin_token_connect
 import metalstack.admin.v2.vpn_connect as admin_vpn_connect
 
 import metalstack.api.v2.audit_connect as api_audit_connect
+import metalstack.api.v2.environment_connect as api_environment_connect
 import metalstack.api.v2.filesystem_connect as api_filesystem_connect
 import metalstack.api.v2.health_connect as api_health_connect
 import metalstack.api.v2.image_connect as api_image_connect
@@ -88,6 +89,9 @@ class Client:
         def component(self):
             return admin_component_connect.ComponentServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
 
+        def environment(self):
+            return admin_environment_connect.EnvironmentServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
+
         def filesystem(self):
             return admin_filesystem_connect.FilesystemServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
 
@@ -96,9 +100,6 @@ class Client:
 
         def image(self):
             return admin_image_connect.ImageServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
-
-        def installation(self):
-            return admin_installation_connect.InstallationServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
 
         def ip(self):
             return admin_ip_connect.IPServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
@@ -149,6 +150,9 @@ class Client:
 
         def audit(self):
             return api_audit_connect.AuditServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
+
+        def environment(self):
+            return api_environment_connect.EnvironmentServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)
 
         def filesystem(self):
             return api_filesystem_connect.FilesystemServiceClientSync(address=self._baseurl, http_client=self._client, interceptors=self._interceptors)

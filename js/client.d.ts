@@ -2,10 +2,10 @@ import { Interceptor } from "@connectrpc/connect";
 import type { Client as ConnectClient } from "@connectrpc/connect";
 import { AuditService as Adminv2AuditService } from "./metalstack/admin/v2/audit_pb";
 import { ComponentService as Adminv2ComponentService } from "./metalstack/admin/v2/component_pb";
+import { EnvironmentService as Adminv2EnvironmentService } from "./metalstack/admin/v2/environment_pb";
 import { FilesystemService as Adminv2FilesystemService } from "./metalstack/admin/v2/filesystem_pb";
 import { HousekeepingService as Adminv2HousekeepingService } from "./metalstack/admin/v2/housekeeping_pb";
 import { ImageService as Adminv2ImageService } from "./metalstack/admin/v2/image_pb";
-import { InstallationService as Adminv2InstallationService } from "./metalstack/admin/v2/installation_pb";
 import { IPService as Adminv2IPService } from "./metalstack/admin/v2/ip_pb";
 import { MachineService as Adminv2MachineService } from "./metalstack/admin/v2/machine_pb";
 import { NetworkService as Adminv2NetworkService } from "./metalstack/admin/v2/network_pb";
@@ -20,6 +20,7 @@ import { TenantService as Adminv2TenantService } from "./metalstack/admin/v2/ten
 import { TokenService as Adminv2TokenService } from "./metalstack/admin/v2/token_pb";
 import { VPNService as Adminv2VPNService } from "./metalstack/admin/v2/vpn_pb";
 import { AuditService as Apiv2AuditService } from "./metalstack/api/v2/audit_pb";
+import { EnvironmentService as Apiv2EnvironmentService } from "./metalstack/api/v2/environment_pb";
 import { FilesystemService as Apiv2FilesystemService } from "./metalstack/api/v2/filesystem_pb";
 import { HealthService as Apiv2HealthService } from "./metalstack/api/v2/health_pb";
 import { ImageService as Apiv2ImageService } from "./metalstack/api/v2/image_pb";
@@ -56,10 +57,10 @@ export interface Client {
 export interface Adminv2 {
     audit(): ConnectClient<typeof Adminv2AuditService>;
     component(): ConnectClient<typeof Adminv2ComponentService>;
+    environment(): ConnectClient<typeof Adminv2EnvironmentService>;
     filesystem(): ConnectClient<typeof Adminv2FilesystemService>;
     housekeeping(): ConnectClient<typeof Adminv2HousekeepingService>;
     image(): ConnectClient<typeof Adminv2ImageService>;
-    installation(): ConnectClient<typeof Adminv2InstallationService>;
     ip(): ConnectClient<typeof Adminv2IPService>;
     machine(): ConnectClient<typeof Adminv2MachineService>;
     network(): ConnectClient<typeof Adminv2NetworkService>;
@@ -76,6 +77,7 @@ export interface Adminv2 {
 }
 export interface Apiv2 {
     audit(): ConnectClient<typeof Apiv2AuditService>;
+    environment(): ConnectClient<typeof Apiv2EnvironmentService>;
     filesystem(): ConnectClient<typeof Apiv2FilesystemService>;
     health(): ConnectClient<typeof Apiv2HealthService>;
     image(): ConnectClient<typeof Apiv2ImageService>;
