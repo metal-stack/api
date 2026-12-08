@@ -68,14 +68,14 @@ class TaskServiceQueuesResponse(_message.Message):
     def __init__(self, queues: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class TaskServiceListRequest(_message.Message):
-    __slots__ = ("queue", "count", "page")
+    __slots__ = ("queue", "count", "since")
     QUEUE_FIELD_NUMBER: _ClassVar[int]
     COUNT_FIELD_NUMBER: _ClassVar[int]
-    PAGE_FIELD_NUMBER: _ClassVar[int]
+    SINCE_FIELD_NUMBER: _ClassVar[int]
     queue: str
     count: int
-    page: int
-    def __init__(self, queue: _Optional[str] = ..., count: _Optional[int] = ..., page: _Optional[int] = ...) -> None: ...
+    since: _duration_pb2.Duration
+    def __init__(self, queue: _Optional[str] = ..., count: _Optional[int] = ..., since: _Optional[_Union[datetime.timedelta, _duration_pb2.Duration, _Mapping]] = ...) -> None: ...
 
 class TaskServiceListResponse(_message.Message):
     __slots__ = ("tasks",)

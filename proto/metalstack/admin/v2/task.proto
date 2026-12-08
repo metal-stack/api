@@ -12,7 +12,7 @@ service TaskService {
   rpc Get(TaskServiceGetRequest) returns (TaskServiceGetResponse) {
     option (metalstack.api.v2.admin_roles) = ADMIN_ROLE_EDITOR;
     option (metalstack.api.v2.admin_roles) = ADMIN_ROLE_VIEWER;
-    option (metalstack.api.v2.auditing) = AUDITING_INCLUDED;
+    option (metalstack.api.v2.auditing) = AUDITING_EXCLUDED;
   }
   // Deletes the task with the specified identifier.
   rpc Delete(TaskServiceDeleteRequest) returns (TaskServiceDeleteResponse) {
@@ -23,13 +23,13 @@ service TaskService {
   rpc Queues(TaskServiceQueuesRequest) returns (TaskServiceQueuesResponse) {
     option (metalstack.api.v2.admin_roles) = ADMIN_ROLE_EDITOR;
     option (metalstack.api.v2.admin_roles) = ADMIN_ROLE_VIEWER;
-    option (metalstack.api.v2.auditing) = AUDITING_INCLUDED;
+    option (metalstack.api.v2.auditing) = AUDITING_EXCLUDED;
   }
   // Returns the list of all tasks.
   rpc List(TaskServiceListRequest) returns (TaskServiceListResponse) {
     option (metalstack.api.v2.admin_roles) = ADMIN_ROLE_EDITOR;
     option (metalstack.api.v2.admin_roles) = ADMIN_ROLE_VIEWER;
-    option (metalstack.api.v2.auditing) = AUDITING_INCLUDED;
+    option (metalstack.api.v2.auditing) = AUDITING_EXCLUDED;
   }
 }
 
@@ -73,9 +73,11 @@ message TaskServiceListRequest {
   // Will return tasks from all queues if not specified.
   optional string queue = 1;
   // Count is the number of tasks to return.
+  // If count and since is specified, whatever condition fires first gets active.
   optional uint32 count = 2;
-  // Page is the page of tasks to return.
-  optional uint32 page = 3;
+  // Since is the timespan since when from now the tasks should get returned.
+  // If count and since is specified, whatever condition fires first gets active.
+  optional google.protobuf.Duration since = 3;
 }
 
 // TaskServiceListResponse is the response payload for listing tasks.
