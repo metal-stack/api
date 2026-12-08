@@ -19021,14 +19021,16 @@ Will return tasks from all queues if not specified. </p></td>
                   <td>count</td>
                   <td><a href="#uint32">uint32</a></td>
                   <td>optional</td>
-                  <td><p>Count is the number of tasks to return. </p></td>
+                  <td><p>Count is the number of tasks to return.
+If count and since is specified, whatever condition fires first gets active. </p></td>
                 </tr>
               
                 <tr>
-                  <td>page</td>
-                  <td><a href="#uint32">uint32</a></td>
+                  <td>since</td>
+                  <td><a href="#google.protobuf.Duration">google.protobuf.Duration</a></td>
                   <td>optional</td>
-                  <td><p>Page is the page of tasks to return. </p></td>
+                  <td><p>Since is the timespan since when from now the tasks should get returned.
+If count and since is specified, whatever condition fires first gets active. </p></td>
                 </tr>
               
             </tbody>
