@@ -749,12 +749,12 @@ const file_metalstack_admin_v2_task_proto_rawDesc = "" +
 	"\x16TASK_STATE_AGGREGATING\x10\a\x1a\x0f\x82\xb2\x19\vaggregating2\xd1\x03\n" +
 	"\vTaskService\x12j\n" +
 	"\x03Get\x12*.metalstack.admin.v2.TaskServiceGetRequest\x1a+.metalstack.admin.v2.TaskServiceGetResponse\"\n" +
-	"\xd2\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01\x12r\n" +
+	"\xd2\xf3\x18\x02\x01\x02\xe0\xf3\x18\x02\x12r\n" +
 	"\x06Delete\x12-.metalstack.admin.v2.TaskServiceDeleteRequest\x1a..metalstack.admin.v2.TaskServiceDeleteResponse\"\t\xd2\xf3\x18\x01\x01\xe0\xf3\x18\x01\x12s\n" +
 	"\x06Queues\x12-.metalstack.admin.v2.TaskServiceQueuesRequest\x1a..metalstack.admin.v2.TaskServiceQueuesResponse\"\n" +
-	"\xd2\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01\x12m\n" +
+	"\xd2\xf3\x18\x02\x01\x02\xe0\xf3\x18\x02\x12m\n" +
 	"\x04List\x12+.metalstack.admin.v2.TaskServiceListRequest\x1a,.metalstack.admin.v2.TaskServiceListResponse\"\n" +
-	"\xd2\xf3\x18\x02\x01\x02\xe0\xf3\x18\x01B\xcd\x01\n" +
+	"\xd2\xf3\x18\x02\x01\x02\xe0\xf3\x18\x02B\xcd\x01\n" +
 	"\x17com.metalstack.admin.v2B\tTaskProtoP\x01Z9github.com/metal-stack/api/go/metalstack/admin/v2;adminv2\xa2\x02\x03MAX\xaa\x02\x13Metalstack.Admin.V2\xca\x02\x13Metalstack\\Admin\\V2\xe2\x02\x1fMetalstack\\Admin\\V2\\GPBMetadata\xea\x02\x15Metalstack::Admin::V2b\x06proto3"
 
 var (
