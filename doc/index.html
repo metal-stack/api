@@ -12026,6 +12026,12 @@ if placement labels are provided, the machine candidate has an additional anti-a
                 <td><p>MACHINE_ISSUE_TYPE_NO_PARTITION no partition set.</p></td>
               </tr>
             
+              <tr>
+                <td>MACHINE_ISSUE_TYPE_STUCK_IN_PREALLOCATION</td>
+                <td>14</td>
+                <td><p>MACHINE_ISSUE_TYPE_STUCK_IN_PREALLOCATION machine is stuck in preallocation and cannot be provisioned anymore.</p></td>
+              </tr>
+            
           </tbody>
         </table>
       
@@ -14406,28 +14412,42 @@ If State set to available, description is also cleared. </p></td>
                   <td>networks_missing_in_ipam</td>
                   <td><a href="#metalstack.api.v2.Network">metalstack.api.v2.Network</a></td>
                   <td>repeated</td>
-                  <td><p>Networks missing in ipam </p></td>
+                  <td><p>Networks missing in ipam. </p></td>
                 </tr>
               
                 <tr>
                   <td>networks_missing_in_metal</td>
                   <td><a href="#metalstack.api.v2.Network">metalstack.api.v2.Network</a></td>
                   <td>repeated</td>
-                  <td><p>Networks missing in metal </p></td>
+                  <td><p>Networks missing in metal. </p></td>
                 </tr>
               
                 <tr>
                   <td>ips_missing_in_ipam</td>
                   <td><a href="#metalstack.api.v2.IP">metalstack.api.v2.IP</a></td>
                   <td>repeated</td>
-                  <td><p>IPs missing in ipam </p></td>
+                  <td><p>IPs missing in ipam. </p></td>
                 </tr>
               
                 <tr>
                   <td>ips_missing_in_metal</td>
                   <td><a href="#metalstack.api.v2.IP">metalstack.api.v2.IP</a></td>
                   <td>repeated</td>
-                  <td><p>IPs missing in metal </p></td>
+                  <td><p>IPs missing in metal. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>leaked_vrfs</td>
+                  <td><a href="#uint64">uint64</a></td>
+                  <td>repeated</td>
+                  <td><p>LeakedVRFs shows acquired VRF IDs that are not referenced by any entity. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>leaked_asns</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td>repeated</td>
+                  <td><p>LeakedASNs shows acquired ASNs that are not referenced by any entity. </p></td>
                 </tr>
               
             </tbody>

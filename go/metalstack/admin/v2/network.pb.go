@@ -766,16 +766,20 @@ func (*NetworkServiceIssuesRequest) Descriptor() ([]byte, []int) {
 // NetworkServiceIssuesResponse is the response payload for a network issues request.
 type NetworkServiceIssuesResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Networks missing in ipam
+	// Networks missing in ipam.
 	NetworksMissingInIpam []*v2.Network `protobuf:"bytes,1,rep,name=networks_missing_in_ipam,json=networksMissingInIpam,proto3" json:"networks_missing_in_ipam,omitempty"`
-	// Networks missing in metal
+	// Networks missing in metal.
 	NetworksMissingInMetal []*v2.Network `protobuf:"bytes,2,rep,name=networks_missing_in_metal,json=networksMissingInMetal,proto3" json:"networks_missing_in_metal,omitempty"`
-	// IPs missing in ipam
+	// IPs missing in ipam.
 	IpsMissingInIpam []*v2.IP `protobuf:"bytes,3,rep,name=ips_missing_in_ipam,json=ipsMissingInIpam,proto3" json:"ips_missing_in_ipam,omitempty"`
-	// IPs missing in metal
+	// IPs missing in metal.
 	IpsMissingInMetal []*v2.IP `protobuf:"bytes,4,rep,name=ips_missing_in_metal,json=ipsMissingInMetal,proto3" json:"ips_missing_in_metal,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// LeakedVRFs shows acquired VRF IDs that are not referenced by any entity.
+	LeakedVrfs []uint64 `protobuf:"varint,5,rep,packed,name=leaked_vrfs,json=leakedVrfs,proto3" json:"leaked_vrfs,omitempty"`
+	// LeakedASNs shows acquired ASNs that are not referenced by any entity.
+	LeakedAsns    []uint32 `protobuf:"varint,6,rep,packed,name=leaked_asns,json=leakedAsns,proto3" json:"leaked_asns,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *NetworkServiceIssuesResponse) Reset() {
@@ -832,6 +836,20 @@ func (x *NetworkServiceIssuesResponse) GetIpsMissingInIpam() []*v2.IP {
 func (x *NetworkServiceIssuesResponse) GetIpsMissingInMetal() []*v2.IP {
 	if x != nil {
 		return x.IpsMissingInMetal
+	}
+	return nil
+}
+
+func (x *NetworkServiceIssuesResponse) GetLeakedVrfs() []uint64 {
+	if x != nil {
+		return x.LeakedVrfs
+	}
+	return nil
+}
+
+func (x *NetworkServiceIssuesResponse) GetLeakedAsns() []uint32 {
+	if x != nil {
+		return x.LeakedAsns
 	}
 	return nil
 }
@@ -911,12 +929,16 @@ const file_metalstack_admin_v2_network_proto_rawDesc = "" +
 	"\anetwork\x18\x01 \x01(\v2\x1a.metalstack.api.v2.NetworkR\anetwork\"T\n" +
 	"\x1aNetworkServiceListResponse\x126\n" +
 	"\bnetworks\x18\x01 \x03(\v2\x1a.metalstack.api.v2.NetworkR\bnetworks\"\x1d\n" +
-	"\x1bNetworkServiceIssuesRequest\"\xd8\x02\n" +
+	"\x1bNetworkServiceIssuesRequest\"\x9a\x03\n" +
 	"\x1cNetworkServiceIssuesResponse\x12S\n" +
 	"\x18networks_missing_in_ipam\x18\x01 \x03(\v2\x1a.metalstack.api.v2.NetworkR\x15networksMissingInIpam\x12U\n" +
 	"\x19networks_missing_in_metal\x18\x02 \x03(\v2\x1a.metalstack.api.v2.NetworkR\x16networksMissingInMetal\x12D\n" +
 	"\x13ips_missing_in_ipam\x18\x03 \x03(\v2\x15.metalstack.api.v2.IPR\x10ipsMissingInIpam\x12F\n" +
-	"\x14ips_missing_in_metal\x18\x04 \x03(\v2\x15.metalstack.api.v2.IPR\x11ipsMissingInMetal2\xdf\x05\n" +
+	"\x14ips_missing_in_metal\x18\x04 \x03(\v2\x15.metalstack.api.v2.IPR\x11ipsMissingInMetal\x12\x1f\n" +
+	"\vleaked_vrfs\x18\x05 \x03(\x04R\n" +
+	"leakedVrfs\x12\x1f\n" +
+	"\vleaked_asns\x18\x06 \x03(\rR\n" +
+	"leakedAsns2\xdf\x05\n" +
 	"\x0eNetworkService\x12p\n" +
 	"\x03Get\x12-.metalstack.admin.v2.NetworkServiceGetRequest\x1a..metalstack.admin.v2.NetworkServiceGetResponse\"\n" +
 	"\xd2\xf3\x18\x02\x01\x02\xe0\xf3\x18\x02\x12x\n" +

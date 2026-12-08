@@ -2481,7 +2481,13 @@ export declare enum MachineIssueType {
      *
      * @generated from enum value: MACHINE_ISSUE_TYPE_NO_PARTITION = 13;
      */
-    NO_PARTITION = 13
+    NO_PARTITION = 13,
+    /**
+     * MACHINE_ISSUE_TYPE_STUCK_IN_PREALLOCATION machine is stuck in preallocation and cannot be provisioned anymore.
+     *
+     * @generated from enum value: MACHINE_ISSUE_TYPE_STUCK_IN_PREALLOCATION = 14;
+     */
+    STUCK_IN_PREALLOCATION = 14
 }
 /**
  * Describes the enum metalstack.api.v2.MachineIssueType.

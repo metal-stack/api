@@ -97,6 +97,7 @@ class MachineIssueType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     MACHINE_ISSUE_TYPE_LIVELINESS_UNKNOWN: _ClassVar[MachineIssueType]
     MACHINE_ISSUE_TYPE_NO_EVENT_CONTAINER: _ClassVar[MachineIssueType]
     MACHINE_ISSUE_TYPE_NO_PARTITION: _ClassVar[MachineIssueType]
+    MACHINE_ISSUE_TYPE_STUCK_IN_PREALLOCATION: _ClassVar[MachineIssueType]
 
 class MachineIssueSeverity(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -159,6 +160,7 @@ MACHINE_ISSUE_TYPE_LIVELINESS_NOT_AVAILABLE: MachineIssueType
 MACHINE_ISSUE_TYPE_LIVELINESS_UNKNOWN: MachineIssueType
 MACHINE_ISSUE_TYPE_NO_EVENT_CONTAINER: MachineIssueType
 MACHINE_ISSUE_TYPE_NO_PARTITION: MachineIssueType
+MACHINE_ISSUE_TYPE_STUCK_IN_PREALLOCATION: MachineIssueType
 MACHINE_ISSUE_SEVERITY_UNSPECIFIED: MachineIssueSeverity
 MACHINE_ISSUE_SEVERITY_MINOR: MachineIssueSeverity
 MACHINE_ISSUE_SEVERITY_MAJOR: MachineIssueSeverity

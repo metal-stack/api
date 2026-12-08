@@ -507,6 +507,8 @@ const (
 	MachineIssueType_MACHINE_ISSUE_TYPE_NO_EVENT_CONTAINER MachineIssueType = 12
 	// MACHINE_ISSUE_TYPE_NO_PARTITION no partition set.
 	MachineIssueType_MACHINE_ISSUE_TYPE_NO_PARTITION MachineIssueType = 13
+	// MACHINE_ISSUE_TYPE_STUCK_IN_PREALLOCATION machine is stuck in preallocation and cannot be provisioned anymore.
+	MachineIssueType_MACHINE_ISSUE_TYPE_STUCK_IN_PREALLOCATION MachineIssueType = 14
 )
 
 // Enum value maps for MachineIssueType.
@@ -526,6 +528,7 @@ var (
 		11: "MACHINE_ISSUE_TYPE_LIVELINESS_UNKNOWN",
 		12: "MACHINE_ISSUE_TYPE_NO_EVENT_CONTAINER",
 		13: "MACHINE_ISSUE_TYPE_NO_PARTITION",
+		14: "MACHINE_ISSUE_TYPE_STUCK_IN_PREALLOCATION",
 	}
 	MachineIssueType_value = map[string]int32{
 		"MACHINE_ISSUE_TYPE_UNSPECIFIED":              0,
@@ -542,6 +545,7 @@ var (
 		"MACHINE_ISSUE_TYPE_LIVELINESS_UNKNOWN":       11,
 		"MACHINE_ISSUE_TYPE_NO_EVENT_CONTAINER":       12,
 		"MACHINE_ISSUE_TYPE_NO_PARTITION":             13,
+		"MACHINE_ISSUE_TYPE_STUCK_IN_PREALLOCATION":   14,
 	}
 )
 
@@ -5123,7 +5127,7 @@ const file_metalstack_api_v2_machine_proto_rawDesc = "" +
 	"$MACHINE_BMC_COMMAND_IDENTIFY_LED_OFF\x10\t\x1a\x14\x82\xb2\x19\x10identify-led-off\x12<\n" +
 	"#MACHINE_BMC_COMMAND_MACHINE_DELETED\x10\n" +
 	"\x1a\x13\x82\xb2\x19\x0fmachine-deleted\x12<\n" +
-	"#MACHINE_BMC_COMMAND_MACHINE_CREATED\x10\v\x1a\x13\x82\xb2\x19\x0fmachine-created*\xf3\x06\n" +
+	"#MACHINE_BMC_COMMAND_MACHINE_CREATED\x10\v\x1a\x13\x82\xb2\x19\x0fmachine-created*\xbe\a\n" +
 	"\x10MachineIssueType\x12\"\n" +
 	"\x1eMACHINE_ISSUE_TYPE_UNSPECIFIED\x10\x00\x129\n" +
 	"!MACHINE_ISSUE_TYPE_ASN_UNIQUENESS\x10\x01\x1a\x12\x82\xb2\x19\x0easn-not-unique\x12?\n" +
@@ -5139,7 +5143,8 @@ const file_metalstack_api_v2_machine_proto_rawDesc = "" +
 	"\x1a\x1c\x82\xb2\x19\x18liveliness-not-available\x12A\n" +
 	"%MACHINE_ISSUE_TYPE_LIVELINESS_UNKNOWN\x10\v\x1a\x16\x82\xb2\x19\x12liveliness-unknown\x12A\n" +
 	"%MACHINE_ISSUE_TYPE_NO_EVENT_CONTAINER\x10\f\x1a\x16\x82\xb2\x19\x12no-event-container\x125\n" +
-	"\x1fMACHINE_ISSUE_TYPE_NO_PARTITION\x10\r\x1a\x10\x82\xb2\x19\fno-partition*\xcb\x01\n" +
+	"\x1fMACHINE_ISSUE_TYPE_NO_PARTITION\x10\r\x1a\x10\x82\xb2\x19\fno-partition\x12I\n" +
+	")MACHINE_ISSUE_TYPE_STUCK_IN_PREALLOCATION\x10\x0e\x1a\x1a\x82\xb2\x19\x16stuck-in-preallocation*\xcb\x01\n" +
 	"\x14MachineIssueSeverity\x12&\n" +
 	"\"MACHINE_ISSUE_SEVERITY_UNSPECIFIED\x10\x00\x12+\n" +
 	"\x1cMACHINE_ISSUE_SEVERITY_MINOR\x10\x01\x1a\t\x82\xb2\x19\x05minor\x12+\n" +

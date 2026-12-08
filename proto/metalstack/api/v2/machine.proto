@@ -1005,6 +1005,8 @@ enum MachineIssueType {
   MACHINE_ISSUE_TYPE_NO_EVENT_CONTAINER = 12 [(enum_string_value) = "no-event-container"];
   // MACHINE_ISSUE_TYPE_NO_PARTITION no partition set.
   MACHINE_ISSUE_TYPE_NO_PARTITION = 13 [(enum_string_value) = "no-partition"];
+  // MACHINE_ISSUE_TYPE_STUCK_IN_PREALLOCATION machine is stuck in preallocation and cannot be provisioned anymore.
+  MACHINE_ISSUE_TYPE_STUCK_IN_PREALLOCATION = 14 [(enum_string_value) = "stuck-in-preallocation"];
 }
 
 // MachineIssueSeverity defines the severity of an issue.
