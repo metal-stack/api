@@ -164,12 +164,16 @@ message NetworkServiceIssuesRequest {}
 
 // NetworkServiceIssuesResponse is the response payload for a network issues request.
 message NetworkServiceIssuesResponse {
-  // Networks missing in ipam
+  // Networks missing in ipam.
   repeated metalstack.api.v2.Network networks_missing_in_ipam = 1;
-  // Networks missing in metal
+  // Networks missing in metal.
   repeated metalstack.api.v2.Network networks_missing_in_metal = 2;
-  // IPs missing in ipam
+  // IPs missing in ipam.
   repeated metalstack.api.v2.IP ips_missing_in_ipam = 3;
-  // IPs missing in metal
+  // IPs missing in metal.
   repeated metalstack.api.v2.IP ips_missing_in_metal = 4;
+  // LeakedVRFs shows acquired VRF IDs that are not referenced by any entity.
+  repeated uint64 leaked_vrfs = 5;
+  // LeakedASNs shows acquired ASNs that are not referenced by any entity.
+  repeated uint32 leaked_asns = 6;
 }

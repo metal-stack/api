@@ -367,29 +367,41 @@ export declare const NetworkServiceIssuesRequestSchema: GenMessage<NetworkServic
  */
 export type NetworkServiceIssuesResponse = Message<"metalstack.admin.v2.NetworkServiceIssuesResponse"> & {
     /**
-     * Networks missing in ipam
+     * Networks missing in ipam.
      *
      * @generated from field: repeated metalstack.api.v2.Network networks_missing_in_ipam = 1;
      */
     networksMissingInIpam: Network[];
     /**
-     * Networks missing in metal
+     * Networks missing in metal.
      *
      * @generated from field: repeated metalstack.api.v2.Network networks_missing_in_metal = 2;
      */
     networksMissingInMetal: Network[];
     /**
-     * IPs missing in ipam
+     * IPs missing in ipam.
      *
      * @generated from field: repeated metalstack.api.v2.IP ips_missing_in_ipam = 3;
      */
     ipsMissingInIpam: IP[];
     /**
-     * IPs missing in metal
+     * IPs missing in metal.
      *
      * @generated from field: repeated metalstack.api.v2.IP ips_missing_in_metal = 4;
      */
     ipsMissingInMetal: IP[];
+    /**
+     * LeakedVRFs shows acquired VRF IDs that are not referenced by any entity.
+     *
+     * @generated from field: repeated uint64 leaked_vrfs = 5;
+     */
+    leakedVrfs: bigint[];
+    /**
+     * LeakedASNs shows acquired ASNs that are not referenced by any entity.
+     *
+     * @generated from field: repeated uint32 leaked_asns = 6;
+     */
+    leakedAsns: number[];
 };
 /**
  * Describes the message metalstack.admin.v2.NetworkServiceIssuesResponse.

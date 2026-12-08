@@ -130,13 +130,17 @@ class NetworkServiceIssuesRequest(_message.Message):
     def __init__(self) -> None: ...
 
 class NetworkServiceIssuesResponse(_message.Message):
-    __slots__ = ("networks_missing_in_ipam", "networks_missing_in_metal", "ips_missing_in_ipam", "ips_missing_in_metal")
+    __slots__ = ("networks_missing_in_ipam", "networks_missing_in_metal", "ips_missing_in_ipam", "ips_missing_in_metal", "leaked_vrfs", "leaked_asns")
     NETWORKS_MISSING_IN_IPAM_FIELD_NUMBER: _ClassVar[int]
     NETWORKS_MISSING_IN_METAL_FIELD_NUMBER: _ClassVar[int]
     IPS_MISSING_IN_IPAM_FIELD_NUMBER: _ClassVar[int]
     IPS_MISSING_IN_METAL_FIELD_NUMBER: _ClassVar[int]
+    LEAKED_VRFS_FIELD_NUMBER: _ClassVar[int]
+    LEAKED_ASNS_FIELD_NUMBER: _ClassVar[int]
     networks_missing_in_ipam: _containers.RepeatedCompositeFieldContainer[_network_pb2.Network]
     networks_missing_in_metal: _containers.RepeatedCompositeFieldContainer[_network_pb2.Network]
     ips_missing_in_ipam: _containers.RepeatedCompositeFieldContainer[_ip_pb2.IP]
     ips_missing_in_metal: _containers.RepeatedCompositeFieldContainer[_ip_pb2.IP]
-    def __init__(self, networks_missing_in_ipam: _Optional[_Iterable[_Union[_network_pb2.Network, _Mapping]]] = ..., networks_missing_in_metal: _Optional[_Iterable[_Union[_network_pb2.Network, _Mapping]]] = ..., ips_missing_in_ipam: _Optional[_Iterable[_Union[_ip_pb2.IP, _Mapping]]] = ..., ips_missing_in_metal: _Optional[_Iterable[_Union[_ip_pb2.IP, _Mapping]]] = ...) -> None: ...
+    leaked_vrfs: _containers.RepeatedScalarFieldContainer[int]
+    leaked_asns: _containers.RepeatedScalarFieldContainer[int]
+    def __init__(self, networks_missing_in_ipam: _Optional[_Iterable[_Union[_network_pb2.Network, _Mapping]]] = ..., networks_missing_in_metal: _Optional[_Iterable[_Union[_network_pb2.Network, _Mapping]]] = ..., ips_missing_in_ipam: _Optional[_Iterable[_Union[_ip_pb2.IP, _Mapping]]] = ..., ips_missing_in_metal: _Optional[_Iterable[_Union[_ip_pb2.IP, _Mapping]]] = ..., leaked_vrfs: _Optional[_Iterable[int]] = ..., leaked_asns: _Optional[_Iterable[int]] = ...) -> None: ...
