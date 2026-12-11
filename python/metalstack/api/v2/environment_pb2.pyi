@@ -9,18 +9,20 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class Environment(_message.Message):
-    __slots__ = ("uuid", "contact_details", "description", "metal_console_port", "after_login_url")
+    __slots__ = ("uuid", "meta", "contact_details", "description", "metal_console_port", "after_login_url")
     UUID_FIELD_NUMBER: _ClassVar[int]
+    META_FIELD_NUMBER: _ClassVar[int]
     CONTACT_DETAILS_FIELD_NUMBER: _ClassVar[int]
     DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
     METAL_CONSOLE_PORT_FIELD_NUMBER: _ClassVar[int]
     AFTER_LOGIN_URL_FIELD_NUMBER: _ClassVar[int]
     uuid: str
+    meta: _common_pb2.Meta
     contact_details: str
     description: str
     metal_console_port: int
     after_login_url: str
-    def __init__(self, uuid: _Optional[str] = ..., contact_details: _Optional[str] = ..., description: _Optional[str] = ..., metal_console_port: _Optional[int] = ..., after_login_url: _Optional[str] = ...) -> None: ...
+    def __init__(self, uuid: _Optional[str] = ..., meta: _Optional[_Union[_common_pb2.Meta, _Mapping]] = ..., contact_details: _Optional[str] = ..., description: _Optional[str] = ..., metal_console_port: _Optional[int] = ..., after_login_url: _Optional[str] = ...) -> None: ...
 
 class EnvironmentServiceInfoRequest(_message.Message):
     __slots__ = ()

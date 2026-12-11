@@ -1,4 +1,5 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
+import type { Meta } from "./common_pb";
 import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file metalstack/api/v2/environment.proto.
@@ -18,28 +19,34 @@ export type Environment = Message<"metalstack.api.v2.Environment"> & {
      */
     uuid?: string | undefined;
     /**
+     * Meta for this environment.
+     *
+     * @generated from field: metalstack.api.v2.Meta meta = 2;
+     */
+    meta?: Meta | undefined;
+    /**
      * ContactDetails contains contact information for support purposes.
      * only the admin endpoint will return the contactDetails.
      *
-     * @generated from field: optional string contact_details = 2;
+     * @generated from field: optional string contact_details = 3;
      */
     contactDetails?: string | undefined;
     /**
      * Description of this environment.
      *
-     * @generated from field: string description = 3;
+     * @generated from field: string description = 4;
      */
     description: string;
     /**
      * ConsolePort is the port in the control plane where the metal-console is exposed.
      *
-     * @generated from field: optional uint32 metal_console_port = 4;
+     * @generated from field: optional uint32 metal_console_port = 5;
      */
     metalConsolePort?: number | undefined;
     /**
      * AfterLoginURL is the URL to redirect clients to after successful login.
      *
-     * @generated from field: optional string after_login_url = 5;
+     * @generated from field: optional string after_login_url = 6;
      */
     afterLoginUrl?: string | undefined;
 };

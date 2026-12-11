@@ -20,15 +20,17 @@ message Environment {
   // UUID of this environment, is generated once during installation.
   // only the admin endpoint will return the uuid.
   optional string uuid = 1 [(buf.validate.field).string.uuid = true];
+  // Meta for this environment.
+  Meta meta = 2;
   // ContactDetails contains contact information for support purposes.
   // only the admin endpoint will return the contactDetails.
-  optional string contact_details = 2 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
+  optional string contact_details = 3 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
   // Description of this environment.
-  string description = 3 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
+  string description = 4 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
   // ConsolePort is the port in the control plane where the metal-console is exposed.
-  optional uint32 metal_console_port = 4 [(buf.validate.field).uint32.lte = 65535];
+  optional uint32 metal_console_port = 5 [(buf.validate.field).uint32.lte = 65535];
   // AfterLoginURL is the URL to redirect clients to after successful login.
-  optional string after_login_url = 5 [(buf.validate.field).string.uri = true];
+  optional string after_login_url = 6 [(buf.validate.field).string.uri = true];
 }
 
 // EnvironmentServiceInfoRequest is the request payload to retrieve info about the environment.

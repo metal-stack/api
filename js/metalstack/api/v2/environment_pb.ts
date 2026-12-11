@@ -5,6 +5,7 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../../buf/validate/validate_pb";
+import type { Meta } from "./common_pb";
 import { file_metalstack_api_v2_common } from "./common_pb";
 import { file_metalstack_api_v2_predefined_rules } from "./predefined_rules_pb";
 import type { Message } from "@bufbuild/protobuf";
@@ -13,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file metalstack/api/v2/environment.proto.
  */
 export const file_metalstack_api_v2_environment: GenFile = /*@__PURE__*/
-  fileDesc("CiNtZXRhbHN0YWNrL2FwaS92Mi9lbnZpcm9ubWVudC5wcm90bxIRbWV0YWxzdGFjay5hcGkudjIikwIKC0Vudmlyb25tZW50EhsKBHV1aWQYASABKAlCCLpIBXIDsAEBSACIAQESKQoPY29udGFjdF9kZXRhaWxzGAIgASgJQgu6SAhyBsizrrECAUgBiAEBEiAKC2Rlc2NyaXB0aW9uGAMgASgJQgu6SAhyBsizrrECARIqChJtZXRhbF9jb25zb2xlX3BvcnQYBCABKA1CCbpIBioEGP//A0gCiAEBEiYKD2FmdGVyX2xvZ2luX3VybBgFIAEoCUIIukgFcgOIAQFIA4gBAUIHCgVfdXVpZEISChBfY29udGFjdF9kZXRhaWxzQhUKE19tZXRhbF9jb25zb2xlX3BvcnRCEgoQX2FmdGVyX2xvZ2luX3VybCIfCh1FbnZpcm9ubWVudFNlcnZpY2VJbmZvUmVxdWVzdCJVCh5FbnZpcm9ubWVudFNlcnZpY2VJbmZvUmVzcG9uc2USMwoLZW52aXJvbm1lbnQYASABKAsyHi5tZXRhbHN0YWNrLmFwaS52Mi5FbnZpcm9ubWVudDKLAQoSRW52aXJvbm1lbnRTZXJ2aWNlEnUKBEluZm8SMC5tZXRhbHN0YWNrLmFwaS52Mi5FbnZpcm9ubWVudFNlcnZpY2VJbmZvUmVxdWVzdBoxLm1ldGFsc3RhY2suYXBpLnYyLkVudmlyb25tZW50U2VydmljZUluZm9SZXNwb25zZSII2PMYAuDzGAJCxgEKFWNvbS5tZXRhbHN0YWNrLmFwaS52MkIQRW52aXJvbm1lbnRQcm90b1ABWjVnaXRodWIuY29tL21ldGFsLXN0YWNrL2FwaS9nby9tZXRhbHN0YWNrL2FwaS92MjthcGl2MqICA01BWKoCEU1ldGFsc3RhY2suQXBpLlYyygIRTWV0YWxzdGFja1xBcGlcVjLiAh1NZXRhbHN0YWNrXEFwaVxWMlxHUEJNZXRhZGF0YeoCE01ldGFsc3RhY2s6OkFwaTo6VjJiBnByb3RvMw", [file_buf_validate_validate, file_metalstack_api_v2_common, file_metalstack_api_v2_predefined_rules]);
+  fileDesc("CiNtZXRhbHN0YWNrL2FwaS92Mi9lbnZpcm9ubWVudC5wcm90bxIRbWV0YWxzdGFjay5hcGkudjIiugIKC0Vudmlyb25tZW50EhsKBHV1aWQYASABKAlCCLpIBXIDsAEBSACIAQESJQoEbWV0YRgCIAEoCzIXLm1ldGFsc3RhY2suYXBpLnYyLk1ldGESKQoPY29udGFjdF9kZXRhaWxzGAMgASgJQgu6SAhyBsizrrECAUgBiAEBEiAKC2Rlc2NyaXB0aW9uGAQgASgJQgu6SAhyBsizrrECARIqChJtZXRhbF9jb25zb2xlX3BvcnQYBSABKA1CCbpIBioEGP//A0gCiAEBEiYKD2FmdGVyX2xvZ2luX3VybBgGIAEoCUIIukgFcgOIAQFIA4gBAUIHCgVfdXVpZEISChBfY29udGFjdF9kZXRhaWxzQhUKE19tZXRhbF9jb25zb2xlX3BvcnRCEgoQX2FmdGVyX2xvZ2luX3VybCIfCh1FbnZpcm9ubWVudFNlcnZpY2VJbmZvUmVxdWVzdCJVCh5FbnZpcm9ubWVudFNlcnZpY2VJbmZvUmVzcG9uc2USMwoLZW52aXJvbm1lbnQYASABKAsyHi5tZXRhbHN0YWNrLmFwaS52Mi5FbnZpcm9ubWVudDKLAQoSRW52aXJvbm1lbnRTZXJ2aWNlEnUKBEluZm8SMC5tZXRhbHN0YWNrLmFwaS52Mi5FbnZpcm9ubWVudFNlcnZpY2VJbmZvUmVxdWVzdBoxLm1ldGFsc3RhY2suYXBpLnYyLkVudmlyb25tZW50U2VydmljZUluZm9SZXNwb25zZSII2PMYAuDzGAJCxgEKFWNvbS5tZXRhbHN0YWNrLmFwaS52MkIQRW52aXJvbm1lbnRQcm90b1ABWjVnaXRodWIuY29tL21ldGFsLXN0YWNrL2FwaS9nby9tZXRhbHN0YWNrL2FwaS92MjthcGl2MqICA01BWKoCEU1ldGFsc3RhY2suQXBpLlYyygIRTWV0YWxzdGFja1xBcGlcVjLiAh1NZXRhbHN0YWNrXEFwaVxWMlxHUEJNZXRhZGF0YeoCE01ldGFsc3RhY2s6OkFwaTo6VjJiBnByb3RvMw", [file_buf_validate_validate, file_metalstack_api_v2_common, file_metalstack_api_v2_predefined_rules]);
 
 /**
  * Environment describes this metal-stack installation.
@@ -30,31 +31,38 @@ export type Environment = Message<"metalstack.api.v2.Environment"> & {
   uuid?: string | undefined;
 
   /**
+   * Meta for this environment.
+   *
+   * @generated from field: metalstack.api.v2.Meta meta = 2;
+   */
+  meta?: Meta | undefined;
+
+  /**
    * ContactDetails contains contact information for support purposes.
    * only the admin endpoint will return the contactDetails.
    *
-   * @generated from field: optional string contact_details = 2;
+   * @generated from field: optional string contact_details = 3;
    */
   contactDetails?: string | undefined;
 
   /**
    * Description of this environment.
    *
-   * @generated from field: string description = 3;
+   * @generated from field: string description = 4;
    */
   description: string;
 
   /**
    * ConsolePort is the port in the control plane where the metal-console is exposed.
    *
-   * @generated from field: optional uint32 metal_console_port = 4;
+   * @generated from field: optional uint32 metal_console_port = 5;
    */
   metalConsolePort?: number | undefined;
 
   /**
    * AfterLoginURL is the URL to redirect clients to after successful login.
    *
-   * @generated from field: optional string after_login_url = 5;
+   * @generated from field: optional string after_login_url = 6;
    */
   afterLoginUrl?: string | undefined;
 };

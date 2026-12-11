@@ -28,15 +28,17 @@ type Environment struct {
 	// UUID of this environment, is generated once during installation.
 	// only the admin endpoint will return the uuid.
 	Uuid *string `protobuf:"bytes,1,opt,name=uuid,proto3,oneof" json:"uuid,omitempty"`
+	// Meta for this environment.
+	Meta *Meta `protobuf:"bytes,2,opt,name=meta,proto3" json:"meta,omitempty"`
 	// ContactDetails contains contact information for support purposes.
 	// only the admin endpoint will return the contactDetails.
-	ContactDetails *string `protobuf:"bytes,2,opt,name=contact_details,json=contactDetails,proto3,oneof" json:"contact_details,omitempty"`
+	ContactDetails *string `protobuf:"bytes,3,opt,name=contact_details,json=contactDetails,proto3,oneof" json:"contact_details,omitempty"`
 	// Description of this environment.
-	Description string `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
+	Description string `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
 	// ConsolePort is the port in the control plane where the metal-console is exposed.
-	MetalConsolePort *uint32 `protobuf:"varint,4,opt,name=metal_console_port,json=metalConsolePort,proto3,oneof" json:"metal_console_port,omitempty"`
+	MetalConsolePort *uint32 `protobuf:"varint,5,opt,name=metal_console_port,json=metalConsolePort,proto3,oneof" json:"metal_console_port,omitempty"`
 	// AfterLoginURL is the URL to redirect clients to after successful login.
-	AfterLoginUrl *string `protobuf:"bytes,5,opt,name=after_login_url,json=afterLoginUrl,proto3,oneof" json:"after_login_url,omitempty"`
+	AfterLoginUrl *string `protobuf:"bytes,6,opt,name=after_login_url,json=afterLoginUrl,proto3,oneof" json:"after_login_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -76,6 +78,13 @@ func (x *Environment) GetUuid() string {
 		return *x.Uuid
 	}
 	return ""
+}
+
+func (x *Environment) GetMeta() *Meta {
+	if x != nil {
+		return x.Meta
+	}
+	return nil
 }
 
 func (x *Environment) GetContactDetails() string {
@@ -193,13 +202,14 @@ var File_metalstack_api_v2_environment_proto protoreflect.FileDescriptor
 
 const file_metalstack_api_v2_environment_proto_rawDesc = "" +
 	"\n" +
-	"#metalstack/api/v2/environment.proto\x12\x11metalstack.api.v2\x1a\x1bbuf/validate/validate.proto\x1a\x1emetalstack/api/v2/common.proto\x1a(metalstack/api/v2/predefined_rules.proto\"\xd7\x02\n" +
+	"#metalstack/api/v2/environment.proto\x12\x11metalstack.api.v2\x1a\x1bbuf/validate/validate.proto\x1a\x1emetalstack/api/v2/common.proto\x1a(metalstack/api/v2/predefined_rules.proto\"\x84\x03\n" +
 	"\vEnvironment\x12!\n" +
-	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\x04uuid\x88\x01\x01\x129\n" +
-	"\x0fcontact_details\x18\x02 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01H\x01R\x0econtactDetails\x88\x01\x01\x12-\n" +
-	"\vdescription\x18\x03 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\vdescription\x12<\n" +
-	"\x12metal_console_port\x18\x04 \x01(\rB\t\xbaH\x06*\x04\x18\xff\xff\x03H\x02R\x10metalConsolePort\x88\x01\x01\x125\n" +
-	"\x0fafter_login_url\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01H\x03R\rafterLoginUrl\x88\x01\x01B\a\n" +
+	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\x04uuid\x88\x01\x01\x12+\n" +
+	"\x04meta\x18\x02 \x01(\v2\x17.metalstack.api.v2.MetaR\x04meta\x129\n" +
+	"\x0fcontact_details\x18\x03 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01H\x01R\x0econtactDetails\x88\x01\x01\x12-\n" +
+	"\vdescription\x18\x04 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\vdescription\x12<\n" +
+	"\x12metal_console_port\x18\x05 \x01(\rB\t\xbaH\x06*\x04\x18\xff\xff\x03H\x02R\x10metalConsolePort\x88\x01\x01\x125\n" +
+	"\x0fafter_login_url\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01H\x03R\rafterLoginUrl\x88\x01\x01B\a\n" +
 	"\x05_uuidB\x12\n" +
 	"\x10_contact_detailsB\x15\n" +
 	"\x13_metal_console_portB\x12\n" +
@@ -228,16 +238,18 @@ var file_metalstack_api_v2_environment_proto_goTypes = []any{
 	(*Environment)(nil),                    // 0: metalstack.api.v2.Environment
 	(*EnvironmentServiceInfoRequest)(nil),  // 1: metalstack.api.v2.EnvironmentServiceInfoRequest
 	(*EnvironmentServiceInfoResponse)(nil), // 2: metalstack.api.v2.EnvironmentServiceInfoResponse
+	(*Meta)(nil),                           // 3: metalstack.api.v2.Meta
 }
 var file_metalstack_api_v2_environment_proto_depIdxs = []int32{
-	0, // 0: metalstack.api.v2.EnvironmentServiceInfoResponse.environment:type_name -> metalstack.api.v2.Environment
-	1, // 1: metalstack.api.v2.EnvironmentService.Info:input_type -> metalstack.api.v2.EnvironmentServiceInfoRequest
-	2, // 2: metalstack.api.v2.EnvironmentService.Info:output_type -> metalstack.api.v2.EnvironmentServiceInfoResponse
-	2, // [2:3] is the sub-list for method output_type
-	1, // [1:2] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	3, // 0: metalstack.api.v2.Environment.meta:type_name -> metalstack.api.v2.Meta
+	0, // 1: metalstack.api.v2.EnvironmentServiceInfoResponse.environment:type_name -> metalstack.api.v2.Environment
+	1, // 2: metalstack.api.v2.EnvironmentService.Info:input_type -> metalstack.api.v2.EnvironmentServiceInfoRequest
+	2, // 3: metalstack.api.v2.EnvironmentService.Info:output_type -> metalstack.api.v2.EnvironmentServiceInfoResponse
+	3, // [3:4] is the sub-list for method output_type
+	2, // [2:3] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_metalstack_api_v2_environment_proto_init() }
