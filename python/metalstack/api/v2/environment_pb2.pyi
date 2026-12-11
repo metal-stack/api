@@ -18,9 +18,9 @@ class Environment(_message.Message):
     uuid: str
     contact_details: str
     description: str
-    metal_console_port: str
+    metal_console_port: int
     after_login_url: str
-    def __init__(self, uuid: _Optional[str] = ..., contact_details: _Optional[str] = ..., description: _Optional[str] = ..., metal_console_port: _Optional[str] = ..., after_login_url: _Optional[str] = ...) -> None: ...
+    def __init__(self, uuid: _Optional[str] = ..., contact_details: _Optional[str] = ..., description: _Optional[str] = ..., metal_console_port: _Optional[int] = ..., after_login_url: _Optional[str] = ...) -> None: ...
 
 class EnvironmentServiceInfoRequest(_message.Message):
     __slots__ = ()

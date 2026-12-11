@@ -33,9 +33,9 @@ export type Environment = Message<"metalstack.api.v2.Environment"> & {
     /**
      * ConsolePort is the port in the control plane where the metal-console is exposed.
      *
-     * @generated from field: optional string metal_console_port = 4;
+     * @generated from field: optional uint32 metal_console_port = 4;
      */
-    metalConsolePort?: string | undefined;
+    metalConsolePort?: number | undefined;
     /**
      * AfterLoginURL is the URL to redirect clients to after successful login.
      *

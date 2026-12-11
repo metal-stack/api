@@ -34,7 +34,7 @@ type Environment struct {
 	// Description of this environment.
 	Description string `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
 	// ConsolePort is the port in the control plane where the metal-console is exposed.
-	MetalConsolePort *string `protobuf:"bytes,4,opt,name=metal_console_port,json=metalConsolePort,proto3,oneof" json:"metal_console_port,omitempty"`
+	MetalConsolePort *uint32 `protobuf:"varint,4,opt,name=metal_console_port,json=metalConsolePort,proto3,oneof" json:"metal_console_port,omitempty"`
 	// AfterLoginURL is the URL to redirect clients to after successful login.
 	AfterLoginUrl *string `protobuf:"bytes,5,opt,name=after_login_url,json=afterLoginUrl,proto3,oneof" json:"after_login_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -92,11 +92,11 @@ func (x *Environment) GetDescription() string {
 	return ""
 }
 
-func (x *Environment) GetMetalConsolePort() string {
+func (x *Environment) GetMetalConsolePort() uint32 {
 	if x != nil && x.MetalConsolePort != nil {
 		return *x.MetalConsolePort
 	}
-	return ""
+	return 0
 }
 
 func (x *Environment) GetAfterLoginUrl() string {
@@ -193,12 +193,12 @@ var File_metalstack_api_v2_environment_proto protoreflect.FileDescriptor
 
 const file_metalstack_api_v2_environment_proto_rawDesc = "" +
 	"\n" +
-	"#metalstack/api/v2/environment.proto\x12\x11metalstack.api.v2\x1a\x1bbuf/validate/validate.proto\x1a\x1emetalstack/api/v2/common.proto\x1a(metalstack/api/v2/predefined_rules.proto\"\xd6\x02\n" +
+	"#metalstack/api/v2/environment.proto\x12\x11metalstack.api.v2\x1a\x1bbuf/validate/validate.proto\x1a\x1emetalstack/api/v2/common.proto\x1a(metalstack/api/v2/predefined_rules.proto\"\xd7\x02\n" +
 	"\vEnvironment\x12!\n" +
 	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\x04uuid\x88\x01\x01\x129\n" +
 	"\x0fcontact_details\x18\x02 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01H\x01R\x0econtactDetails\x88\x01\x01\x12-\n" +
-	"\vdescription\x18\x03 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\vdescription\x12;\n" +
-	"\x12metal_console_port\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01H\x02R\x10metalConsolePort\x88\x01\x01\x125\n" +
+	"\vdescription\x18\x03 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\vdescription\x12<\n" +
+	"\x12metal_console_port\x18\x04 \x01(\rB\t\xbaH\x06*\x04\x18\xff\xff\x03H\x02R\x10metalConsolePort\x88\x01\x01\x125\n" +
 	"\x0fafter_login_url\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01H\x03R\rafterLoginUrl\x88\x01\x01B\a\n" +
 	"\x05_uuidB\x12\n" +
 	"\x10_contact_detailsB\x15\n" +

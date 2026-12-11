@@ -26,7 +26,7 @@ message Environment {
   // Description of this environment.
   string description = 3 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
   // ConsolePort is the port in the control plane where the metal-console is exposed.
-  optional string metal_console_port = 4 [(buf.validate.field).string.uri = true];
+  optional uint32 metal_console_port = 4 [(buf.validate.field).uint32.lte = 65535];
   // AfterLoginURL is the URL to redirect clients to after successful login.
   optional string after_login_url = 5 [(buf.validate.field).string.uri = true];
 }
