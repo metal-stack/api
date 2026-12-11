@@ -13,7 +13,58 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file metalstack/api/v2/environment.proto.
  */
 export const file_metalstack_api_v2_environment: GenFile = /*@__PURE__*/
-  fileDesc("CiNtZXRhbHN0YWNrL2FwaS92Mi9lbnZpcm9ubWVudC5wcm90bxIRbWV0YWxzdGFjay5hcGkudjIiHwodRW52aXJvbm1lbnRTZXJ2aWNlSW5mb1JlcXVlc3QiwAEKHkVudmlyb25tZW50U2VydmljZUluZm9SZXNwb25zZRIgCgtkZXNjcmlwdGlvbhgBIAEoCUILukgIcgbIs66xAgESKQoSbWV0YWxfY29uc29sZV9wb3J0GAIgASgJQgi6SAVyA4gBAUgAiAEBEiYKD2FmdGVyX2xvZ2luX3VybBgDIAEoCUIIukgFcgOIAQFIAYgBAUIVChNfbWV0YWxfY29uc29sZV9wb3J0QhIKEF9hZnRlcl9sb2dpbl91cmwyiwEKEkVudmlyb25tZW50U2VydmljZRJ1CgRJbmZvEjAubWV0YWxzdGFjay5hcGkudjIuRW52aXJvbm1lbnRTZXJ2aWNlSW5mb1JlcXVlc3QaMS5tZXRhbHN0YWNrLmFwaS52Mi5FbnZpcm9ubWVudFNlcnZpY2VJbmZvUmVzcG9uc2UiCNjzGALg8xgCQsYBChVjb20ubWV0YWxzdGFjay5hcGkudjJCEEVudmlyb25tZW50UHJvdG9QAVo1Z2l0aHViLmNvbS9tZXRhbC1zdGFjay9hcGkvZ28vbWV0YWxzdGFjay9hcGkvdjI7YXBpdjKiAgNNQViqAhFNZXRhbHN0YWNrLkFwaS5WMsoCEU1ldGFsc3RhY2tcQXBpXFYy4gIdTWV0YWxzdGFja1xBcGlcVjJcR1BCTWV0YWRhdGHqAhNNZXRhbHN0YWNrOjpBcGk6OlYyYgZwcm90bzM", [file_buf_validate_validate, file_metalstack_api_v2_common, file_metalstack_api_v2_predefined_rules]);
+  fileDesc("CiNtZXRhbHN0YWNrL2FwaS92Mi9lbnZpcm9ubWVudC5wcm90bxIRbWV0YWxzdGFjay5hcGkudjIikgIKC0Vudmlyb25tZW50EhsKBHV1aWQYASABKAlCCLpIBXIDsAEBSACIAQESKQoPY29udGFjdF9kZXRhaWxzGAIgASgJQgu6SAhyBsizrrECAUgBiAEBEiAKC2Rlc2NyaXB0aW9uGAMgASgJQgu6SAhyBsizrrECARIpChJtZXRhbF9jb25zb2xlX3BvcnQYBCABKAlCCLpIBXIDiAEBSAKIAQESJgoPYWZ0ZXJfbG9naW5fdXJsGAUgASgJQgi6SAVyA4gBAUgDiAEBQgcKBV91dWlkQhIKEF9jb250YWN0X2RldGFpbHNCFQoTX21ldGFsX2NvbnNvbGVfcG9ydEISChBfYWZ0ZXJfbG9naW5fdXJsIh8KHUVudmlyb25tZW50U2VydmljZUluZm9SZXF1ZXN0IlUKHkVudmlyb25tZW50U2VydmljZUluZm9SZXNwb25zZRIzCgtlbnZpcm9ubWVudBgBIAEoCzIeLm1ldGFsc3RhY2suYXBpLnYyLkVudmlyb25tZW50MosBChJFbnZpcm9ubWVudFNlcnZpY2USdQoESW5mbxIwLm1ldGFsc3RhY2suYXBpLnYyLkVudmlyb25tZW50U2VydmljZUluZm9SZXF1ZXN0GjEubWV0YWxzdGFjay5hcGkudjIuRW52aXJvbm1lbnRTZXJ2aWNlSW5mb1Jlc3BvbnNlIgjY8xgC4PMYAkLGAQoVY29tLm1ldGFsc3RhY2suYXBpLnYyQhBFbnZpcm9ubWVudFByb3RvUAFaNWdpdGh1Yi5jb20vbWV0YWwtc3RhY2svYXBpL2dvL21ldGFsc3RhY2svYXBpL3YyO2FwaXYyogIDTUFYqgIRTWV0YWxzdGFjay5BcGkuVjLKAhFNZXRhbHN0YWNrXEFwaVxWMuICHU1ldGFsc3RhY2tcQXBpXFYyXEdQQk1ldGFkYXRh6gITTWV0YWxzdGFjazo6QXBpOjpWMmIGcHJvdG8z", [file_buf_validate_validate, file_metalstack_api_v2_common, file_metalstack_api_v2_predefined_rules]);
+
+/**
+ * Environment describes this metal-stack installation.
+ *
+ * @generated from message metalstack.api.v2.Environment
+ */
+export type Environment = Message<"metalstack.api.v2.Environment"> & {
+  /**
+   * UUID of this environment, is generated once during installation.
+   * only the admin endpoint will return the uuid.
+   *
+   * @generated from field: optional string uuid = 1;
+   */
+  uuid?: string | undefined;
+
+  /**
+   * ContactDetails contains contact information for support purposes.
+   * only the admin endpoint will return the contactDetails.
+   *
+   * @generated from field: optional string contact_details = 2;
+   */
+  contactDetails?: string | undefined;
+
+  /**
+   * Description of this environment.
+   *
+   * @generated from field: string description = 3;
+   */
+  description: string;
+
+  /**
+   * ConsolePort is the port in the control plane where the metal-console is exposed.
+   *
+   * @generated from field: optional string metal_console_port = 4;
+   */
+  metalConsolePort?: string | undefined;
+
+  /**
+   * AfterLoginURL is the URL to redirect clients to after successful login.
+   *
+   * @generated from field: optional string after_login_url = 5;
+   */
+  afterLoginUrl?: string | undefined;
+};
+
+/**
+ * Describes the message metalstack.api.v2.Environment.
+ * Use `create(EnvironmentSchema)` to create a new message.
+ */
+export const EnvironmentSchema: GenMessage<Environment> = /*@__PURE__*/
+  messageDesc(file_metalstack_api_v2_environment, 0);
 
 /**
  * EnvironmentServiceInfoRequest is the request payload to retrieve info about the environment.
@@ -28,7 +79,7 @@ export type EnvironmentServiceInfoRequest = Message<"metalstack.api.v2.Environme
  * Use `create(EnvironmentServiceInfoRequestSchema)` to create a new message.
  */
 export const EnvironmentServiceInfoRequestSchema: GenMessage<EnvironmentServiceInfoRequest> = /*@__PURE__*/
-  messageDesc(file_metalstack_api_v2_environment, 0);
+  messageDesc(file_metalstack_api_v2_environment, 1);
 
 /**
  * EnvironmentServiceInfoResponse is the response payload which contains the info about the environment.
@@ -37,25 +88,11 @@ export const EnvironmentServiceInfoRequestSchema: GenMessage<EnvironmentServiceI
  */
 export type EnvironmentServiceInfoResponse = Message<"metalstack.api.v2.EnvironmentServiceInfoResponse"> & {
   /**
-   * Description of this environment.
+   * Environment details.
    *
-   * @generated from field: string description = 1;
+   * @generated from field: metalstack.api.v2.Environment environment = 1;
    */
-  description: string;
-
-  /**
-   * ConsolePort is the port in the control plane where the metal-console is exposed.
-   *
-   * @generated from field: optional string metal_console_port = 2;
-   */
-  metalConsolePort?: string | undefined;
-
-  /**
-   * AfterLoginURL is the URL to redirect clients to after successful login.
-   *
-   * @generated from field: optional string after_login_url = 3;
-   */
-  afterLoginUrl?: string | undefined;
+  environment?: Environment | undefined;
 };
 
 /**
@@ -63,7 +100,7 @@ export type EnvironmentServiceInfoResponse = Message<"metalstack.api.v2.Environm
  * Use `create(EnvironmentServiceInfoResponseSchema)` to create a new message.
  */
 export const EnvironmentServiceInfoResponseSchema: GenMessage<EnvironmentServiceInfoResponse> = /*@__PURE__*/
-  messageDesc(file_metalstack_api_v2_environment, 1);
+  messageDesc(file_metalstack_api_v2_environment, 2);
 
 /**
  * EnvironmentService serves environment related functions.

@@ -4,6 +4,7 @@ package metalstack.admin.v2;
 
 import "buf/validate/validate.proto";
 import "metalstack/api/v2/common.proto";
+import "metalstack/api/v2/environment.proto";
 import "metalstack/api/v2/predefined_rules.proto";
 
 // EnvironmentService provides details about the actual metal-stack environment.
@@ -20,27 +21,13 @@ service EnvironmentService {
   }
 }
 
-// Environment describes this metal-stack installation.
-message Environment {
-  // UUID of this environment, is generated once during installation.
-  string uuid = 1 [(buf.validate.field).string.uuid = true];
-  // Description of this environment.
-  string description = 2 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
-  // ContactDetails contains contact information for support purposes.
-  string contact_details = 3 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
-  // ConsolePort is the port in the control plane where the metal-console is exposed.
-  optional string metal_console_port = 4 [(buf.validate.field).string.uri = true];
-  // AfterLoginURL is the URL to redirect clients to after successful login.
-  optional string after_login_url = 5 [(buf.validate.field).string.uri = true];
-}
-
 // EnvironmentServiceGetRequest is the request payload to get the environment details.
 message EnvironmentServiceGetRequest {}
 
 // EnvironmentServiceGetResponse returns the actual environment.
 message EnvironmentServiceGetResponse {
   // Environment details.
-  Environment environment = 1;
+  metalstack.api.v2.Environment environment = 1;
 }
 
 // EnvironmentServiceUpdateRequest is the request payload to update the environment details.
@@ -57,5 +44,5 @@ message EnvironmentServiceUpdateRequest {
 // EnvironmentServiceUpdateRequest is the response payload to a update environment request.
 message EnvironmentServiceUpdateResponse {
   // Environment details.
-  Environment environment = 1;
+  metalstack.api.v2.Environment environment = 1;
 }

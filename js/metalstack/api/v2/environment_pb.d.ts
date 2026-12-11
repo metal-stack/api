@@ -5,6 +5,50 @@ import type { Message } from "@bufbuild/protobuf";
  */
 export declare const file_metalstack_api_v2_environment: GenFile;
 /**
+ * Environment describes this metal-stack installation.
+ *
+ * @generated from message metalstack.api.v2.Environment
+ */
+export type Environment = Message<"metalstack.api.v2.Environment"> & {
+    /**
+     * UUID of this environment, is generated once during installation.
+     * only the admin endpoint will return the uuid.
+     *
+     * @generated from field: optional string uuid = 1;
+     */
+    uuid?: string | undefined;
+    /**
+     * ContactDetails contains contact information for support purposes.
+     * only the admin endpoint will return the contactDetails.
+     *
+     * @generated from field: optional string contact_details = 2;
+     */
+    contactDetails?: string | undefined;
+    /**
+     * Description of this environment.
+     *
+     * @generated from field: string description = 3;
+     */
+    description: string;
+    /**
+     * ConsolePort is the port in the control plane where the metal-console is exposed.
+     *
+     * @generated from field: optional string metal_console_port = 4;
+     */
+    metalConsolePort?: string | undefined;
+    /**
+     * AfterLoginURL is the URL to redirect clients to after successful login.
+     *
+     * @generated from field: optional string after_login_url = 5;
+     */
+    afterLoginUrl?: string | undefined;
+};
+/**
+ * Describes the message metalstack.api.v2.Environment.
+ * Use `create(EnvironmentSchema)` to create a new message.
+ */
+export declare const EnvironmentSchema: GenMessage<Environment>;
+/**
  * EnvironmentServiceInfoRequest is the request payload to retrieve info about the environment.
  *
  * @generated from message metalstack.api.v2.EnvironmentServiceInfoRequest
@@ -22,23 +66,11 @@ export declare const EnvironmentServiceInfoRequestSchema: GenMessage<Environment
  */
 export type EnvironmentServiceInfoResponse = Message<"metalstack.api.v2.EnvironmentServiceInfoResponse"> & {
     /**
-     * Description of this environment.
+     * Environment details.
      *
-     * @generated from field: string description = 1;
+     * @generated from field: metalstack.api.v2.Environment environment = 1;
      */
-    description: string;
-    /**
-     * ConsolePort is the port in the control plane where the metal-console is exposed.
-     *
-     * @generated from field: optional string metal_console_port = 2;
-     */
-    metalConsolePort?: string | undefined;
-    /**
-     * AfterLoginURL is the URL to redirect clients to after successful login.
-     *
-     * @generated from field: optional string after_login_url = 3;
-     */
-    afterLoginUrl?: string | undefined;
+    environment?: Environment | undefined;
 };
 /**
  * Describes the message metalstack.api.v2.EnvironmentServiceInfoResponse.

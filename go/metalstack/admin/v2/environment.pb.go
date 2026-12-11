@@ -23,88 +23,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Environment describes this metal-stack installation.
-type Environment struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// UUID of this environment, is generated once during installation.
-	Uuid string `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
-	// Description of this environment.
-	Description string `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
-	// ContactDetails contains contact information for support purposes.
-	ContactDetails string `protobuf:"bytes,3,opt,name=contact_details,json=contactDetails,proto3" json:"contact_details,omitempty"`
-	// ConsolePort is the port in the control plane where the metal-console is exposed.
-	MetalConsolePort *string `protobuf:"bytes,4,opt,name=metal_console_port,json=metalConsolePort,proto3,oneof" json:"metal_console_port,omitempty"`
-	// AfterLoginURL is the URL to redirect clients to after successful login.
-	AfterLoginUrl *string `protobuf:"bytes,5,opt,name=after_login_url,json=afterLoginUrl,proto3,oneof" json:"after_login_url,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Environment) Reset() {
-	*x = Environment{}
-	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Environment) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Environment) ProtoMessage() {}
-
-func (x *Environment) ProtoReflect() protoreflect.Message {
-	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Environment.ProtoReflect.Descriptor instead.
-func (*Environment) Descriptor() ([]byte, []int) {
-	return file_metalstack_admin_v2_environment_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *Environment) GetUuid() string {
-	if x != nil {
-		return x.Uuid
-	}
-	return ""
-}
-
-func (x *Environment) GetDescription() string {
-	if x != nil {
-		return x.Description
-	}
-	return ""
-}
-
-func (x *Environment) GetContactDetails() string {
-	if x != nil {
-		return x.ContactDetails
-	}
-	return ""
-}
-
-func (x *Environment) GetMetalConsolePort() string {
-	if x != nil && x.MetalConsolePort != nil {
-		return *x.MetalConsolePort
-	}
-	return ""
-}
-
-func (x *Environment) GetAfterLoginUrl() string {
-	if x != nil && x.AfterLoginUrl != nil {
-		return *x.AfterLoginUrl
-	}
-	return ""
-}
-
 // EnvironmentServiceGetRequest is the request payload to get the environment details.
 type EnvironmentServiceGetRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -114,7 +32,7 @@ type EnvironmentServiceGetRequest struct {
 
 func (x *EnvironmentServiceGetRequest) Reset() {
 	*x = EnvironmentServiceGetRequest{}
-	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[1]
+	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -126,7 +44,7 @@ func (x *EnvironmentServiceGetRequest) String() string {
 func (*EnvironmentServiceGetRequest) ProtoMessage() {}
 
 func (x *EnvironmentServiceGetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[1]
+	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -139,21 +57,21 @@ func (x *EnvironmentServiceGetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnvironmentServiceGetRequest.ProtoReflect.Descriptor instead.
 func (*EnvironmentServiceGetRequest) Descriptor() ([]byte, []int) {
-	return file_metalstack_admin_v2_environment_proto_rawDescGZIP(), []int{1}
+	return file_metalstack_admin_v2_environment_proto_rawDescGZIP(), []int{0}
 }
 
 // EnvironmentServiceGetResponse returns the actual environment.
 type EnvironmentServiceGetResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Environment details.
-	Environment   *Environment `protobuf:"bytes,1,opt,name=environment,proto3" json:"environment,omitempty"`
+	Environment   *v2.Environment `protobuf:"bytes,1,opt,name=environment,proto3" json:"environment,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *EnvironmentServiceGetResponse) Reset() {
 	*x = EnvironmentServiceGetResponse{}
-	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[2]
+	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -165,7 +83,7 @@ func (x *EnvironmentServiceGetResponse) String() string {
 func (*EnvironmentServiceGetResponse) ProtoMessage() {}
 
 func (x *EnvironmentServiceGetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[2]
+	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -178,10 +96,10 @@ func (x *EnvironmentServiceGetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnvironmentServiceGetResponse.ProtoReflect.Descriptor instead.
 func (*EnvironmentServiceGetResponse) Descriptor() ([]byte, []int) {
-	return file_metalstack_admin_v2_environment_proto_rawDescGZIP(), []int{2}
+	return file_metalstack_admin_v2_environment_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *EnvironmentServiceGetResponse) GetEnvironment() *Environment {
+func (x *EnvironmentServiceGetResponse) GetEnvironment() *v2.Environment {
 	if x != nil {
 		return x.Environment
 	}
@@ -204,7 +122,7 @@ type EnvironmentServiceUpdateRequest struct {
 
 func (x *EnvironmentServiceUpdateRequest) Reset() {
 	*x = EnvironmentServiceUpdateRequest{}
-	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[3]
+	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -216,7 +134,7 @@ func (x *EnvironmentServiceUpdateRequest) String() string {
 func (*EnvironmentServiceUpdateRequest) ProtoMessage() {}
 
 func (x *EnvironmentServiceUpdateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[3]
+	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -229,7 +147,7 @@ func (x *EnvironmentServiceUpdateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnvironmentServiceUpdateRequest.ProtoReflect.Descriptor instead.
 func (*EnvironmentServiceUpdateRequest) Descriptor() ([]byte, []int) {
-	return file_metalstack_admin_v2_environment_proto_rawDescGZIP(), []int{3}
+	return file_metalstack_admin_v2_environment_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *EnvironmentServiceUpdateRequest) GetDescription() string {
@@ -257,14 +175,14 @@ func (x *EnvironmentServiceUpdateRequest) GetUpdateMeta() *v2.UpdateMeta {
 type EnvironmentServiceUpdateResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Environment details.
-	Environment   *Environment `protobuf:"bytes,1,opt,name=environment,proto3" json:"environment,omitempty"`
+	Environment   *v2.Environment `protobuf:"bytes,1,opt,name=environment,proto3" json:"environment,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *EnvironmentServiceUpdateResponse) Reset() {
 	*x = EnvironmentServiceUpdateResponse{}
-	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[4]
+	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -276,7 +194,7 @@ func (x *EnvironmentServiceUpdateResponse) String() string {
 func (*EnvironmentServiceUpdateResponse) ProtoMessage() {}
 
 func (x *EnvironmentServiceUpdateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[4]
+	mi := &file_metalstack_admin_v2_environment_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -289,10 +207,10 @@ func (x *EnvironmentServiceUpdateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnvironmentServiceUpdateResponse.ProtoReflect.Descriptor instead.
 func (*EnvironmentServiceUpdateResponse) Descriptor() ([]byte, []int) {
-	return file_metalstack_admin_v2_environment_proto_rawDescGZIP(), []int{4}
+	return file_metalstack_admin_v2_environment_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *EnvironmentServiceUpdateResponse) GetEnvironment() *Environment {
+func (x *EnvironmentServiceUpdateResponse) GetEnvironment() *v2.Environment {
 	if x != nil {
 		return x.Environment
 	}
@@ -303,27 +221,19 @@ var File_metalstack_admin_v2_environment_proto protoreflect.FileDescriptor
 
 const file_metalstack_admin_v2_environment_proto_rawDesc = "" +
 	"\n" +
-	"%metalstack/admin/v2/environment.proto\x12\x13metalstack.admin.v2\x1a\x1bbuf/validate/validate.proto\x1a\x1emetalstack/api/v2/common.proto\x1a(metalstack/api/v2/predefined_rules.proto\"\xaf\x02\n" +
-	"\vEnvironment\x12\x1c\n" +
-	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12-\n" +
-	"\vdescription\x18\x02 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\vdescription\x124\n" +
-	"\x0fcontact_details\x18\x03 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\x0econtactDetails\x12;\n" +
-	"\x12metal_console_port\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01H\x00R\x10metalConsolePort\x88\x01\x01\x125\n" +
-	"\x0fafter_login_url\x18\x05 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01H\x01R\rafterLoginUrl\x88\x01\x01B\x15\n" +
-	"\x13_metal_console_portB\x12\n" +
-	"\x10_after_login_url\"\x1e\n" +
-	"\x1cEnvironmentServiceGetRequest\"c\n" +
-	"\x1dEnvironmentServiceGetResponse\x12B\n" +
-	"\venvironment\x18\x01 \x01(\v2 .metalstack.admin.v2.EnvironmentR\venvironment\"\xfc\x01\n" +
+	"%metalstack/admin/v2/environment.proto\x12\x13metalstack.admin.v2\x1a\x1bbuf/validate/validate.proto\x1a\x1emetalstack/api/v2/common.proto\x1a#metalstack/api/v2/environment.proto\x1a(metalstack/api/v2/predefined_rules.proto\"\x1e\n" +
+	"\x1cEnvironmentServiceGetRequest\"a\n" +
+	"\x1dEnvironmentServiceGetResponse\x12@\n" +
+	"\venvironment\x18\x01 \x01(\v2\x1e.metalstack.api.v2.EnvironmentR\venvironment\"\xfc\x01\n" +
 	"\x1fEnvironmentServiceUpdateRequest\x122\n" +
 	"\vdescription\x18\x01 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01H\x00R\vdescription\x88\x01\x01\x129\n" +
 	"\x0fcontact_details\x18\x02 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01H\x01R\x0econtactDetails\x88\x01\x01\x12F\n" +
 	"\vupdate_meta\x18\x03 \x01(\v2\x1d.metalstack.api.v2.UpdateMetaB\x06\xbaH\x03\xc8\x01\x01R\n" +
 	"updateMetaB\x0e\n" +
 	"\f_descriptionB\x12\n" +
-	"\x10_contact_details\"f\n" +
-	" EnvironmentServiceUpdateResponse\x12B\n" +
-	"\venvironment\x18\x01 \x01(\v2 .metalstack.admin.v2.EnvironmentR\venvironment2\x90\x02\n" +
+	"\x10_contact_details\"d\n" +
+	" EnvironmentServiceUpdateResponse\x12@\n" +
+	"\venvironment\x18\x01 \x01(\v2\x1e.metalstack.api.v2.EnvironmentR\venvironment2\x90\x02\n" +
 	"\x12EnvironmentService\x12w\n" +
 	"\x03Get\x121.metalstack.admin.v2.EnvironmentServiceGetRequest\x1a2.metalstack.admin.v2.EnvironmentServiceGetResponse\"\t\xd2\xf3\x18\x01\x02\xe0\xf3\x18\x02\x12\x80\x01\n" +
 	"\x06Update\x124.metalstack.admin.v2.EnvironmentServiceUpdateRequest\x1a5.metalstack.admin.v2.EnvironmentServiceUpdateResponse\"\t\xd2\xf3\x18\x01\x01\xe0\xf3\x18\x01B\xd4\x01\n" +
@@ -341,23 +251,23 @@ func file_metalstack_admin_v2_environment_proto_rawDescGZIP() []byte {
 	return file_metalstack_admin_v2_environment_proto_rawDescData
 }
 
-var file_metalstack_admin_v2_environment_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_metalstack_admin_v2_environment_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_metalstack_admin_v2_environment_proto_goTypes = []any{
-	(*Environment)(nil),                      // 0: metalstack.admin.v2.Environment
-	(*EnvironmentServiceGetRequest)(nil),     // 1: metalstack.admin.v2.EnvironmentServiceGetRequest
-	(*EnvironmentServiceGetResponse)(nil),    // 2: metalstack.admin.v2.EnvironmentServiceGetResponse
-	(*EnvironmentServiceUpdateRequest)(nil),  // 3: metalstack.admin.v2.EnvironmentServiceUpdateRequest
-	(*EnvironmentServiceUpdateResponse)(nil), // 4: metalstack.admin.v2.EnvironmentServiceUpdateResponse
+	(*EnvironmentServiceGetRequest)(nil),     // 0: metalstack.admin.v2.EnvironmentServiceGetRequest
+	(*EnvironmentServiceGetResponse)(nil),    // 1: metalstack.admin.v2.EnvironmentServiceGetResponse
+	(*EnvironmentServiceUpdateRequest)(nil),  // 2: metalstack.admin.v2.EnvironmentServiceUpdateRequest
+	(*EnvironmentServiceUpdateResponse)(nil), // 3: metalstack.admin.v2.EnvironmentServiceUpdateResponse
+	(*v2.Environment)(nil),                   // 4: metalstack.api.v2.Environment
 	(*v2.UpdateMeta)(nil),                    // 5: metalstack.api.v2.UpdateMeta
 }
 var file_metalstack_admin_v2_environment_proto_depIdxs = []int32{
-	0, // 0: metalstack.admin.v2.EnvironmentServiceGetResponse.environment:type_name -> metalstack.admin.v2.Environment
+	4, // 0: metalstack.admin.v2.EnvironmentServiceGetResponse.environment:type_name -> metalstack.api.v2.Environment
 	5, // 1: metalstack.admin.v2.EnvironmentServiceUpdateRequest.update_meta:type_name -> metalstack.api.v2.UpdateMeta
-	0, // 2: metalstack.admin.v2.EnvironmentServiceUpdateResponse.environment:type_name -> metalstack.admin.v2.Environment
-	1, // 3: metalstack.admin.v2.EnvironmentService.Get:input_type -> metalstack.admin.v2.EnvironmentServiceGetRequest
-	3, // 4: metalstack.admin.v2.EnvironmentService.Update:input_type -> metalstack.admin.v2.EnvironmentServiceUpdateRequest
-	2, // 5: metalstack.admin.v2.EnvironmentService.Get:output_type -> metalstack.admin.v2.EnvironmentServiceGetResponse
-	4, // 6: metalstack.admin.v2.EnvironmentService.Update:output_type -> metalstack.admin.v2.EnvironmentServiceUpdateResponse
+	4, // 2: metalstack.admin.v2.EnvironmentServiceUpdateResponse.environment:type_name -> metalstack.api.v2.Environment
+	0, // 3: metalstack.admin.v2.EnvironmentService.Get:input_type -> metalstack.admin.v2.EnvironmentServiceGetRequest
+	2, // 4: metalstack.admin.v2.EnvironmentService.Update:input_type -> metalstack.admin.v2.EnvironmentServiceUpdateRequest
+	1, // 5: metalstack.admin.v2.EnvironmentService.Get:output_type -> metalstack.admin.v2.EnvironmentServiceGetResponse
+	3, // 6: metalstack.admin.v2.EnvironmentService.Update:output_type -> metalstack.admin.v2.EnvironmentServiceUpdateResponse
 	5, // [5:7] is the sub-list for method output_type
 	3, // [3:5] is the sub-list for method input_type
 	3, // [3:3] is the sub-list for extension type_name
@@ -370,15 +280,14 @@ func file_metalstack_admin_v2_environment_proto_init() {
 	if File_metalstack_admin_v2_environment_proto != nil {
 		return
 	}
-	file_metalstack_admin_v2_environment_proto_msgTypes[0].OneofWrappers = []any{}
-	file_metalstack_admin_v2_environment_proto_msgTypes[3].OneofWrappers = []any{}
+	file_metalstack_admin_v2_environment_proto_msgTypes[2].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_metalstack_admin_v2_environment_proto_rawDesc), len(file_metalstack_admin_v2_environment_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
