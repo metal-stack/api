@@ -699,6 +699,64 @@
         
           
           <li>
+            <a href="#metalstack%2fapi%2fv2%2fenvironment.proto">metalstack/api/v2/environment.proto</a>
+            <ul>
+              
+                <li>
+                  <a href="#metalstack.api.v2.Environment"><span class="badge">M</span>Environment</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.api.v2.EnvironmentServiceInfoRequest"><span class="badge">M</span>EnvironmentServiceInfoRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.api.v2.EnvironmentServiceInfoResponse"><span class="badge">M</span>EnvironmentServiceInfoResponse</a>
+                </li>
+              
+              
+              
+              
+                <li>
+                  <a href="#metalstack.api.v2.EnvironmentService"><span class="badge">S</span>EnvironmentService</a>
+                </li>
+              
+            </ul>
+          </li>
+        
+          
+          <li>
+            <a href="#metalstack%2fadmin%2fv2%2fenvironment.proto">metalstack/admin/v2/environment.proto</a>
+            <ul>
+              
+                <li>
+                  <a href="#metalstack.admin.v2.EnvironmentServiceGetRequest"><span class="badge">M</span>EnvironmentServiceGetRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.admin.v2.EnvironmentServiceGetResponse"><span class="badge">M</span>EnvironmentServiceGetResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.admin.v2.EnvironmentServiceUpdateRequest"><span class="badge">M</span>EnvironmentServiceUpdateRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.admin.v2.EnvironmentServiceUpdateResponse"><span class="badge">M</span>EnvironmentServiceUpdateResponse</a>
+                </li>
+              
+              
+              
+              
+                <li>
+                  <a href="#metalstack.admin.v2.EnvironmentService"><span class="badge">S</span>EnvironmentService</a>
+                </li>
+              
+            </ul>
+          </li>
+        
+          
+          <li>
             <a href="#metalstack%2fapi%2fv2%2ffilesystem.proto">metalstack/api/v2/filesystem.proto</a>
             <ul>
               
@@ -5572,6 +5630,13 @@ TokenUpdate is not guarded with optlock in the backend. </p></td>
                   <td><p>BuildDate of the application. </p></td>
                 </tr>
               
+                <tr>
+                  <td>metal_stack_release_version</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>MetalStackReleaseVersion is the version of the metal-stack release </p></td>
+                </tr>
+              
             </tbody>
           </table>
 
@@ -6013,6 +6078,285 @@ micro_service and identifier guarantee uniqueness. </p></td>
                 <td><a href="#metalstack.admin.v2.ComponentServiceListRequest">ComponentServiceListRequest</a></td>
                 <td><a href="#metalstack.admin.v2.ComponentServiceListResponse">ComponentServiceListResponse</a></td>
                 <td><p>Returns the list of all components with their status.</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+
+        
+    
+      
+      <div class="file-heading">
+        <h2 id="metalstack/api/v2/environment.proto">metalstack/api/v2/environment.proto</h2><a href="#title">Top</a>
+      </div>
+      <p></p>
+
+      
+        <h3 id="metalstack.api.v2.Environment">Environment</h3>
+        <p>Environment describes this metal-stack installation.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of this environment, is generated once during installation.
+only the admin endpoint will return the uuid. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>name</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Name of this environment </p></td>
+                </tr>
+              
+                <tr>
+                  <td>description</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Description of this environment. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>meta</td>
+                  <td><a href="#metalstack.api.v2.Meta">Meta</a></td>
+                  <td></td>
+                  <td><p>Meta for this environment. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>contact_details</td>
+                  <td><a href="#string">string</a></td>
+                  <td>optional</td>
+                  <td><p>ContactDetails contains contact information for support purposes.
+only the admin endpoint will return the contactDetails. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>metal_console_port</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td>optional</td>
+                  <td><p>ConsolePort is the port in the control plane where the metal-console is exposed. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>after_login_url</td>
+                  <td><a href="#string">string</a></td>
+                  <td>optional</td>
+                  <td><p>AfterLoginURL is the URL to redirect clients to after successful login. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.api.v2.EnvironmentServiceInfoRequest">EnvironmentServiceInfoRequest</h3>
+        <p>EnvironmentServiceInfoRequest is the request payload to retrieve info about the environment.</p>
+
+        
+
+        
+      
+        <h3 id="metalstack.api.v2.EnvironmentServiceInfoResponse">EnvironmentServiceInfoResponse</h3>
+        <p>EnvironmentServiceInfoResponse is the response payload which contains the info about the environment.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>environment</td>
+                  <td><a href="#metalstack.api.v2.Environment">Environment</a></td>
+                  <td></td>
+                  <td><p>Environment details. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+
+      
+
+      
+
+      
+        <h3 id="metalstack.api.v2.EnvironmentService">EnvironmentService</h3>
+        <p>EnvironmentService serves environment related functions.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Method Name</td><td>Request Type</td><td>Response Type</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>Info</td>
+                <td><a href="#metalstack.api.v2.EnvironmentServiceInfoRequest">EnvironmentServiceInfoRequest</a></td>
+                <td><a href="#metalstack.api.v2.EnvironmentServiceInfoResponse">EnvironmentServiceInfoResponse</a></td>
+                <td><p>Info returns information on the installation environment of the metal-stack installation.</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+
+        
+    
+      
+      <div class="file-heading">
+        <h2 id="metalstack/admin/v2/environment.proto">metalstack/admin/v2/environment.proto</h2><a href="#title">Top</a>
+      </div>
+      <p></p>
+
+      
+        <h3 id="metalstack.admin.v2.EnvironmentServiceGetRequest">EnvironmentServiceGetRequest</h3>
+        <p>EnvironmentServiceGetRequest is the request payload to get the environment details.</p>
+
+        
+
+        
+      
+        <h3 id="metalstack.admin.v2.EnvironmentServiceGetResponse">EnvironmentServiceGetResponse</h3>
+        <p>EnvironmentServiceGetResponse returns the actual environment.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>environment</td>
+                  <td><a href="#metalstack.api.v2.Environment">metalstack.api.v2.Environment</a></td>
+                  <td></td>
+                  <td><p>Environment details. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.admin.v2.EnvironmentServiceUpdateRequest">EnvironmentServiceUpdateRequest</h3>
+        <p>EnvironmentServiceUpdateRequest is the request payload to update the environment details.</p><p>UUID can not be updated because it is generated once on initial environment.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>UUID of this environment, is generated once during installation. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>name</td>
+                  <td><a href="#string">string</a></td>
+                  <td>optional</td>
+                  <td><p>Name of this environment. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>description</td>
+                  <td><a href="#string">string</a></td>
+                  <td>optional</td>
+                  <td><p>Description of this environment. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>contact_details</td>
+                  <td><a href="#string">string</a></td>
+                  <td>optional</td>
+                  <td><p>ContactDetails contains contact information for support purposes. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>update_meta</td>
+                  <td><a href="#metalstack.api.v2.UpdateMeta">metalstack.api.v2.UpdateMeta</a></td>
+                  <td></td>
+                  <td><p>UpdateMeta contains the timestamp and strategy to be used in this update request. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.admin.v2.EnvironmentServiceUpdateResponse">EnvironmentServiceUpdateResponse</h3>
+        <p>EnvironmentServiceUpdateRequest is the response payload to a update environment request.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>environment</td>
+                  <td><a href="#metalstack.api.v2.Environment">metalstack.api.v2.Environment</a></td>
+                  <td></td>
+                  <td><p>Environment details. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+
+      
+
+      
+
+      
+        <h3 id="metalstack.admin.v2.EnvironmentService">EnvironmentService</h3>
+        <p>EnvironmentService provides details about the actual metal-stack environment.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Method Name</td><td>Request Type</td><td>Response Type</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>Get</td>
+                <td><a href="#metalstack.admin.v2.EnvironmentServiceGetRequest">EnvironmentServiceGetRequest</a></td>
+                <td><a href="#metalstack.admin.v2.EnvironmentServiceGetResponse">EnvironmentServiceGetResponse</a></td>
+                <td><p>Get the current environment details</p></td>
+              </tr>
+            
+              <tr>
+                <td>Update</td>
+                <td><a href="#metalstack.admin.v2.EnvironmentServiceUpdateRequest">EnvironmentServiceUpdateRequest</a></td>
+                <td><a href="#metalstack.admin.v2.EnvironmentServiceUpdateResponse">EnvironmentServiceUpdateResponse</a></td>
+                <td><p>Update the current environment details</p></td>
               </tr>
             
           </tbody>

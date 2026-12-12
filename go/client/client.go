@@ -28,6 +28,7 @@ type (
 	Adminv2 interface {
 		Audit() adminv2connect.AuditServiceClient
 		Component() adminv2connect.ComponentServiceClient
+		Environment() adminv2connect.EnvironmentServiceClient
 		Filesystem() adminv2connect.FilesystemServiceClient
 		Housekeeping() adminv2connect.HousekeepingServiceClient
 		Image() adminv2connect.ImageServiceClient
@@ -49,6 +50,7 @@ type (
 	adminv2 struct {
 		auditservice               adminv2connect.AuditServiceClient
 		componentservice           adminv2connect.ComponentServiceClient
+		environmentservice         adminv2connect.EnvironmentServiceClient
 		filesystemservice          adminv2connect.FilesystemServiceClient
 		housekeepingservice        adminv2connect.HousekeepingServiceClient
 		imageservice               adminv2connect.ImageServiceClient
@@ -69,6 +71,7 @@ type (
 
 	Apiv2 interface {
 		Audit() apiv2connect.AuditServiceClient
+		Environment() apiv2connect.EnvironmentServiceClient
 		Filesystem() apiv2connect.FilesystemServiceClient
 		Health() apiv2connect.HealthServiceClient
 		Image() apiv2connect.ImageServiceClient
@@ -91,6 +94,7 @@ type (
 
 	apiv2 struct {
 		auditservice               apiv2connect.AuditServiceClient
+		environmentservice         apiv2connect.EnvironmentServiceClient
 		filesystemservice          apiv2connect.FilesystemServiceClient
 		healthservice              apiv2connect.HealthServiceClient
 		imageservice               apiv2connect.ImageServiceClient
@@ -137,6 +141,12 @@ func (c *client) Adminv2() Adminv2 {
 			compress.WithAll(compress.LevelBalanced),
 		),
 		componentservice: adminv2connect.NewComponentServiceClient(
+			c.config.HttpClient(),
+			c.config.BaseURL,
+			connect.WithInterceptors(c.interceptors...),
+			compress.WithAll(compress.LevelBalanced),
+		),
+		environmentservice: adminv2connect.NewEnvironmentServiceClient(
 			c.config.HttpClient(),
 			c.config.BaseURL,
 			connect.WithInterceptors(c.interceptors...),
@@ -248,6 +258,9 @@ func (c *adminv2) Audit() adminv2connect.AuditServiceClient {
 func (c *adminv2) Component() adminv2connect.ComponentServiceClient {
 	return c.componentservice
 }
+func (c *adminv2) Environment() adminv2connect.EnvironmentServiceClient {
+	return c.environmentservice
+}
 func (c *adminv2) Filesystem() adminv2connect.FilesystemServiceClient {
 	return c.filesystemservice
 }
@@ -300,6 +313,12 @@ func (c *adminv2) VPN() adminv2connect.VPNServiceClient {
 func (c *client) Apiv2() Apiv2 {
 	a := &apiv2{
 		auditservice: apiv2connect.NewAuditServiceClient(
+			c.config.HttpClient(),
+			c.config.BaseURL,
+			connect.WithInterceptors(c.interceptors...),
+			compress.WithAll(compress.LevelBalanced),
+		),
+		environmentservice: apiv2connect.NewEnvironmentServiceClient(
 			c.config.HttpClient(),
 			c.config.BaseURL,
 			connect.WithInterceptors(c.interceptors...),
@@ -419,6 +438,9 @@ func (c *client) Apiv2() Apiv2 {
 
 func (c *apiv2) Audit() apiv2connect.AuditServiceClient {
 	return c.auditservice
+}
+func (c *apiv2) Environment() apiv2connect.EnvironmentServiceClient {
+	return c.environmentservice
 }
 func (c *apiv2) Filesystem() apiv2connect.FilesystemServiceClient {
 	return c.filesystemservice

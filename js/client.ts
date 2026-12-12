@@ -9,6 +9,8 @@ import { AuditService as Adminv2AuditService } from "./metalstack/admin/v2/audit
 
 import { ComponentService as Adminv2ComponentService } from "./metalstack/admin/v2/component_pb";
 
+import { EnvironmentService as Adminv2EnvironmentService } from "./metalstack/admin/v2/environment_pb";
+
 import { FilesystemService as Adminv2FilesystemService } from "./metalstack/admin/v2/filesystem_pb";
 
 import { HousekeepingService as Adminv2HousekeepingService } from "./metalstack/admin/v2/housekeeping_pb";
@@ -44,6 +46,8 @@ import { VPNService as Adminv2VPNService } from "./metalstack/admin/v2/vpn_pb";
 
 
 import { AuditService as Apiv2AuditService } from "./metalstack/api/v2/audit_pb";
+
+import { EnvironmentService as Apiv2EnvironmentService } from "./metalstack/api/v2/environment_pb";
 
 import { FilesystemService as Apiv2FilesystemService } from "./metalstack/api/v2/filesystem_pb";
 
@@ -118,6 +122,8 @@ export interface Adminv2 {
 
   component(): ConnectClient<typeof Adminv2ComponentService>;
 
+  environment(): ConnectClient<typeof Adminv2EnvironmentService>;
+
   filesystem(): ConnectClient<typeof Adminv2FilesystemService>;
 
   housekeeping(): ConnectClient<typeof Adminv2HousekeepingService>;
@@ -156,6 +162,8 @@ export interface Adminv2 {
 export interface Apiv2 {
 
   audit(): ConnectClient<typeof Apiv2AuditService>;
+
+  environment(): ConnectClient<typeof Apiv2EnvironmentService>;
 
   filesystem(): ConnectClient<typeof Apiv2FilesystemService>;
 
@@ -290,6 +298,8 @@ class Adminv2Impl implements Adminv2 {
 
   private _component?: ConnectClient<typeof Adminv2ComponentService>;
 
+  private _environment?: ConnectClient<typeof Adminv2EnvironmentService>;
+
   private _filesystem?: ConnectClient<typeof Adminv2FilesystemService>;
 
   private _housekeeping?: ConnectClient<typeof Adminv2HousekeepingService>;
@@ -340,6 +350,13 @@ class Adminv2Impl implements Adminv2 {
       this._component = createClient(Adminv2ComponentService, this.transport);
     }
     return this._component;
+  }
+
+  environment(): ConnectClient<typeof Adminv2EnvironmentService> {
+    if (!this._environment) {
+      this._environment = createClient(Adminv2EnvironmentService, this.transport);
+    }
+    return this._environment;
   }
 
   filesystem(): ConnectClient<typeof Adminv2FilesystemService> {
@@ -463,6 +480,8 @@ class Apiv2Impl implements Apiv2 {
 
   private _audit?: ConnectClient<typeof Apiv2AuditService>;
 
+  private _environment?: ConnectClient<typeof Apiv2EnvironmentService>;
+
   private _filesystem?: ConnectClient<typeof Apiv2FilesystemService>;
 
   private _health?: ConnectClient<typeof Apiv2HealthService>;
@@ -510,6 +529,13 @@ class Apiv2Impl implements Apiv2 {
       this._audit = createClient(Apiv2AuditService, this.transport);
     }
     return this._audit;
+  }
+
+  environment(): ConnectClient<typeof Apiv2EnvironmentService> {
+    if (!this._environment) {
+      this._environment = createClient(Apiv2EnvironmentService, this.transport);
+    }
+    return this._environment;
   }
 
   filesystem(): ConnectClient<typeof Apiv2FilesystemService> {

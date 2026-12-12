@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package metalstack.api.v2;
+
+import "buf/validate/validate.proto";
+import "metalstack/api/v2/common.proto";
+import "metalstack/api/v2/predefined_rules.proto";
+
+// EnvironmentService serves environment related functions.
+service EnvironmentService {
+  // Info returns information on the installation environment of the metal-stack installation.
+  rpc Info(EnvironmentServiceInfoRequest) returns (EnvironmentServiceInfoResponse) {
+    option (visibility) = VISIBILITY_SELF;
+    option (auditing) = AUDITING_EXCLUDED;
+  }
+}
+
+// Environment describes this metal-stack installation.
+message Environment {
+  // UUID of this environment, is generated once during installation.
+  // only the admin endpoint will return the uuid.
+  string uuid = 1 [(buf.validate.field).string.uuid = true];
+  // Name of this environment
+  string name = 2 [(buf.validate.field).string.(metalstack.api.v2.is_name) = true];
+  // Description of this environment.
+  string description = 3 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
+  // Meta for this environment.
+  Meta meta = 4;
+  // ContactDetails contains contact information for support purposes.
+  // only the admin endpoint will return the contactDetails.
+  optional string contact_details = 5 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
+  // ConsolePort is the port in the control plane where the metal-console is exposed.
+  optional uint32 metal_console_port = 6 [(buf.validate.field).uint32.lte = 65535];
+  // AfterLoginURL is the URL to redirect clients to after successful login.
+  optional string after_login_url = 7 [(buf.validate.field).string.uri = true];
+}
+
+// EnvironmentServiceInfoRequest is the request payload to retrieve info about the environment.
+message EnvironmentServiceInfoRequest {}
+
+// EnvironmentServiceInfoResponse is the response payload which contains the info about the environment.
+message EnvironmentServiceInfoResponse {
+  // Environment details.
+  Environment environment = 1;
+}
