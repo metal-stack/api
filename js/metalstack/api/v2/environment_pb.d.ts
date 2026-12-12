@@ -15,38 +15,44 @@ export type Environment = Message<"metalstack.api.v2.Environment"> & {
      * UUID of this environment, is generated once during installation.
      * only the admin endpoint will return the uuid.
      *
-     * @generated from field: optional string uuid = 1;
+     * @generated from field: string uuid = 1;
      */
-    uuid?: string | undefined;
+    uuid: string;
+    /**
+     * Name of this environment
+     *
+     * @generated from field: string name = 2;
+     */
+    name: string;
+    /**
+     * Description of this environment.
+     *
+     * @generated from field: string description = 3;
+     */
+    description: string;
     /**
      * Meta for this environment.
      *
-     * @generated from field: metalstack.api.v2.Meta meta = 2;
+     * @generated from field: metalstack.api.v2.Meta meta = 4;
      */
     meta?: Meta | undefined;
     /**
      * ContactDetails contains contact information for support purposes.
      * only the admin endpoint will return the contactDetails.
      *
-     * @generated from field: optional string contact_details = 3;
+     * @generated from field: optional string contact_details = 5;
      */
     contactDetails?: string | undefined;
     /**
-     * Description of this environment.
-     *
-     * @generated from field: string description = 4;
-     */
-    description: string;
-    /**
      * ConsolePort is the port in the control plane where the metal-console is exposed.
      *
-     * @generated from field: optional uint32 metal_console_port = 5;
+     * @generated from field: optional uint32 metal_console_port = 6;
      */
     metalConsolePort?: number | undefined;
     /**
      * AfterLoginURL is the URL to redirect clients to after successful login.
      *
-     * @generated from field: optional string after_login_url = 6;
+     * @generated from field: optional string after_login_url = 7;
      */
     afterLoginUrl?: string | undefined;
 };

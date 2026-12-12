@@ -27,18 +27,20 @@ type Environment struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// UUID of this environment, is generated once during installation.
 	// only the admin endpoint will return the uuid.
-	Uuid *string `protobuf:"bytes,1,opt,name=uuid,proto3,oneof" json:"uuid,omitempty"`
+	Uuid string `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
+	// Name of this environment
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// Description of this environment.
+	Description string `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
 	// Meta for this environment.
-	Meta *Meta `protobuf:"bytes,2,opt,name=meta,proto3" json:"meta,omitempty"`
+	Meta *Meta `protobuf:"bytes,4,opt,name=meta,proto3" json:"meta,omitempty"`
 	// ContactDetails contains contact information for support purposes.
 	// only the admin endpoint will return the contactDetails.
-	ContactDetails *string `protobuf:"bytes,3,opt,name=contact_details,json=contactDetails,proto3,oneof" json:"contact_details,omitempty"`
-	// Description of this environment.
-	Description string `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	ContactDetails *string `protobuf:"bytes,5,opt,name=contact_details,json=contactDetails,proto3,oneof" json:"contact_details,omitempty"`
 	// ConsolePort is the port in the control plane where the metal-console is exposed.
-	MetalConsolePort *uint32 `protobuf:"varint,5,opt,name=metal_console_port,json=metalConsolePort,proto3,oneof" json:"metal_console_port,omitempty"`
+	MetalConsolePort *uint32 `protobuf:"varint,6,opt,name=metal_console_port,json=metalConsolePort,proto3,oneof" json:"metal_console_port,omitempty"`
 	// AfterLoginURL is the URL to redirect clients to after successful login.
-	AfterLoginUrl *string `protobuf:"bytes,6,opt,name=after_login_url,json=afterLoginUrl,proto3,oneof" json:"after_login_url,omitempty"`
+	AfterLoginUrl *string `protobuf:"bytes,7,opt,name=after_login_url,json=afterLoginUrl,proto3,oneof" json:"after_login_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -74,8 +76,22 @@ func (*Environment) Descriptor() ([]byte, []int) {
 }
 
 func (x *Environment) GetUuid() string {
-	if x != nil && x.Uuid != nil {
-		return *x.Uuid
+	if x != nil {
+		return x.Uuid
+	}
+	return ""
+}
+
+func (x *Environment) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Environment) GetDescription() string {
+	if x != nil {
+		return x.Description
 	}
 	return ""
 }
@@ -90,13 +106,6 @@ func (x *Environment) GetMeta() *Meta {
 func (x *Environment) GetContactDetails() string {
 	if x != nil && x.ContactDetails != nil {
 		return *x.ContactDetails
-	}
-	return ""
-}
-
-func (x *Environment) GetDescription() string {
-	if x != nil {
-		return x.Description
 	}
 	return ""
 }
@@ -202,15 +211,15 @@ var File_metalstack_api_v2_environment_proto protoreflect.FileDescriptor
 
 const file_metalstack_api_v2_environment_proto_rawDesc = "" +
 	"\n" +
-	"#metalstack/api/v2/environment.proto\x12\x11metalstack.api.v2\x1a\x1bbuf/validate/validate.proto\x1a\x1emetalstack/api/v2/common.proto\x1a(metalstack/api/v2/predefined_rules.proto\"\x84\x03\n" +
-	"\vEnvironment\x12!\n" +
-	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\x04uuid\x88\x01\x01\x12+\n" +
-	"\x04meta\x18\x02 \x01(\v2\x17.metalstack.api.v2.MetaR\x04meta\x129\n" +
-	"\x0fcontact_details\x18\x03 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01H\x01R\x0econtactDetails\x88\x01\x01\x12-\n" +
-	"\vdescription\x18\x04 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\vdescription\x12<\n" +
-	"\x12metal_console_port\x18\x05 \x01(\rB\t\xbaH\x06*\x04\x18\xff\xff\x03H\x02R\x10metalConsolePort\x88\x01\x01\x125\n" +
-	"\x0fafter_login_url\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01H\x03R\rafterLoginUrl\x88\x01\x01B\a\n" +
-	"\x05_uuidB\x12\n" +
+	"#metalstack/api/v2/environment.proto\x12\x11metalstack.api.v2\x1a\x1bbuf/validate/validate.proto\x1a\x1emetalstack/api/v2/common.proto\x1a(metalstack/api/v2/predefined_rules.proto\"\x97\x03\n" +
+	"\vEnvironment\x12\x1c\n" +
+	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12\x1f\n" +
+	"\x04name\x18\x02 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x04name\x12-\n" +
+	"\vdescription\x18\x03 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\vdescription\x12+\n" +
+	"\x04meta\x18\x04 \x01(\v2\x17.metalstack.api.v2.MetaR\x04meta\x129\n" +
+	"\x0fcontact_details\x18\x05 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01H\x00R\x0econtactDetails\x88\x01\x01\x12<\n" +
+	"\x12metal_console_port\x18\x06 \x01(\rB\t\xbaH\x06*\x04\x18\xff\xff\x03H\x01R\x10metalConsolePort\x88\x01\x01\x125\n" +
+	"\x0fafter_login_url\x18\a \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01H\x02R\rafterLoginUrl\x88\x01\x01B\x12\n" +
 	"\x10_contact_detailsB\x15\n" +
 	"\x13_metal_console_portB\x12\n" +
 	"\x10_after_login_url\"\x1f\n" +
