@@ -16,7 +16,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file metalstack/admin/v2/environment.proto.
  */
 export const file_metalstack_admin_v2_environment: GenFile = /*@__PURE__*/
-  fileDesc("CiVtZXRhbHN0YWNrL2FkbWluL3YyL2Vudmlyb25tZW50LnByb3RvEhNtZXRhbHN0YWNrLmFkbWluLnYyIh4KHEVudmlyb25tZW50U2VydmljZUdldFJlcXVlc3QiVAodRW52aXJvbm1lbnRTZXJ2aWNlR2V0UmVzcG9uc2USMwoLZW52aXJvbm1lbnQYASABKAsyHi5tZXRhbHN0YWNrLmFwaS52Mi5FbnZpcm9ubWVudCLTAQofRW52aXJvbm1lbnRTZXJ2aWNlVXBkYXRlUmVxdWVzdBIlCgtkZXNjcmlwdGlvbhgBIAEoCUILukgIcgbIs66xAgFIAIgBARIpCg9jb250YWN0X2RldGFpbHMYAiABKAlCC7pICHIGyLOusQIBSAGIAQESOgoLdXBkYXRlX21ldGEYAyABKAsyHS5tZXRhbHN0YWNrLmFwaS52Mi5VcGRhdGVNZXRhQga6SAPIAQFCDgoMX2Rlc2NyaXB0aW9uQhIKEF9jb250YWN0X2RldGFpbHMiVwogRW52aXJvbm1lbnRTZXJ2aWNlVXBkYXRlUmVzcG9uc2USMwoLZW52aXJvbm1lbnQYASABKAsyHi5tZXRhbHN0YWNrLmFwaS52Mi5FbnZpcm9ubWVudDKQAgoSRW52aXJvbm1lbnRTZXJ2aWNlEncKA0dldBIxLm1ldGFsc3RhY2suYWRtaW4udjIuRW52aXJvbm1lbnRTZXJ2aWNlR2V0UmVxdWVzdBoyLm1ldGFsc3RhY2suYWRtaW4udjIuRW52aXJvbm1lbnRTZXJ2aWNlR2V0UmVzcG9uc2UiCdLzGAEC4PMYAhKAAQoGVXBkYXRlEjQubWV0YWxzdGFjay5hZG1pbi52Mi5FbnZpcm9ubWVudFNlcnZpY2VVcGRhdGVSZXF1ZXN0GjUubWV0YWxzdGFjay5hZG1pbi52Mi5FbnZpcm9ubWVudFNlcnZpY2VVcGRhdGVSZXNwb25zZSIJ0vMYAQHg8xgBQtQBChdjb20ubWV0YWxzdGFjay5hZG1pbi52MkIQRW52aXJvbm1lbnRQcm90b1ABWjlnaXRodWIuY29tL21ldGFsLXN0YWNrL2FwaS9nby9tZXRhbHN0YWNrL2FkbWluL3YyO2FkbWludjKiAgNNQViqAhNNZXRhbHN0YWNrLkFkbWluLlYyygITTWV0YWxzdGFja1xBZG1pblxWMuICH01ldGFsc3RhY2tcQWRtaW5cVjJcR1BCTWV0YWRhdGHqAhVNZXRhbHN0YWNrOjpBZG1pbjo6VjJiBnByb3RvMw", [file_buf_validate_validate, file_metalstack_api_v2_common, file_metalstack_api_v2_environment, file_metalstack_api_v2_predefined_rules]);
+  fileDesc("CiVtZXRhbHN0YWNrL2FkbWluL3YyL2Vudmlyb25tZW50LnByb3RvEhNtZXRhbHN0YWNrLmFkbWluLnYyIh4KHEVudmlyb25tZW50U2VydmljZUdldFJlcXVlc3QiVAodRW52aXJvbm1lbnRTZXJ2aWNlR2V0UmVzcG9uc2USMwoLZW52aXJvbm1lbnQYASABKAsyHi5tZXRhbHN0YWNrLmFwaS52Mi5FbnZpcm9ubWVudCLrAQofRW52aXJvbm1lbnRTZXJ2aWNlVXBkYXRlUmVxdWVzdBIWCgR1dWlkGAEgASgJQgi6SAVyA7ABARIlCgtkZXNjcmlwdGlvbhgCIAEoCUILukgIcgbIs66xAgFIAIgBARIpCg9jb250YWN0X2RldGFpbHMYAyABKAlCC7pICHIGyLOusQIBSAGIAQESOgoLdXBkYXRlX21ldGEYBCABKAsyHS5tZXRhbHN0YWNrLmFwaS52Mi5VcGRhdGVNZXRhQga6SAPIAQFCDgoMX2Rlc2NyaXB0aW9uQhIKEF9jb250YWN0X2RldGFpbHMiVwogRW52aXJvbm1lbnRTZXJ2aWNlVXBkYXRlUmVzcG9uc2USMwoLZW52aXJvbm1lbnQYASABKAsyHi5tZXRhbHN0YWNrLmFwaS52Mi5FbnZpcm9ubWVudDKQAgoSRW52aXJvbm1lbnRTZXJ2aWNlEncKA0dldBIxLm1ldGFsc3RhY2suYWRtaW4udjIuRW52aXJvbm1lbnRTZXJ2aWNlR2V0UmVxdWVzdBoyLm1ldGFsc3RhY2suYWRtaW4udjIuRW52aXJvbm1lbnRTZXJ2aWNlR2V0UmVzcG9uc2UiCdLzGAEC4PMYAhKAAQoGVXBkYXRlEjQubWV0YWxzdGFjay5hZG1pbi52Mi5FbnZpcm9ubWVudFNlcnZpY2VVcGRhdGVSZXF1ZXN0GjUubWV0YWxzdGFjay5hZG1pbi52Mi5FbnZpcm9ubWVudFNlcnZpY2VVcGRhdGVSZXNwb25zZSIJ0vMYAQHg8xgBQtQBChdjb20ubWV0YWxzdGFjay5hZG1pbi52MkIQRW52aXJvbm1lbnRQcm90b1ABWjlnaXRodWIuY29tL21ldGFsLXN0YWNrL2FwaS9nby9tZXRhbHN0YWNrL2FkbWluL3YyO2FkbWludjKiAgNNQViqAhNNZXRhbHN0YWNrLkFkbWluLlYyygITTWV0YWxzdGFja1xBZG1pblxWMuICH01ldGFsc3RhY2tcQWRtaW5cVjJcR1BCTWV0YWRhdGHqAhVNZXRhbHN0YWNrOjpBZG1pbjo6VjJiBnByb3RvMw", [file_buf_validate_validate, file_metalstack_api_v2_common, file_metalstack_api_v2_environment, file_metalstack_api_v2_predefined_rules]);
 
 /**
  * EnvironmentServiceGetRequest is the request payload to get the environment details.
@@ -62,23 +62,30 @@ export const EnvironmentServiceGetResponseSchema: GenMessage<EnvironmentServiceG
  */
 export type EnvironmentServiceUpdateRequest = Message<"metalstack.admin.v2.EnvironmentServiceUpdateRequest"> & {
   /**
+   * UUID of this environment, is generated once during installation.
+   *
+   * @generated from field: string uuid = 1;
+   */
+  uuid: string;
+
+  /**
    * Description of this environment.
    *
-   * @generated from field: optional string description = 1;
+   * @generated from field: optional string description = 2;
    */
   description?: string | undefined;
 
   /**
    * ContactDetails contains contact information for support purposes.
    *
-   * @generated from field: optional string contact_details = 2;
+   * @generated from field: optional string contact_details = 3;
    */
   contactDetails?: string | undefined;
 
   /**
    * UpdateMeta contains the timestamp and strategy to be used in this update request.
    *
-   * @generated from field: metalstack.api.v2.UpdateMeta update_meta = 3;
+   * @generated from field: metalstack.api.v2.UpdateMeta update_meta = 4;
    */
   updateMeta?: UpdateMeta | undefined;
 };

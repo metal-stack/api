@@ -43,21 +43,27 @@ export declare const EnvironmentServiceGetResponseSchema: GenMessage<Environment
  */
 export type EnvironmentServiceUpdateRequest = Message<"metalstack.admin.v2.EnvironmentServiceUpdateRequest"> & {
     /**
+     * UUID of this environment, is generated once during installation.
+     *
+     * @generated from field: string uuid = 1;
+     */
+    uuid: string;
+    /**
      * Description of this environment.
      *
-     * @generated from field: optional string description = 1;
+     * @generated from field: optional string description = 2;
      */
     description?: string | undefined;
     /**
      * ContactDetails contains contact information for support purposes.
      *
-     * @generated from field: optional string contact_details = 2;
+     * @generated from field: optional string contact_details = 3;
      */
     contactDetails?: string | undefined;
     /**
      * UpdateMeta contains the timestamp and strategy to be used in this update request.
      *
-     * @generated from field: metalstack.api.v2.UpdateMeta update_meta = 3;
+     * @generated from field: metalstack.api.v2.UpdateMeta update_meta = 4;
      */
     updateMeta?: UpdateMeta | undefined;
 };

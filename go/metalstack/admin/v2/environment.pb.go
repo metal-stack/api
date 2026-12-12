@@ -110,12 +110,14 @@ func (x *EnvironmentServiceGetResponse) GetEnvironment() *v2.Environment {
 // UUID can not be updated because it is generated once on initial environment.
 type EnvironmentServiceUpdateRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
+	// UUID of this environment, is generated once during installation.
+	Uuid string `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
 	// Description of this environment.
-	Description *string `protobuf:"bytes,1,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	Description *string `protobuf:"bytes,2,opt,name=description,proto3,oneof" json:"description,omitempty"`
 	// ContactDetails contains contact information for support purposes.
-	ContactDetails *string `protobuf:"bytes,2,opt,name=contact_details,json=contactDetails,proto3,oneof" json:"contact_details,omitempty"`
+	ContactDetails *string `protobuf:"bytes,3,opt,name=contact_details,json=contactDetails,proto3,oneof" json:"contact_details,omitempty"`
 	// UpdateMeta contains the timestamp and strategy to be used in this update request.
-	UpdateMeta    *v2.UpdateMeta `protobuf:"bytes,3,opt,name=update_meta,json=updateMeta,proto3" json:"update_meta,omitempty"`
+	UpdateMeta    *v2.UpdateMeta `protobuf:"bytes,4,opt,name=update_meta,json=updateMeta,proto3" json:"update_meta,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -148,6 +150,13 @@ func (x *EnvironmentServiceUpdateRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use EnvironmentServiceUpdateRequest.ProtoReflect.Descriptor instead.
 func (*EnvironmentServiceUpdateRequest) Descriptor() ([]byte, []int) {
 	return file_metalstack_admin_v2_environment_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *EnvironmentServiceUpdateRequest) GetUuid() string {
+	if x != nil {
+		return x.Uuid
+	}
+	return ""
 }
 
 func (x *EnvironmentServiceUpdateRequest) GetDescription() string {
@@ -224,11 +233,12 @@ const file_metalstack_admin_v2_environment_proto_rawDesc = "" +
 	"%metalstack/admin/v2/environment.proto\x12\x13metalstack.admin.v2\x1a\x1bbuf/validate/validate.proto\x1a\x1emetalstack/api/v2/common.proto\x1a#metalstack/api/v2/environment.proto\x1a(metalstack/api/v2/predefined_rules.proto\"\x1e\n" +
 	"\x1cEnvironmentServiceGetRequest\"a\n" +
 	"\x1dEnvironmentServiceGetResponse\x12@\n" +
-	"\venvironment\x18\x01 \x01(\v2\x1e.metalstack.api.v2.EnvironmentR\venvironment\"\xfc\x01\n" +
-	"\x1fEnvironmentServiceUpdateRequest\x122\n" +
-	"\vdescription\x18\x01 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01H\x00R\vdescription\x88\x01\x01\x129\n" +
-	"\x0fcontact_details\x18\x02 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01H\x01R\x0econtactDetails\x88\x01\x01\x12F\n" +
-	"\vupdate_meta\x18\x03 \x01(\v2\x1d.metalstack.api.v2.UpdateMetaB\x06\xbaH\x03\xc8\x01\x01R\n" +
+	"\venvironment\x18\x01 \x01(\v2\x1e.metalstack.api.v2.EnvironmentR\venvironment\"\x9a\x02\n" +
+	"\x1fEnvironmentServiceUpdateRequest\x12\x1c\n" +
+	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x122\n" +
+	"\vdescription\x18\x02 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01H\x00R\vdescription\x88\x01\x01\x129\n" +
+	"\x0fcontact_details\x18\x03 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01H\x01R\x0econtactDetails\x88\x01\x01\x12F\n" +
+	"\vupdate_meta\x18\x04 \x01(\v2\x1d.metalstack.api.v2.UpdateMetaB\x06\xbaH\x03\xc8\x01\x01R\n" +
 	"updateMetaB\x0e\n" +
 	"\f_descriptionB\x12\n" +
 	"\x10_contact_details\"d\n" +
