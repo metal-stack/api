@@ -35,12 +35,14 @@ message EnvironmentServiceGetResponse {
 message EnvironmentServiceUpdateRequest {
   // UUID of this environment, is generated once during installation.
   string uuid = 1 [(buf.validate.field).string.uuid = true];
+  // Name of this environment.
+  optional string name = 2 [(buf.validate.field).string.(metalstack.api.v2.is_name) = true];
   // Description of this environment.
-  optional string description = 2 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
+  optional string description = 3 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
   // ContactDetails contains contact information for support purposes.
-  optional string contact_details = 3 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
+  optional string contact_details = 4 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
   // UpdateMeta contains the timestamp and strategy to be used in this update request.
-  metalstack.api.v2.UpdateMeta update_meta = 4 [(buf.validate.field).required = true];
+  metalstack.api.v2.UpdateMeta update_meta = 5 [(buf.validate.field).required = true];
 }
 
 // EnvironmentServiceUpdateRequest is the response payload to a update environment request.

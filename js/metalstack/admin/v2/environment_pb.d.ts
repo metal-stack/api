@@ -49,21 +49,27 @@ export type EnvironmentServiceUpdateRequest = Message<"metalstack.admin.v2.Envir
      */
     uuid: string;
     /**
+     * Name of this environment.
+     *
+     * @generated from field: optional string name = 2;
+     */
+    name?: string | undefined;
+    /**
      * Description of this environment.
      *
-     * @generated from field: optional string description = 2;
+     * @generated from field: optional string description = 3;
      */
     description?: string | undefined;
     /**
      * ContactDetails contains contact information for support purposes.
      *
-     * @generated from field: optional string contact_details = 3;
+     * @generated from field: optional string contact_details = 4;
      */
     contactDetails?: string | undefined;
     /**
      * UpdateMeta contains the timestamp and strategy to be used in this update request.
      *
-     * @generated from field: metalstack.api.v2.UpdateMeta update_meta = 4;
+     * @generated from field: metalstack.api.v2.UpdateMeta update_meta = 5;
      */
     updateMeta?: UpdateMeta | undefined;
 };
