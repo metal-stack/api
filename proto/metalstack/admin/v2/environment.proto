@@ -9,12 +9,12 @@ import "metalstack/api/v2/predefined_rules.proto";
 
 // EnvironmentService provides details about the actual metal-stack environment.
 service EnvironmentService {
-  // Get the current environment details
+  // Get the current environment details.
   rpc Get(EnvironmentServiceGetRequest) returns (EnvironmentServiceGetResponse) {
     option (metalstack.api.v2.admin_roles) = ADMIN_ROLE_VIEWER;
     option (metalstack.api.v2.auditing) = AUDITING_EXCLUDED;
   }
-  // Update the current environment details
+  // Update the current environment details.
   rpc Update(EnvironmentServiceUpdateRequest) returns (EnvironmentServiceUpdateResponse) {
     option (metalstack.api.v2.admin_roles) = ADMIN_ROLE_EDITOR;
     option (metalstack.api.v2.auditing) = AUDITING_INCLUDED;

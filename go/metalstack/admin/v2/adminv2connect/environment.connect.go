@@ -42,9 +42,9 @@ const (
 
 // EnvironmentServiceClient is a client for the metalstack.admin.v2.EnvironmentService service.
 type EnvironmentServiceClient interface {
-	// Get the current environment details
+	// Get the current environment details.
 	Get(context.Context, *v2.EnvironmentServiceGetRequest) (*v2.EnvironmentServiceGetResponse, error)
-	// Update the current environment details
+	// Update the current environment details.
 	Update(context.Context, *v2.EnvironmentServiceUpdateRequest) (*v2.EnvironmentServiceUpdateResponse, error)
 }
 
@@ -101,9 +101,9 @@ func (c *environmentServiceClient) Update(ctx context.Context, req *v2.Environme
 // EnvironmentServiceHandler is an implementation of the metalstack.admin.v2.EnvironmentService
 // service.
 type EnvironmentServiceHandler interface {
-	// Get the current environment details
+	// Get the current environment details.
 	Get(context.Context, *v2.EnvironmentServiceGetRequest) (*v2.EnvironmentServiceGetResponse, error)
-	// Update the current environment details
+	// Update the current environment details.
 	Update(context.Context, *v2.EnvironmentServiceUpdateRequest) (*v2.EnvironmentServiceUpdateResponse, error)
 }
 

@@ -132,7 +132,7 @@ export const EnvironmentServiceUpdateResponseSchema: GenMessage<EnvironmentServi
  */
 export const EnvironmentService: GenService<{
   /**
-   * Get the current environment details
+   * Get the current environment details.
    *
    * @generated from rpc metalstack.admin.v2.EnvironmentService.Get
    */
@@ -142,7 +142,7 @@ export const EnvironmentService: GenService<{
     output: typeof EnvironmentServiceGetResponseSchema;
   },
   /**
-   * Update the current environment details
+   * Update the current environment details.
    *
    * @generated from rpc metalstack.admin.v2.EnvironmentService.Update
    */
