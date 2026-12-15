@@ -20,16 +20,18 @@ class EnvironmentServiceGetResponse(_message.Message):
     def __init__(self, environment: _Optional[_Union[_environment_pb2.Environment, _Mapping]] = ...) -> None: ...
 
 class EnvironmentServiceUpdateRequest(_message.Message):
-    __slots__ = ("name", "description", "contact_details", "update_meta")
+    __slots__ = ("name", "description", "contact_details", "after_login_url", "update_meta")
     NAME_FIELD_NUMBER: _ClassVar[int]
     DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
     CONTACT_DETAILS_FIELD_NUMBER: _ClassVar[int]
+    AFTER_LOGIN_URL_FIELD_NUMBER: _ClassVar[int]
     UPDATE_META_FIELD_NUMBER: _ClassVar[int]
     name: str
     description: str
     contact_details: str
+    after_login_url: str
     update_meta: _common_pb2.UpdateMeta
-    def __init__(self, name: _Optional[str] = ..., description: _Optional[str] = ..., contact_details: _Optional[str] = ..., update_meta: _Optional[_Union[_common_pb2.UpdateMeta, _Mapping]] = ...) -> None: ...
+    def __init__(self, name: _Optional[str] = ..., description: _Optional[str] = ..., contact_details: _Optional[str] = ..., after_login_url: _Optional[str] = ..., update_meta: _Optional[_Union[_common_pb2.UpdateMeta, _Mapping]] = ...) -> None: ...
 
 class EnvironmentServiceUpdateResponse(_message.Message):
     __slots__ = ("environment",)

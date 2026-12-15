@@ -61,9 +61,15 @@ export type EnvironmentServiceUpdateRequest = Message<"metalstack.admin.v2.Envir
      */
     contactDetails?: string | undefined;
     /**
+     * AfterLoginURL is the URL to redirect clients to after successful login.
+     *
+     * @generated from field: optional string after_login_url = 4;
+     */
+    afterLoginUrl?: string | undefined;
+    /**
      * UpdateMeta contains the timestamp and strategy to be used in this update request.
      *
-     * @generated from field: metalstack.api.v2.UpdateMeta update_meta = 4;
+     * @generated from field: metalstack.api.v2.UpdateMeta update_meta = 5;
      */
     updateMeta?: UpdateMeta | undefined;
 };

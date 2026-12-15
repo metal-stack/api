@@ -39,8 +39,10 @@ message EnvironmentServiceUpdateRequest {
   optional string description = 2 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
   // ContactDetails contains contact information for support purposes.
   optional string contact_details = 3 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
+  // AfterLoginURL is the URL to redirect clients to after successful login.
+  optional string after_login_url = 4 [(buf.validate.field).string.uri = true];
   // UpdateMeta contains the timestamp and strategy to be used in this update request.
-  metalstack.api.v2.UpdateMeta update_meta = 4 [(buf.validate.field).required = true];
+  metalstack.api.v2.UpdateMeta update_meta = 5 [(buf.validate.field).required = true];
 }
 
 // EnvironmentServiceUpdateRequest is the response payload to a update environment request.

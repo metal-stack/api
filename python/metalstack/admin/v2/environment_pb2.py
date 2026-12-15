@@ -28,7 +28,7 @@ from metalstack.api.v2 import environment_pb2 as metalstack_dot_api_dot_v2_dot_e
 from metalstack.api.v2 import predefined_rules_pb2 as metalstack_dot_api_dot_v2_dot_predefined__rules__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n%metalstack/admin/v2/environment.proto\x12\x13metalstack.admin.v2\x1a\x1b\x62uf/validate/validate.proto\x1a\x1emetalstack/api/v2/common.proto\x1a#metalstack/api/v2/environment.proto\x1a(metalstack/api/v2/predefined_rules.proto\"\x1e\n\x1c\x45nvironmentServiceGetRequest\"a\n\x1d\x45nvironmentServiceGetResponse\x12@\n\x0b\x65nvironment\x18\x01 \x01(\x0b\x32\x1e.metalstack.api.v2.EnvironmentR\x0b\x65nvironment\"\xab\x02\n\x1f\x45nvironmentServiceUpdateRequest\x12$\n\x04name\x18\x01 \x01(\tB\x0b\xbaH\x08r\x06\xc0\xb3\xae\xb1\x02\x01H\x00R\x04name\x88\x01\x01\x12\x32\n\x0b\x64\x65scription\x18\x02 \x01(\tB\x0b\xbaH\x08r\x06\xc8\xb3\xae\xb1\x02\x01H\x01R\x0b\x64\x65scription\x88\x01\x01\x12\x39\n\x0f\x63ontact_details\x18\x03 \x01(\tB\x0b\xbaH\x08r\x06\xc8\xb3\xae\xb1\x02\x01H\x02R\x0e\x63ontactDetails\x88\x01\x01\x12\x46\n\x0bupdate_meta\x18\x04 \x01(\x0b\x32\x1d.metalstack.api.v2.UpdateMetaB\x06\xbaH\x03\xc8\x01\x01R\nupdateMetaB\x07\n\x05_nameB\x0e\n\x0c_descriptionB\x12\n\x10_contact_details\"d\n EnvironmentServiceUpdateResponse\x12@\n\x0b\x65nvironment\x18\x01 \x01(\x0b\x32\x1e.metalstack.api.v2.EnvironmentR\x0b\x65nvironment2\x90\x02\n\x12\x45nvironmentService\x12w\n\x03Get\x12\x31.metalstack.admin.v2.EnvironmentServiceGetRequest\x1a\x32.metalstack.admin.v2.EnvironmentServiceGetResponse\"\t\xd2\xf3\x18\x01\x02\xe0\xf3\x18\x02\x12\x80\x01\n\x06Update\x12\x34.metalstack.admin.v2.EnvironmentServiceUpdateRequest\x1a\x35.metalstack.admin.v2.EnvironmentServiceUpdateResponse\"\t\xd2\xf3\x18\x01\x01\xe0\xf3\x18\x01\x42\xd4\x01\n\x17\x63om.metalstack.admin.v2B\x10\x45nvironmentProtoP\x01Z9github.com/metal-stack/api/go/metalstack/admin/v2;adminv2\xa2\x02\x03MAX\xaa\x02\x13Metalstack.Admin.V2\xca\x02\x13Metalstack\\Admin\\V2\xe2\x02\x1fMetalstack\\Admin\\V2\\GPBMetadata\xea\x02\x15Metalstack::Admin::V2b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n%metalstack/admin/v2/environment.proto\x12\x13metalstack.admin.v2\x1a\x1b\x62uf/validate/validate.proto\x1a\x1emetalstack/api/v2/common.proto\x1a#metalstack/api/v2/environment.proto\x1a(metalstack/api/v2/predefined_rules.proto\"\x1e\n\x1c\x45nvironmentServiceGetRequest\"a\n\x1d\x45nvironmentServiceGetResponse\x12@\n\x0b\x65nvironment\x18\x01 \x01(\x0b\x32\x1e.metalstack.api.v2.EnvironmentR\x0b\x65nvironment\"\xf6\x02\n\x1f\x45nvironmentServiceUpdateRequest\x12$\n\x04name\x18\x01 \x01(\tB\x0b\xbaH\x08r\x06\xc0\xb3\xae\xb1\x02\x01H\x00R\x04name\x88\x01\x01\x12\x32\n\x0b\x64\x65scription\x18\x02 \x01(\tB\x0b\xbaH\x08r\x06\xc8\xb3\xae\xb1\x02\x01H\x01R\x0b\x64\x65scription\x88\x01\x01\x12\x39\n\x0f\x63ontact_details\x18\x03 \x01(\tB\x0b\xbaH\x08r\x06\xc8\xb3\xae\xb1\x02\x01H\x02R\x0e\x63ontactDetails\x88\x01\x01\x12\x35\n\x0f\x61\x66ter_login_url\x18\x04 \x01(\tB\x08\xbaH\x05r\x03\x88\x01\x01H\x03R\rafterLoginUrl\x88\x01\x01\x12\x46\n\x0bupdate_meta\x18\x05 \x01(\x0b\x32\x1d.metalstack.api.v2.UpdateMetaB\x06\xbaH\x03\xc8\x01\x01R\nupdateMetaB\x07\n\x05_nameB\x0e\n\x0c_descriptionB\x12\n\x10_contact_detailsB\x12\n\x10_after_login_url\"d\n EnvironmentServiceUpdateResponse\x12@\n\x0b\x65nvironment\x18\x01 \x01(\x0b\x32\x1e.metalstack.api.v2.EnvironmentR\x0b\x65nvironment2\x90\x02\n\x12\x45nvironmentService\x12w\n\x03Get\x12\x31.metalstack.admin.v2.EnvironmentServiceGetRequest\x1a\x32.metalstack.admin.v2.EnvironmentServiceGetResponse\"\t\xd2\xf3\x18\x01\x02\xe0\xf3\x18\x02\x12\x80\x01\n\x06Update\x12\x34.metalstack.admin.v2.EnvironmentServiceUpdateRequest\x1a\x35.metalstack.admin.v2.EnvironmentServiceUpdateResponse\"\t\xd2\xf3\x18\x01\x01\xe0\xf3\x18\x01\x42\xd4\x01\n\x17\x63om.metalstack.admin.v2B\x10\x45nvironmentProtoP\x01Z9github.com/metal-stack/api/go/metalstack/admin/v2;adminv2\xa2\x02\x03MAX\xaa\x02\x13Metalstack.Admin.V2\xca\x02\x13Metalstack\\Admin\\V2\xe2\x02\x1fMetalstack\\Admin\\V2\\GPBMetadata\xea\x02\x15Metalstack::Admin::V2b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -42,6 +42,8 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_ENVIRONMENTSERVICEUPDATEREQUEST'].fields_by_name['description']._serialized_options = b'\272H\010r\006\310\263\256\261\002\001'
   _globals['_ENVIRONMENTSERVICEUPDATEREQUEST'].fields_by_name['contact_details']._loaded_options = None
   _globals['_ENVIRONMENTSERVICEUPDATEREQUEST'].fields_by_name['contact_details']._serialized_options = b'\272H\010r\006\310\263\256\261\002\001'
+  _globals['_ENVIRONMENTSERVICEUPDATEREQUEST'].fields_by_name['after_login_url']._loaded_options = None
+  _globals['_ENVIRONMENTSERVICEUPDATEREQUEST'].fields_by_name['after_login_url']._serialized_options = b'\272H\005r\003\210\001\001'
   _globals['_ENVIRONMENTSERVICEUPDATEREQUEST'].fields_by_name['update_meta']._loaded_options = None
   _globals['_ENVIRONMENTSERVICEUPDATEREQUEST'].fields_by_name['update_meta']._serialized_options = b'\272H\003\310\001\001'
   _globals['_ENVIRONMENTSERVICE'].methods_by_name['Get']._loaded_options = None
@@ -53,9 +55,9 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_ENVIRONMENTSERVICEGETRESPONSE']._serialized_start=234
   _globals['_ENVIRONMENTSERVICEGETRESPONSE']._serialized_end=331
   _globals['_ENVIRONMENTSERVICEUPDATEREQUEST']._serialized_start=334
-  _globals['_ENVIRONMENTSERVICEUPDATEREQUEST']._serialized_end=633
-  _globals['_ENVIRONMENTSERVICEUPDATERESPONSE']._serialized_start=635
-  _globals['_ENVIRONMENTSERVICEUPDATERESPONSE']._serialized_end=735
-  _globals['_ENVIRONMENTSERVICE']._serialized_start=738
-  _globals['_ENVIRONMENTSERVICE']._serialized_end=1010
+  _globals['_ENVIRONMENTSERVICEUPDATEREQUEST']._serialized_end=708
+  _globals['_ENVIRONMENTSERVICEUPDATERESPONSE']._serialized_start=710
+  _globals['_ENVIRONMENTSERVICEUPDATERESPONSE']._serialized_end=810
+  _globals['_ENVIRONMENTSERVICE']._serialized_start=813
+  _globals['_ENVIRONMENTSERVICE']._serialized_end=1085
 # @@protoc_insertion_point(module_scope)
