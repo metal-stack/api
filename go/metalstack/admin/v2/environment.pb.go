@@ -110,14 +110,14 @@ func (x *EnvironmentServiceGetResponse) GetEnvironment() *v2.Environment {
 // UUID can not be updated because it is generated once on initial environment.
 type EnvironmentServiceUpdateRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// UUID of this environment, is generated once during installation.
-	Uuid string `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
 	// Name of this environment.
-	Name *string `protobuf:"bytes,2,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	Name *string `protobuf:"bytes,1,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	// Description of this environment.
-	Description *string `protobuf:"bytes,3,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	Description *string `protobuf:"bytes,2,opt,name=description,proto3,oneof" json:"description,omitempty"`
 	// ContactDetails contains contact information for support purposes.
-	ContactDetails *string `protobuf:"bytes,4,opt,name=contact_details,json=contactDetails,proto3,oneof" json:"contact_details,omitempty"`
+	ContactDetails *string `protobuf:"bytes,3,opt,name=contact_details,json=contactDetails,proto3,oneof" json:"contact_details,omitempty"`
+	// AfterLoginURL is the URL to redirect clients to after successful login.
+	AfterLoginUrl *string `protobuf:"bytes,4,opt,name=after_login_url,json=afterLoginUrl,proto3,oneof" json:"after_login_url,omitempty"`
 	// UpdateMeta contains the timestamp and strategy to be used in this update request.
 	UpdateMeta    *v2.UpdateMeta `protobuf:"bytes,5,opt,name=update_meta,json=updateMeta,proto3" json:"update_meta,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -154,13 +154,6 @@ func (*EnvironmentServiceUpdateRequest) Descriptor() ([]byte, []int) {
 	return file_metalstack_admin_v2_environment_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *EnvironmentServiceUpdateRequest) GetUuid() string {
-	if x != nil {
-		return x.Uuid
-	}
-	return ""
-}
-
 func (x *EnvironmentServiceUpdateRequest) GetName() string {
 	if x != nil && x.Name != nil {
 		return *x.Name
@@ -178,6 +171,13 @@ func (x *EnvironmentServiceUpdateRequest) GetDescription() string {
 func (x *EnvironmentServiceUpdateRequest) GetContactDetails() string {
 	if x != nil && x.ContactDetails != nil {
 		return *x.ContactDetails
+	}
+	return ""
+}
+
+func (x *EnvironmentServiceUpdateRequest) GetAfterLoginUrl() string {
+	if x != nil && x.AfterLoginUrl != nil {
+		return *x.AfterLoginUrl
 	}
 	return ""
 }
@@ -242,17 +242,18 @@ const file_metalstack_admin_v2_environment_proto_rawDesc = "" +
 	"%metalstack/admin/v2/environment.proto\x12\x13metalstack.admin.v2\x1a\x1bbuf/validate/validate.proto\x1a\x1emetalstack/api/v2/common.proto\x1a#metalstack/api/v2/environment.proto\x1a(metalstack/api/v2/predefined_rules.proto\"\x1e\n" +
 	"\x1cEnvironmentServiceGetRequest\"a\n" +
 	"\x1dEnvironmentServiceGetResponse\x12@\n" +
-	"\venvironment\x18\x01 \x01(\v2\x1e.metalstack.api.v2.EnvironmentR\venvironment\"\xc9\x02\n" +
-	"\x1fEnvironmentServiceUpdateRequest\x12\x1c\n" +
-	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\x12$\n" +
-	"\x04name\x18\x02 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01H\x00R\x04name\x88\x01\x01\x122\n" +
-	"\vdescription\x18\x03 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01H\x01R\vdescription\x88\x01\x01\x129\n" +
-	"\x0fcontact_details\x18\x04 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01H\x02R\x0econtactDetails\x88\x01\x01\x12F\n" +
+	"\venvironment\x18\x01 \x01(\v2\x1e.metalstack.api.v2.EnvironmentR\venvironment\"\xf6\x02\n" +
+	"\x1fEnvironmentServiceUpdateRequest\x12$\n" +
+	"\x04name\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01H\x00R\x04name\x88\x01\x01\x122\n" +
+	"\vdescription\x18\x02 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01H\x01R\vdescription\x88\x01\x01\x129\n" +
+	"\x0fcontact_details\x18\x03 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01H\x02R\x0econtactDetails\x88\x01\x01\x125\n" +
+	"\x0fafter_login_url\x18\x04 \x01(\tB\b\xbaH\x05r\x03\x88\x01\x01H\x03R\rafterLoginUrl\x88\x01\x01\x12F\n" +
 	"\vupdate_meta\x18\x05 \x01(\v2\x1d.metalstack.api.v2.UpdateMetaB\x06\xbaH\x03\xc8\x01\x01R\n" +
 	"updateMetaB\a\n" +
 	"\x05_nameB\x0e\n" +
 	"\f_descriptionB\x12\n" +
-	"\x10_contact_details\"d\n" +
+	"\x10_contact_detailsB\x12\n" +
+	"\x10_after_login_url\"d\n" +
 	" EnvironmentServiceUpdateResponse\x12@\n" +
 	"\venvironment\x18\x01 \x01(\v2\x1e.metalstack.api.v2.EnvironmentR\venvironment2\x90\x02\n" +
 	"\x12EnvironmentService\x12w\n" +
