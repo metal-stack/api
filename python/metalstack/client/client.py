@@ -53,13 +53,35 @@ import metalstack.infra.v2.switch_connect as infra_switch_connect
 
 
 class Client:
-    def __init__(self, baseurl: str, timeout: float = 10, interceptors: list = []):
+    def __init__(
+        self,
+        baseurl: str,
+        timeout: float = 10,
+        interceptors: list = [],
+        tls_ca_cert: bytes | None = None,
+        tls_cert: bytes | None = None,
+        tls_key: bytes | None = None,
+    ):
+        """Creates a client for the metal-apiserver.
+
+        Args:
+            baseurl: The url of the metal-apiserver.
+            timeout: The request timeout in seconds.
+            interceptors: Interceptors that are applied to every request.
+            tls_ca_cert: PEM encoded CA certificate(s) to verify the server certificate, e.g. for
+                         a self-signed or private CA. Uses the system trust store if unset.
+            tls_cert: PEM encoded client certificate for mTLS, tls_key must also be set.
+            tls_key: PEM encoded client private key for mTLS, tls_cert must also be set.
+        """
         self._baseurl = baseurl
         self._interceptors = list(interceptors)
 
         transport = pyqwest.SyncHTTPTransport(
             http_version=pyqwest.HTTPVersion.HTTP2,
             timeout=timeout,
+            tls_ca_cert=tls_ca_cert,
+            tls_cert=tls_cert,
+            tls_key=tls_key,
         )
 
         self._client = pyqwest.SyncClient(transport=transport)
