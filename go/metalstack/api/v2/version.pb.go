@@ -32,9 +32,11 @@ type Version struct {
 	// GitSHA1 of the application.
 	GitSha1 string `protobuf:"bytes,3,opt,name=git_sha1,json=gitSha1,proto3" json:"git_sha1,omitempty"`
 	// BuildDate of the application.
-	BuildDate     string `protobuf:"bytes,4,opt,name=build_date,json=buildDate,proto3" json:"build_date,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	BuildDate string `protobuf:"bytes,4,opt,name=build_date,json=buildDate,proto3" json:"build_date,omitempty"`
+	// MetalStackReleaseVersion is the version of the metal-stack release
+	MetalStackReleaseVersion string `protobuf:"bytes,5,opt,name=metal_stack_release_version,json=metalStackReleaseVersion,proto3" json:"metal_stack_release_version,omitempty"`
+	unknownFields            protoimpl.UnknownFields
+	sizeCache                protoimpl.SizeCache
 }
 
 func (x *Version) Reset() {
@@ -91,6 +93,13 @@ func (x *Version) GetGitSha1() string {
 func (x *Version) GetBuildDate() string {
 	if x != nil {
 		return x.BuildDate
+	}
+	return ""
+}
+
+func (x *Version) GetMetalStackReleaseVersion() string {
+	if x != nil {
+		return x.MetalStackReleaseVersion
 	}
 	return ""
 }
@@ -182,18 +191,19 @@ var File_metalstack_api_v2_version_proto protoreflect.FileDescriptor
 
 const file_metalstack_api_v2_version_proto_rawDesc = "" +
 	"\n" +
-	"\x1fmetalstack/api/v2/version.proto\x12\x11metalstack.api.v2\x1a\x1bbuf/validate/validate.proto\x1a\x1emetalstack/api/v2/common.proto\x1a(metalstack/api/v2/predefined_rules.proto\"\xad\x01\n" +
+	"\x1fmetalstack/api/v2/version.proto\x12\x11metalstack.api.v2\x1a\x1bbuf/validate/validate.proto\x1a\x1emetalstack/api/v2/common.proto\x1a(metalstack/api/v2/predefined_rules.proto\"\xf9\x01\n" +
 	"\aVersion\x12%\n" +
 	"\aversion\x18\x01 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\aversion\x12'\n" +
 	"\brevision\x18\x02 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\brevision\x12&\n" +
 	"\bgit_sha1\x18\x03 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\agitSha1\x12*\n" +
 	"\n" +
-	"build_date\x18\x04 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\tbuildDate\"\x1a\n" +
+	"build_date\x18\x04 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\tbuildDate\x12J\n" +
+	"\x1bmetal_stack_release_version\x18\x05 \x01(\tB\v\xbaH\br\x06ȳ\xae\xb1\x02\x01R\x18metalStackReleaseVersion\"\x1a\n" +
 	"\x18VersionServiceGetRequest\"Q\n" +
 	"\x19VersionServiceGetResponse\x124\n" +
 	"\aversion\x18\x01 \x01(\v2\x1a.metalstack.api.v2.VersionR\aversion2|\n" +
 	"\x0eVersionService\x12j\n" +
-	"\x03Get\x12+.metalstack.api.v2.VersionServiceGetRequest\x1a,.metalstack.api.v2.VersionServiceGetResponse\"\b\xd8\xf3\x18\x01\xe0\xf3\x18\x02B\xc2\x01\n" +
+	"\x03Get\x12+.metalstack.api.v2.VersionServiceGetRequest\x1a,.metalstack.api.v2.VersionServiceGetResponse\"\b\xd8\xf3\x18\x02\xe0\xf3\x18\x02B\xc2\x01\n" +
 	"\x15com.metalstack.api.v2B\fVersionProtoP\x01Z5github.com/metal-stack/api/go/metalstack/api/v2;apiv2\xa2\x02\x03MAX\xaa\x02\x11Metalstack.Api.V2\xca\x02\x11Metalstack\\Api\\V2\xe2\x02\x1dMetalstack\\Api\\V2\\GPBMetadata\xea\x02\x13Metalstack::Api::V2b\x06proto3"
 
 var (

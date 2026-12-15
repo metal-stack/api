@@ -12,6 +12,7 @@ import { createClient } from "@connectrpc/connect";
 import { createConnectTransport } from "@connectrpc/connect-web";
 import { AuditService as Adminv2AuditService } from "./metalstack/admin/v2/audit_pb";
 import { ComponentService as Adminv2ComponentService } from "./metalstack/admin/v2/component_pb";
+import { EnvironmentService as Adminv2EnvironmentService } from "./metalstack/admin/v2/environment_pb";
 import { FilesystemService as Adminv2FilesystemService } from "./metalstack/admin/v2/filesystem_pb";
 import { HousekeepingService as Adminv2HousekeepingService } from "./metalstack/admin/v2/housekeeping_pb";
 import { ImageService as Adminv2ImageService } from "./metalstack/admin/v2/image_pb";
@@ -29,6 +30,7 @@ import { TenantService as Adminv2TenantService } from "./metalstack/admin/v2/ten
 import { TokenService as Adminv2TokenService } from "./metalstack/admin/v2/token_pb";
 import { VPNService as Adminv2VPNService } from "./metalstack/admin/v2/vpn_pb";
 import { AuditService as Apiv2AuditService } from "./metalstack/api/v2/audit_pb";
+import { EnvironmentService as Apiv2EnvironmentService } from "./metalstack/api/v2/environment_pb";
 import { FilesystemService as Apiv2FilesystemService } from "./metalstack/api/v2/filesystem_pb";
 import { HealthService as Apiv2HealthService } from "./metalstack/api/v2/health_pb";
 import { ImageService as Apiv2ImageService } from "./metalstack/api/v2/image_pb";
@@ -114,6 +116,12 @@ class Adminv2Impl {
             this._component = createClient(Adminv2ComponentService, this.transport);
         }
         return this._component;
+    }
+    environment() {
+        if (!this._environment) {
+            this._environment = createClient(Adminv2EnvironmentService, this.transport);
+        }
+        return this._environment;
     }
     filesystem() {
         if (!this._filesystem) {
@@ -221,6 +229,12 @@ class Apiv2Impl {
             this._audit = createClient(Apiv2AuditService, this.transport);
         }
         return this._audit;
+    }
+    environment() {
+        if (!this._environment) {
+            this._environment = createClient(Apiv2EnvironmentService, this.transport);
+        }
+        return this._environment;
     }
     filesystem() {
         if (!this._filesystem) {

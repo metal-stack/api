@@ -10,7 +10,7 @@ import "metalstack/api/v2/predefined_rules.proto";
 service VersionService {
   // Returns the version of the application.
   rpc Get(VersionServiceGetRequest) returns (VersionServiceGetResponse) {
-    option (visibility) = VISIBILITY_PUBLIC;
+    option (visibility) = VISIBILITY_SELF;
     option (auditing) = AUDITING_EXCLUDED;
   }
 }
@@ -25,6 +25,8 @@ message Version {
   string git_sha1 = 3 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
   // BuildDate of the application.
   string build_date = 4 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
+  // MetalStackReleaseVersion is the version of the metal-stack release
+  string metal_stack_release_version = 5 [(buf.validate.field).string.(metalstack.api.v2.is_description) = true];
 }
 
 // VersionServiceGetRequest is the request payload for getting the version.
