@@ -34,6 +34,12 @@ export type Version = Message<"metalstack.api.v2.Version"> & {
      * @generated from field: string build_date = 4;
      */
     buildDate: string;
+    /**
+     * MetalStackReleaseVersion is the version of the metal-stack release
+     *
+     * @generated from field: string metal_stack_release_version = 5;
+     */
+    metalStackReleaseVersion: string;
 };
 /**
  * Describes the message metalstack.api.v2.Version.

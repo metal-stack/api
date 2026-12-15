@@ -19,4 +19,5 @@ endif
 
 .PHONY: test
 test:
+	bun i
 	bun test ./client-test.ts
