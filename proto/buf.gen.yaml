@@ -20,13 +20,18 @@ plugins:
     out: ../go
     opt: paths=source_relative,simple
   # python
-  - remote: buf.build/protocolbuffers/python:v36.2
+  - remote: buf.build/bufbuild/py:v0.7.0
     out: ../python
-    include_imports: True
-  - remote: buf.build/protocolbuffers/pyi:v36.2
+    # include_imports: True
+  - remote: buf.build/connectrpc/py:v0.14.0
     out: ../python
-  - remote: buf.build/connectrpc/python:v0.10.1
-    out: ../python
+  # - remote: buf.build/protocolbuffers/python:v36.2
+  #   out: ../python
+  #   include_imports: True
+  # - remote: buf.build/protocolbuffers/pyi:v36.2
+  #   out: ../python
+  # - remote: buf.build/connectrpc/python:v0.10.1
+  #   out: ../python
   # js
   - remote: buf.build/bufbuild/es:v2.17.0
     include_imports: true

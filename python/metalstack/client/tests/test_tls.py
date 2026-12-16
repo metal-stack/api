@@ -12,7 +12,7 @@ import threading
 
 import pytest
 
-from metalstack.api.v2 import version_pb2
+from metalstack.api.v2 import version_pb
 from metalstack.client.client import Client
 
 
@@ -73,7 +73,7 @@ def tls_server(pki):
 
 def _call(client):
     with pytest.raises(Exception) as e:
-        client.apiv2().version().get(request=version_pb2.VersionServiceGetRequest())
+        client.apiv2().version().get(request=version_pb.VersionServiceGetRequest())
     return str(e.value)
 
 

@@ -5,10 +5,10 @@ NAME = "metal-stack-api"
 
 REQUIRES = [
     # this version needs to match the version specified in buf.gen.yaml
-    "connectrpc==0.10.1",
+    "connectrpc==0.14.0",
     "protobuf>=7.0",
-    "protovalidate>=1.2.0",
-    "pyqwest<0.7.0",
+    "protovalidate>=2.2.0",
+    "pyqwest>=0.15.0",
 ]
 
 setup(
