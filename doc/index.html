@@ -2843,6 +2843,14 @@
                 </li>
               
                 <li>
+                  <a href="#metalstack.infra.v2.GetMachineBMCRequest"><span class="badge">M</span>GetMachineBMCRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.infra.v2.GetMachineBMCResponse"><span class="badge">M</span>GetMachineBMCResponse</a>
+                </li>
+              
+                <li>
                   <a href="#metalstack.infra.v2.UpdateBMCInfoRequest"><span class="badge">M</span>UpdateBMCInfoRequest</a>
                 </li>
               
@@ -22760,6 +22768,54 @@ It is usually in the form: &lt;machine-uuid&gt;:machine-bmc-command. </p></td>
 
         
       
+        <h3 id="metalstack.infra.v2.GetMachineBMCRequest">GetMachineBMCRequest</h3>
+        <p>GetMachineBMCRequest is the request payload to get the BMC details of a machine.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Uuid of the machine. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.infra.v2.GetMachineBMCResponse">GetMachineBMCResponse</h3>
+        <p>GetMachineBMCResponse is the response payload with the BMC details of a machine.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>bmc_details</td>
+                  <td><a href="#metalstack.api.v2.MachineBMCDetails">metalstack.api.v2.MachineBMCDetails</a></td>
+                  <td></td>
+                  <td><p>BmcDetails of the machine, including its partition and BMC connection details. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="metalstack.infra.v2.UpdateBMCInfoRequest">UpdateBMCInfoRequest</h3>
         <p>UpdateBMCInfoRequest is the request payload for updating BMC information.</p>
 
@@ -22925,6 +22981,13 @@ It is usually in the form: &lt;machine-uuid&gt;:machine-bmc-command:&lt;command&
                 <td><a href="#metalstack.infra.v2.BMCCommandDoneRequest">BMCCommandDoneRequest</a></td>
                 <td><a href="#metalstack.infra.v2.BMCCommandDoneResponse">BMCCommandDoneResponse</a></td>
                 <td><p>BMCCommandDone must be called from metal-bmc after the command execution.</p></td>
+              </tr>
+            
+              <tr>
+                <td>GetMachineBMC</td>
+                <td><a href="#metalstack.infra.v2.GetMachineBMCRequest">GetMachineBMCRequest</a></td>
+                <td><a href="#metalstack.infra.v2.GetMachineBMCResponse">GetMachineBMCResponse</a></td>
+                <td><p>GetMachineBMC returns the BMC details of a machine, used by metal-bmc to open a machine console.</p></td>
               </tr>
             
           </tbody>

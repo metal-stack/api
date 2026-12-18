@@ -55,3 +55,15 @@ class BMCCommandDoneRequest(_message.Message):
 class BMCCommandDoneResponse(_message.Message):
     __slots__ = ()
     def __init__(self) -> None: ...
+
+class GetMachineBMCRequest(_message.Message):
+    __slots__ = ("uuid",)
+    UUID_FIELD_NUMBER: _ClassVar[int]
+    uuid: str
+    def __init__(self, uuid: _Optional[str] = ...) -> None: ...
+
+class GetMachineBMCResponse(_message.Message):
+    __slots__ = ("bmc_details",)
+    BMC_DETAILS_FIELD_NUMBER: _ClassVar[int]
+    bmc_details: _machine_pb2.MachineBMCDetails
+    def __init__(self, bmc_details: _Optional[_Union[_machine_pb2.MachineBMCDetails, _Mapping]] = ...) -> None: ...

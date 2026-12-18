@@ -27,6 +27,9 @@ class BMCService(Protocol):
     async def b_m_c_command_done(self, request: metalstack_dot_infra_dot_v2_dot_bmc__pb2.BMCCommandDoneRequest, ctx: RequestContext) -> metalstack_dot_infra_dot_v2_dot_bmc__pb2.BMCCommandDoneResponse:
         raise ConnectError(Code.UNIMPLEMENTED, "Not implemented")
 
+    async def get_machine_b_m_c(self, request: metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCRequest, ctx: RequestContext) -> metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, "Not implemented")
+
 
 class BMCServiceASGIApplication(ConnectASGIApplication[BMCService]):
     def __init__(self, service: BMCService | AsyncGenerator[BMCService], *, interceptors: Iterable[Interceptor]=(), read_max_bytes: int | None = None, compressions: Iterable[Compression] | None = None, codecs: Iterable[Codec] | None = None) -> None:
@@ -62,6 +65,16 @@ class BMCServiceASGIApplication(ConnectASGIApplication[BMCService]):
                         idempotency_level=IdempotencyLevel.UNKNOWN,
                     ),
                     function=svc.b_m_c_command_done,
+                ),
+                "/metalstack.infra.v2.BMCService/GetMachineBMC": Endpoint.unary(
+                    method=MethodInfo(
+                        name="GetMachineBMC",
+                        service_name="metalstack.infra.v2.BMCService",
+                        input=metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCRequest,
+                        output=metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                    ),
+                    function=svc.get_machine_b_m_c,
                 ),
             },
             interceptors=interceptors,
@@ -137,6 +150,26 @@ class BMCServiceClient(ConnectClient):
             timeout_ms=timeout_ms,
         )
 
+    async def get_machine_b_m_c(
+        self,
+        request: metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None,
+        timeout_ms: int | None = None,
+    ) -> metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCResponse:
+        return await self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="GetMachineBMC",
+                service_name="metalstack.infra.v2.BMCService",
+                input=metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCRequest,
+                output=metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+
 
 
 
@@ -147,6 +180,8 @@ class BMCServiceSync(Protocol):
     def wait_for_b_m_c_command(self, request: metalstack_dot_infra_dot_v2_dot_bmc__pb2.WaitForBMCCommandRequest, ctx: RequestContext) -> Iterator[metalstack_dot_infra_dot_v2_dot_bmc__pb2.WaitForBMCCommandResponse]:
         raise ConnectError(Code.UNIMPLEMENTED, "Not implemented")
     def b_m_c_command_done(self, request: metalstack_dot_infra_dot_v2_dot_bmc__pb2.BMCCommandDoneRequest, ctx: RequestContext) -> metalstack_dot_infra_dot_v2_dot_bmc__pb2.BMCCommandDoneResponse:
+        raise ConnectError(Code.UNIMPLEMENTED, "Not implemented")
+    def get_machine_b_m_c(self, request: metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCRequest, ctx: RequestContext) -> metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCResponse:
         raise ConnectError(Code.UNIMPLEMENTED, "Not implemented")
 
 
@@ -183,6 +218,16 @@ class BMCServiceWSGIApplication(ConnectWSGIApplication):
                         idempotency_level=IdempotencyLevel.UNKNOWN,
                     ),
                     function=service.b_m_c_command_done,
+                ),
+                "/metalstack.infra.v2.BMCService/GetMachineBMC": EndpointSync.unary(
+                    method=MethodInfo(
+                        name="GetMachineBMC",
+                        service_name="metalstack.infra.v2.BMCService",
+                        input=metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCRequest,
+                        output=metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCResponse,
+                        idempotency_level=IdempotencyLevel.UNKNOWN,
+                    ),
+                    function=service.get_machine_b_m_c,
                 ),
             },
             interceptors=interceptors,
@@ -252,6 +297,26 @@ class BMCServiceClientSync(ConnectClientSync):
                 service_name="metalstack.infra.v2.BMCService",
                 input=metalstack_dot_infra_dot_v2_dot_bmc__pb2.BMCCommandDoneRequest,
                 output=metalstack_dot_infra_dot_v2_dot_bmc__pb2.BMCCommandDoneResponse,
+                idempotency_level=IdempotencyLevel.UNKNOWN,
+            ),
+            headers=headers,
+            timeout_ms=timeout_ms,
+        )
+
+    def get_machine_b_m_c(
+        self,
+        request: metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCRequest,
+        *,
+        headers: Headers | Mapping[str, str] | None = None,
+        timeout_ms: int | None = None,
+    ) -> metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCResponse:
+        return self.execute_unary(
+            request=request,
+            method=MethodInfo(
+                name="GetMachineBMC",
+                service_name="metalstack.infra.v2.BMCService",
+                input=metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCRequest,
+                output=metalstack_dot_infra_dot_v2_dot_bmc__pb2.GetMachineBMCResponse,
                 idempotency_level=IdempotencyLevel.UNKNOWN,
             ),
             headers=headers,

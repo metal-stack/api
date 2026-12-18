@@ -175,6 +175,7 @@ var getServicePermissions = sync.OnceValue(func() *ServicePermissions {
 			Infra: Infra{
 				apiv2.InfraRole_INFRA_ROLE_EDITOR: map[string]struct{}{
 					"/metalstack.infra.v2.BMCService/BMCCommandDone":            {},
+					"/metalstack.infra.v2.BMCService/GetMachineBMC":             {},
 					"/metalstack.infra.v2.BMCService/UpdateBMCInfo":             {},
 					"/metalstack.infra.v2.BMCService/WaitForBMCCommand":         {},
 					"/metalstack.infra.v2.BootService/Boot":                     {},
@@ -463,6 +464,7 @@ var getServicePermissions = sync.OnceValue(func() *ServicePermissions {
 			"/metalstack.api.v2.UserService/Get":                             {},
 			"/metalstack.api.v2.VersionService/Get":                          {},
 			"/metalstack.infra.v2.BMCService/BMCCommandDone":                 {},
+			"/metalstack.infra.v2.BMCService/GetMachineBMC":                  {},
 			"/metalstack.infra.v2.BMCService/UpdateBMCInfo":                  {},
 			"/metalstack.infra.v2.BMCService/WaitForBMCCommand":              {},
 			"/metalstack.infra.v2.BootService/Boot":                          {},
@@ -593,6 +595,7 @@ var getServicePermissions = sync.OnceValue(func() *ServicePermissions {
 			},
 			Infra: map[string]bool{
 				"/metalstack.infra.v2.BMCService/BMCCommandDone":            true,
+				"/metalstack.infra.v2.BMCService/GetMachineBMC":             true,
 				"/metalstack.infra.v2.BMCService/UpdateBMCInfo":             true,
 				"/metalstack.infra.v2.BMCService/WaitForBMCCommand":         true,
 				"/metalstack.infra.v2.BootService/Boot":                     true,
@@ -811,6 +814,7 @@ var getServicePermissions = sync.OnceValue(func() *ServicePermissions {
 			"/metalstack.api.v2.UserService/Get":                           true,
 			"/metalstack.api.v2.VersionService/Get":                        false,
 			"/metalstack.infra.v2.BMCService/BMCCommandDone":               true,
+			"/metalstack.infra.v2.BMCService/GetMachineBMC":                true,
 			"/metalstack.infra.v2.BMCService/UpdateBMCInfo":                true,
 			"/metalstack.infra.v2.BMCService/WaitForBMCCommand":            true,
 			"/metalstack.infra.v2.BootService/Boot":                        true,

@@ -24,6 +24,11 @@ service BMCService {
     option (metalstack.api.v2.infra_roles) = INFRA_ROLE_EDITOR;
     option (metalstack.api.v2.auditing) = AUDITING_INCLUDED;
   }
+  // GetMachineBMC returns the BMC details of a machine, used by metal-bmc to open a machine console.
+  rpc GetMachineBMC(GetMachineBMCRequest) returns (GetMachineBMCResponse) {
+    option (metalstack.api.v2.infra_roles) = INFRA_ROLE_EDITOR;
+    option (metalstack.api.v2.auditing) = AUDITING_INCLUDED;
+  }
 }
 
 // UpdateBMCInfoRequest is the request payload for updating BMC information.
@@ -72,3 +77,15 @@ message BMCCommandDoneRequest {
 
 // BMCCommandDoneResponse is the response payload for BMC command completion.
 message BMCCommandDoneResponse {}
+
+// GetMachineBMCRequest is the request payload to get the BMC details of a machine.
+message GetMachineBMCRequest {
+  // Uuid of the machine.
+  string uuid = 1 [(buf.validate.field).string.uuid = true];
+}
+
+// GetMachineBMCResponse is the response payload with the BMC details of a machine.
+message GetMachineBMCResponse {
+  // BmcDetails of the machine, including its partition and BMC connection details.
+  metalstack.api.v2.MachineBMCDetails bmc_details = 1;
+}

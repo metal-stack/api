@@ -6,7 +6,7 @@ import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegen
 import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../../buf/validate/validate_pb";
 import { file_metalstack_api_v2_common } from "../../api/v2/common_pb";
-import type { MachineBMC, MachineBMCCommand, MachineBMCReport } from "../../api/v2/machine_pb";
+import type { MachineBMC, MachineBMCCommand, MachineBMCDetails, MachineBMCReport } from "../../api/v2/machine_pb";
 import { file_metalstack_api_v2_machine } from "../../api/v2/machine_pb";
 import { file_metalstack_api_v2_predefined_rules } from "../../api/v2/predefined_rules_pb";
 import type { Message } from "@bufbuild/protobuf";
@@ -15,7 +15,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file metalstack/infra/v2/bmc.proto.
  */
 export const file_metalstack_infra_v2_bmc: GenFile = /*@__PURE__*/
-  fileDesc("Ch1tZXRhbHN0YWNrL2luZnJhL3YyL2JtYy5wcm90bxITbWV0YWxzdGFjay5pbmZyYS52MiJwChRVcGRhdGVCTUNJbmZvUmVxdWVzdBIeCglwYXJ0aXRpb24YASABKAlCC7pICHIG0LOusQIBEjgKC2JtY19yZXBvcnRzGAIgAygLMiMubWV0YWxzdGFjay5hcGkudjIuTWFjaGluZUJNQ1JlcG9ydCJLChVVcGRhdGVCTUNJbmZvUmVzcG9uc2USGAoQdXBkYXRlZF9tYWNoaW5lcxgBIAMoCRIYChBjcmVhdGVkX21hY2hpbmVzGAIgAygJIjoKGFdhaXRGb3JCTUNDb21tYW5kUmVxdWVzdBIeCglwYXJ0aXRpb24YASABKAlCC7pICHIG0LOusQIBIrYBChlXYWl0Rm9yQk1DQ29tbWFuZFJlc3BvbnNlEhYKBHV1aWQYASABKAlCCLpIBXIDsAEBEjkKC2JtY19jb21tYW5kGAIgASgOMiQubWV0YWxzdGFjay5hcGkudjIuTWFjaGluZUJNQ0NvbW1hbmQSMgoLbWFjaGluZV9ibWMYAyABKAsyHS5tZXRhbHN0YWNrLmFwaS52Mi5NYWNoaW5lQk1DEhIKCmNvbW1hbmRfaWQYBCABKAkiSQoVQk1DQ29tbWFuZERvbmVSZXF1ZXN0EhIKCmNvbW1hbmRfaWQYASABKAkSEgoFZXJyb3IYAiABKAlIAIgBAUIICgZfZXJyb3IiGAoWQk1DQ29tbWFuZERvbmVSZXNwb25zZTL2AgoKQk1DU2VydmljZRJxCg1VcGRhdGVCTUNJbmZvEikubWV0YWxzdGFjay5pbmZyYS52Mi5VcGRhdGVCTUNJbmZvUmVxdWVzdBoqLm1ldGFsc3RhY2suaW5mcmEudjIuVXBkYXRlQk1DSW5mb1Jlc3BvbnNlIgng8xgB6vMYAQESfwoRV2FpdEZvckJNQ0NvbW1hbmQSLS5tZXRhbHN0YWNrLmluZnJhLnYyLldhaXRGb3JCTUNDb21tYW5kUmVxdWVzdBouLm1ldGFsc3RhY2suaW5mcmEudjIuV2FpdEZvckJNQ0NvbW1hbmRSZXNwb25zZSIJ4PMYAerzGAEBMAESdAoOQk1DQ29tbWFuZERvbmUSKi5tZXRhbHN0YWNrLmluZnJhLnYyLkJNQ0NvbW1hbmREb25lUmVxdWVzdBorLm1ldGFsc3RhY2suaW5mcmEudjIuQk1DQ29tbWFuZERvbmVSZXNwb25zZSIJ4PMYAerzGAEBQswBChdjb20ubWV0YWxzdGFjay5pbmZyYS52MkIIQm1jUHJvdG9QAVo5Z2l0aHViLmNvbS9tZXRhbC1zdGFjay9hcGkvZ28vbWV0YWxzdGFjay9pbmZyYS92MjtpbmZyYXYyogIDTUlYqgITTWV0YWxzdGFjay5JbmZyYS5WMsoCE01ldGFsc3RhY2tcSW5mcmFcVjLiAh9NZXRhbHN0YWNrXEluZnJhXFYyXEdQQk1ldGFkYXRh6gIVTWV0YWxzdGFjazo6SW5mcmE6OlYyYgZwcm90bzM", [file_buf_validate_validate, file_metalstack_api_v2_common, file_metalstack_api_v2_machine, file_metalstack_api_v2_predefined_rules]);
+  fileDesc("Ch1tZXRhbHN0YWNrL2luZnJhL3YyL2JtYy5wcm90bxITbWV0YWxzdGFjay5pbmZyYS52MiJwChRVcGRhdGVCTUNJbmZvUmVxdWVzdBIeCglwYXJ0aXRpb24YASABKAlCC7pICHIG0LOusQIBEjgKC2JtY19yZXBvcnRzGAIgAygLMiMubWV0YWxzdGFjay5hcGkudjIuTWFjaGluZUJNQ1JlcG9ydCJLChVVcGRhdGVCTUNJbmZvUmVzcG9uc2USGAoQdXBkYXRlZF9tYWNoaW5lcxgBIAMoCRIYChBjcmVhdGVkX21hY2hpbmVzGAIgAygJIjoKGFdhaXRGb3JCTUNDb21tYW5kUmVxdWVzdBIeCglwYXJ0aXRpb24YASABKAlCC7pICHIG0LOusQIBIrYBChlXYWl0Rm9yQk1DQ29tbWFuZFJlc3BvbnNlEhYKBHV1aWQYASABKAlCCLpIBXIDsAEBEjkKC2JtY19jb21tYW5kGAIgASgOMiQubWV0YWxzdGFjay5hcGkudjIuTWFjaGluZUJNQ0NvbW1hbmQSMgoLbWFjaGluZV9ibWMYAyABKAsyHS5tZXRhbHN0YWNrLmFwaS52Mi5NYWNoaW5lQk1DEhIKCmNvbW1hbmRfaWQYBCABKAkiSQoVQk1DQ29tbWFuZERvbmVSZXF1ZXN0EhIKCmNvbW1hbmRfaWQYASABKAkSEgoFZXJyb3IYAiABKAlIAIgBAUIICgZfZXJyb3IiGAoWQk1DQ29tbWFuZERvbmVSZXNwb25zZSIuChRHZXRNYWNoaW5lQk1DUmVxdWVzdBIWCgR1dWlkGAEgASgJQgi6SAVyA7ABASJSChVHZXRNYWNoaW5lQk1DUmVzcG9uc2USOQoLYm1jX2RldGFpbHMYASABKAsyJC5tZXRhbHN0YWNrLmFwaS52Mi5NYWNoaW5lQk1DRGV0YWlsczLpAwoKQk1DU2VydmljZRJxCg1VcGRhdGVCTUNJbmZvEikubWV0YWxzdGFjay5pbmZyYS52Mi5VcGRhdGVCTUNJbmZvUmVxdWVzdBoqLm1ldGFsc3RhY2suaW5mcmEudjIuVXBkYXRlQk1DSW5mb1Jlc3BvbnNlIgng8xgB6vMYAQESfwoRV2FpdEZvckJNQ0NvbW1hbmQSLS5tZXRhbHN0YWNrLmluZnJhLnYyLldhaXRGb3JCTUNDb21tYW5kUmVxdWVzdBouLm1ldGFsc3RhY2suaW5mcmEudjIuV2FpdEZvckJNQ0NvbW1hbmRSZXNwb25zZSIJ4PMYAerzGAEBMAESdAoOQk1DQ29tbWFuZERvbmUSKi5tZXRhbHN0YWNrLmluZnJhLnYyLkJNQ0NvbW1hbmREb25lUmVxdWVzdBorLm1ldGFsc3RhY2suaW5mcmEudjIuQk1DQ29tbWFuZERvbmVSZXNwb25zZSIJ4PMYAerzGAEBEnEKDUdldE1hY2hpbmVCTUMSKS5tZXRhbHN0YWNrLmluZnJhLnYyLkdldE1hY2hpbmVCTUNSZXF1ZXN0GioubWV0YWxzdGFjay5pbmZyYS52Mi5HZXRNYWNoaW5lQk1DUmVzcG9uc2UiCeDzGAHq8xgBAULMAQoXY29tLm1ldGFsc3RhY2suaW5mcmEudjJCCEJtY1Byb3RvUAFaOWdpdGh1Yi5jb20vbWV0YWwtc3RhY2svYXBpL2dvL21ldGFsc3RhY2svaW5mcmEvdjI7aW5mcmF2MqICA01JWKoCE01ldGFsc3RhY2suSW5mcmEuVjLKAhNNZXRhbHN0YWNrXEluZnJhXFYy4gIfTWV0YWxzdGFja1xJbmZyYVxWMlxHUEJNZXRhZGF0YeoCFU1ldGFsc3RhY2s6OkluZnJhOjpWMmIGcHJvdG8z", [file_buf_validate_validate, file_metalstack_api_v2_common, file_metalstack_api_v2_machine, file_metalstack_api_v2_predefined_rules]);
 
 /**
  * UpdateBMCInfoRequest is the request payload for updating BMC information.
@@ -182,6 +182,48 @@ export const BMCCommandDoneResponseSchema: GenMessage<BMCCommandDoneResponse> = 
   messageDesc(file_metalstack_infra_v2_bmc, 5);
 
 /**
+ * GetMachineBMCRequest is the request payload to get the BMC details of a machine.
+ *
+ * @generated from message metalstack.infra.v2.GetMachineBMCRequest
+ */
+export type GetMachineBMCRequest = Message<"metalstack.infra.v2.GetMachineBMCRequest"> & {
+  /**
+   * Uuid of the machine.
+   *
+   * @generated from field: string uuid = 1;
+   */
+  uuid: string;
+};
+
+/**
+ * Describes the message metalstack.infra.v2.GetMachineBMCRequest.
+ * Use `create(GetMachineBMCRequestSchema)` to create a new message.
+ */
+export const GetMachineBMCRequestSchema: GenMessage<GetMachineBMCRequest> = /*@__PURE__*/
+  messageDesc(file_metalstack_infra_v2_bmc, 6);
+
+/**
+ * GetMachineBMCResponse is the response payload with the BMC details of a machine.
+ *
+ * @generated from message metalstack.infra.v2.GetMachineBMCResponse
+ */
+export type GetMachineBMCResponse = Message<"metalstack.infra.v2.GetMachineBMCResponse"> & {
+  /**
+   * BmcDetails of the machine, including its partition and BMC connection details.
+   *
+   * @generated from field: metalstack.api.v2.MachineBMCDetails bmc_details = 1;
+   */
+  bmcDetails?: MachineBMCDetails | undefined;
+};
+
+/**
+ * Describes the message metalstack.infra.v2.GetMachineBMCResponse.
+ * Use `create(GetMachineBMCResponseSchema)` to create a new message.
+ */
+export const GetMachineBMCResponseSchema: GenMessage<GetMachineBMCResponse> = /*@__PURE__*/
+  messageDesc(file_metalstack_infra_v2_bmc, 7);
+
+/**
  * BMCService provides BMC management operations.
  *
  * @generated from service metalstack.infra.v2.BMCService
@@ -216,6 +258,16 @@ export const BMCService: GenService<{
     methodKind: "unary";
     input: typeof BMCCommandDoneRequestSchema;
     output: typeof BMCCommandDoneResponseSchema;
+  },
+  /**
+   * GetMachineBMC returns the BMC details of a machine, used by metal-bmc to open a machine console.
+   *
+   * @generated from rpc metalstack.infra.v2.BMCService.GetMachineBMC
+   */
+  getMachineBMC: {
+    methodKind: "unary";
+    input: typeof GetMachineBMCRequestSchema;
+    output: typeof GetMachineBMCResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_metalstack_infra_v2_bmc, 0);
