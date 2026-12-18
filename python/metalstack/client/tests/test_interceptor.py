@@ -80,6 +80,9 @@ class TestInterceptor:
             def b_m_c_command_done(self, request, ctx):
                 from metalstack.infra.v2.bmc_pb2 import BMCCommandDoneResponse
                 return BMCCommandDoneResponse()
+            def get_machine_b_m_c(self, request, ctx):
+                from metalstack.infra.v2.bmc_pb2 import GetMachineBMCResponse
+                return GetMachineBMCResponse()
 
         class NoopComponent:
             def ping(self, request, ctx):
@@ -132,6 +135,9 @@ class TestInterceptor:
             def b_m_c_command_done(self, request, ctx):
                 from metalstack.infra.v2.bmc_pb2 import BMCCommandDoneResponse
                 return BMCCommandDoneResponse()
+            def get_machine_b_m_c(self, request, ctx):
+                from metalstack.infra.v2.bmc_pb2 import GetMachineBMCResponse
+                return GetMachineBMCResponse()
 
         class NoopComponent:
             def ping(self, request, ctx):

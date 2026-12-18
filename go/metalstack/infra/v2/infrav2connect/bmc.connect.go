@@ -42,6 +42,9 @@ const (
 	// BMCServiceBMCCommandDoneProcedure is the fully-qualified name of the BMCService's BMCCommandDone
 	// RPC.
 	BMCServiceBMCCommandDoneProcedure = "/metalstack.infra.v2.BMCService/BMCCommandDone"
+	// BMCServiceGetMachineBMCProcedure is the fully-qualified name of the BMCService's GetMachineBMC
+	// RPC.
+	BMCServiceGetMachineBMCProcedure = "/metalstack.infra.v2.BMCService/GetMachineBMC"
 )
 
 // BMCServiceClient is a client for the metalstack.infra.v2.BMCService service.
@@ -52,6 +55,8 @@ type BMCServiceClient interface {
 	WaitForBMCCommand(context.Context, *v2.WaitForBMCCommandRequest) (*connect.ServerStreamForClient[v2.WaitForBMCCommandResponse], error)
 	// BMCCommandDone must be called from metal-bmc after the command execution.
 	BMCCommandDone(context.Context, *v2.BMCCommandDoneRequest) (*v2.BMCCommandDoneResponse, error)
+	// GetMachineBMC returns the BMC details of a machine, used by metal-bmc to open a machine console.
+	GetMachineBMC(context.Context, *v2.GetMachineBMCRequest) (*v2.GetMachineBMCResponse, error)
 }
 
 // NewBMCServiceClient constructs a client for the metalstack.infra.v2.BMCService service. By
@@ -83,6 +88,12 @@ func NewBMCServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...
 			connect.WithSchema(bMCServiceMethods.ByName("BMCCommandDone")),
 			connect.WithClientOptions(opts...),
 		),
+		getMachineBMC: connect.NewClient[v2.GetMachineBMCRequest, v2.GetMachineBMCResponse](
+			httpClient,
+			baseURL+BMCServiceGetMachineBMCProcedure,
+			connect.WithSchema(bMCServiceMethods.ByName("GetMachineBMC")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -91,6 +102,7 @@ type bMCServiceClient struct {
 	updateBMCInfo     *connect.Client[v2.UpdateBMCInfoRequest, v2.UpdateBMCInfoResponse]
 	waitForBMCCommand *connect.Client[v2.WaitForBMCCommandRequest, v2.WaitForBMCCommandResponse]
 	bMCCommandDone    *connect.Client[v2.BMCCommandDoneRequest, v2.BMCCommandDoneResponse]
+	getMachineBMC     *connect.Client[v2.GetMachineBMCRequest, v2.GetMachineBMCResponse]
 }
 
 // UpdateBMCInfo calls metalstack.infra.v2.BMCService.UpdateBMCInfo.
@@ -116,6 +128,15 @@ func (c *bMCServiceClient) BMCCommandDone(ctx context.Context, req *v2.BMCComman
 	return nil, err
 }
 
+// GetMachineBMC calls metalstack.infra.v2.BMCService.GetMachineBMC.
+func (c *bMCServiceClient) GetMachineBMC(ctx context.Context, req *v2.GetMachineBMCRequest) (*v2.GetMachineBMCResponse, error) {
+	response, err := c.getMachineBMC.CallUnary(ctx, connect.NewRequest(req))
+	if response != nil {
+		return response.Msg, err
+	}
+	return nil, err
+}
+
 // BMCServiceHandler is an implementation of the metalstack.infra.v2.BMCService service.
 type BMCServiceHandler interface {
 	// Updates BMC information.
@@ -124,6 +145,8 @@ type BMCServiceHandler interface {
 	WaitForBMCCommand(context.Context, *v2.WaitForBMCCommandRequest, *connect.ServerStream[v2.WaitForBMCCommandResponse]) error
 	// BMCCommandDone must be called from metal-bmc after the command execution.
 	BMCCommandDone(context.Context, *v2.BMCCommandDoneRequest) (*v2.BMCCommandDoneResponse, error)
+	// GetMachineBMC returns the BMC details of a machine, used by metal-bmc to open a machine console.
+	GetMachineBMC(context.Context, *v2.GetMachineBMCRequest) (*v2.GetMachineBMCResponse, error)
 }
 
 // NewBMCServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -151,6 +174,12 @@ func NewBMCServiceHandler(svc BMCServiceHandler, opts ...connect.HandlerOption) 
 		connect.WithSchema(bMCServiceMethods.ByName("BMCCommandDone")),
 		connect.WithHandlerOptions(opts...),
 	)
+	bMCServiceGetMachineBMCHandler := connect.NewUnaryHandlerSimple(
+		BMCServiceGetMachineBMCProcedure,
+		svc.GetMachineBMC,
+		connect.WithSchema(bMCServiceMethods.ByName("GetMachineBMC")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/metalstack.infra.v2.BMCService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case BMCServiceUpdateBMCInfoProcedure:
@@ -159,6 +188,8 @@ func NewBMCServiceHandler(svc BMCServiceHandler, opts ...connect.HandlerOption) 
 			bMCServiceWaitForBMCCommandHandler.ServeHTTP(w, r)
 		case BMCServiceBMCCommandDoneProcedure:
 			bMCServiceBMCCommandDoneHandler.ServeHTTP(w, r)
+		case BMCServiceGetMachineBMCProcedure:
+			bMCServiceGetMachineBMCHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -178,4 +209,8 @@ func (UnimplementedBMCServiceHandler) WaitForBMCCommand(context.Context, *v2.Wai
 
 func (UnimplementedBMCServiceHandler) BMCCommandDone(context.Context, *v2.BMCCommandDoneRequest) (*v2.BMCCommandDoneResponse, error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("metalstack.infra.v2.BMCService.BMCCommandDone is not implemented"))
+}
+
+func (UnimplementedBMCServiceHandler) GetMachineBMC(context.Context, *v2.GetMachineBMCRequest) (*v2.GetMachineBMCResponse, error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("metalstack.infra.v2.BMCService.GetMachineBMC is not implemented"))
 }

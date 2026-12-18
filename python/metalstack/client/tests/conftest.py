@@ -91,6 +91,11 @@ class MockBMCService:
     ) -> bmc_pb2.BMCCommandDoneResponse:
         return bmc_pb2.BMCCommandDoneResponse()
 
+    def get_machine_b_m_c(
+        self, request: bmc_pb2.GetMachineBMCRequest, ctx: RequestContext
+    ) -> bmc_pb2.GetMachineBMCResponse:
+        return bmc_pb2.GetMachineBMCResponse()
+
 
 class MockComponentService:
     def __init__(self):

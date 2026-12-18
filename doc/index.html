@@ -2843,6 +2843,14 @@
                 </li>
               
                 <li>
+                  <a href="#metalstack.infra.v2.GetMachineBMCRequest"><span class="badge">M</span>GetMachineBMCRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.infra.v2.GetMachineBMCResponse"><span class="badge">M</span>GetMachineBMCResponse</a>
+                </li>
+              
+                <li>
                   <a href="#metalstack.infra.v2.UpdateBMCInfoRequest"><span class="badge">M</span>UpdateBMCInfoRequest</a>
                 </li>
               
@@ -2965,6 +2973,69 @@
               
                 <li>
                   <a href="#metalstack.infra.v2.ComponentService"><span class="badge">S</span>ComponentService</a>
+                </li>
+              
+            </ul>
+          </li>
+        
+          
+          <li>
+            <a href="#metalstack%2finfra%2fv2%2fconsole.proto">metalstack/infra/v2/console.proto</a>
+            <ul>
+              
+                <li>
+                  <a href="#metalstack.infra.v2.ConsoleAttach"><span class="badge">M</span>ConsoleAttach</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.infra.v2.ConsoleAttachError"><span class="badge">M</span>ConsoleAttachError</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.infra.v2.ConsoleData"><span class="badge">M</span>ConsoleData</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.infra.v2.ConsoleExit"><span class="badge">M</span>ConsoleExit</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.infra.v2.ConsoleKeepalive"><span class="badge">M</span>ConsoleKeepalive</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.infra.v2.ConsoleServiceSessionRequest"><span class="badge">M</span>ConsoleServiceSessionRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.infra.v2.ConsoleServiceSessionResponse"><span class="badge">M</span>ConsoleServiceSessionResponse</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.infra.v2.OpenConsoleSession"><span class="badge">M</span>OpenConsoleSession</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.infra.v2.TerminalSize"><span class="badge">M</span>TerminalSize</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.infra.v2.WaitForConsoleSessionRequest"><span class="badge">M</span>WaitForConsoleSessionRequest</a>
+                </li>
+              
+                <li>
+                  <a href="#metalstack.infra.v2.WaitForConsoleSessionResponse"><span class="badge">M</span>WaitForConsoleSessionResponse</a>
+                </li>
+              
+              
+                <li>
+                  <a href="#metalstack.infra.v2.ConsoleAttachErrorReason"><span class="badge">E</span>ConsoleAttachErrorReason</a>
+                </li>
+              
+              
+              
+                <li>
+                  <a href="#metalstack.infra.v2.ConsoleService"><span class="badge">S</span>ConsoleService</a>
                 </li>
               
             </ul>
@@ -22697,6 +22768,54 @@ It is usually in the form: &lt;machine-uuid&gt;:machine-bmc-command. </p></td>
 
         
       
+        <h3 id="metalstack.infra.v2.GetMachineBMCRequest">GetMachineBMCRequest</h3>
+        <p>GetMachineBMCRequest is the request payload to get the BMC details of a machine.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Uuid of the machine. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.infra.v2.GetMachineBMCResponse">GetMachineBMCResponse</h3>
+        <p>GetMachineBMCResponse is the response payload with the BMC details of a machine.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>bmc_details</td>
+                  <td><a href="#metalstack.api.v2.MachineBMCDetails">metalstack.api.v2.MachineBMCDetails</a></td>
+                  <td></td>
+                  <td><p>BmcDetails of the machine, including its partition and BMC connection details. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
         <h3 id="metalstack.infra.v2.UpdateBMCInfoRequest">UpdateBMCInfoRequest</h3>
         <p>UpdateBMCInfoRequest is the request payload for updating BMC information.</p>
 
@@ -22862,6 +22981,13 @@ It is usually in the form: &lt;machine-uuid&gt;:machine-bmc-command:&lt;command&
                 <td><a href="#metalstack.infra.v2.BMCCommandDoneRequest">BMCCommandDoneRequest</a></td>
                 <td><a href="#metalstack.infra.v2.BMCCommandDoneResponse">BMCCommandDoneResponse</a></td>
                 <td><p>BMCCommandDone must be called from metal-bmc after the command execution.</p></td>
+              </tr>
+            
+              <tr>
+                <td>GetMachineBMC</td>
+                <td><a href="#metalstack.infra.v2.GetMachineBMCRequest">GetMachineBMCRequest</a></td>
+                <td><a href="#metalstack.infra.v2.GetMachineBMCResponse">GetMachineBMCResponse</a></td>
+                <td><p>GetMachineBMC returns the BMC details of a machine, used by metal-bmc to open a machine console.</p></td>
               </tr>
             
           </tbody>
@@ -23509,6 +23635,408 @@ It is usually in the form: &lt;machine-uuid&gt;:machine-bmc-command:&lt;command&
                 <td><a href="#metalstack.infra.v2.ComponentServicePingRequest">ComponentServicePingRequest</a></td>
                 <td><a href="#metalstack.infra.v2.ComponentServicePingResponse">ComponentServicePingResponse</a></td>
                 <td><p>Returns the ping response to register or report the microservice state.</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+
+        
+    
+      
+      <div class="file-heading">
+        <h2 id="metalstack/infra/v2/console.proto">metalstack/infra/v2/console.proto</h2><a href="#title">Top</a>
+      </div>
+      <p></p>
+
+      
+        <h3 id="metalstack.infra.v2.ConsoleAttach">ConsoleAttach</h3>
+        <p>ConsoleAttach binds a Session stream to a previously sent OpenConsoleSession.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>session_id</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>SessionId from OpenConsoleSession. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>error</td>
+                  <td><a href="#metalstack.infra.v2.ConsoleAttachError">ConsoleAttachError</a></td>
+                  <td>optional</td>
+                  <td><p>Error is set if the console could not be attached, metal-bmc closes the stream afterwards. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.infra.v2.ConsoleAttachError">ConsoleAttachError</h3>
+        <p>ConsoleAttachError describes why a console could not be attached.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>reason</td>
+                  <td><a href="#metalstack.infra.v2.ConsoleAttachErrorReason">ConsoleAttachErrorReason</a></td>
+                  <td></td>
+                  <td><p>Reason why attaching failed, metal-console uses it to decide whether to try another metal-bmc. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>message</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Message is a human readable error description. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.infra.v2.ConsoleData">ConsoleData</h3>
+        <p>ConsoleData carries raw console bytes.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>data</td>
+                  <td><a href="#bytes">bytes</a></td>
+                  <td></td>
+                  <td><p>Data is a chunk of console bytes, larger writes must be split. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.infra.v2.ConsoleExit">ConsoleExit</h3>
+        <p>ConsoleExit reports the termination of the console connection on the metal-bmc side.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>code</td>
+                  <td><a href="#int32">int32</a></td>
+                  <td></td>
+                  <td><p>Code is the exit code of the console process. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.infra.v2.ConsoleKeepalive">ConsoleKeepalive</h3>
+        <p>ConsoleKeepalive is sent periodically on the WaitForConsoleSession stream.</p>
+
+        
+
+        
+      
+        <h3 id="metalstack.infra.v2.ConsoleServiceSessionRequest">ConsoleServiceSessionRequest</h3>
+        <p>ConsoleServiceSessionRequest is sent from metal-bmc to metal-console.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>attach</td>
+                  <td><a href="#metalstack.infra.v2.ConsoleAttach">ConsoleAttach</a></td>
+                  <td></td>
+                  <td><p>Attach must be the first message on the stream. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>data</td>
+                  <td><a href="#metalstack.infra.v2.ConsoleData">ConsoleData</a></td>
+                  <td></td>
+                  <td><p>Data is console output from the machine. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>exit</td>
+                  <td><a href="#metalstack.infra.v2.ConsoleExit">ConsoleExit</a></td>
+                  <td></td>
+                  <td><p>Exit is sent once the console connection on the metal-bmc side has terminated. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.infra.v2.ConsoleServiceSessionResponse">ConsoleServiceSessionResponse</h3>
+        <p>ConsoleServiceSessionResponse is sent from metal-console to metal-bmc.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>data</td>
+                  <td><a href="#metalstack.infra.v2.ConsoleData">ConsoleData</a></td>
+                  <td></td>
+                  <td><p>Data is console input from the user. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>resize</td>
+                  <td><a href="#metalstack.infra.v2.TerminalSize">TerminalSize</a></td>
+                  <td></td>
+                  <td><p>Resize is sent when the user&#39;s terminal size changes. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.infra.v2.OpenConsoleSession">OpenConsoleSession</h3>
+        <p>OpenConsoleSession requests metal-bmc to open a Session stream to the given machine.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>session_id</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>SessionId identifies this session, it must be sent back in ConsoleAttach. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>machine_uuid</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>MachineUuid of the machine to connect to.
+metal-bmc looks up the BMC connection details itself and must reject machines outside of its partition. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>initial_size</td>
+                  <td><a href="#metalstack.infra.v2.TerminalSize">TerminalSize</a></td>
+                  <td></td>
+                  <td><p>InitialSize of the user&#39;s terminal. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>force</td>
+                  <td><a href="#bool">bool</a></td>
+                  <td></td>
+                  <td><p>Force deactivates an already active serial-over-lan session on the machine before activating a new one. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.infra.v2.TerminalSize">TerminalSize</h3>
+        <p>TerminalSize is the size of a terminal in characters.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>width</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>Width in columns. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>height</td>
+                  <td><a href="#uint32">uint32</a></td>
+                  <td></td>
+                  <td><p>Height in rows. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.infra.v2.WaitForConsoleSessionRequest">WaitForConsoleSessionRequest</h3>
+        <p>WaitForConsoleSessionRequest is the request payload to wait for console sessions.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>partition</td>
+                  <td><a href="#string">string</a></td>
+                  <td></td>
+                  <td><p>Partition is the partition ID where metal-bmc is running. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+        <h3 id="metalstack.infra.v2.WaitForConsoleSessionResponse">WaitForConsoleSessionResponse</h3>
+        <p>WaitForConsoleSessionResponse is sent from metal-console to metal-bmc.</p>
+
+        
+          <table class="field-table">
+            <thead>
+              <tr><td>Field</td><td>Type</td><td>Label</td><td>Description</td></tr>
+            </thead>
+            <tbody>
+              
+                <tr>
+                  <td>open</td>
+                  <td><a href="#metalstack.infra.v2.OpenConsoleSession">OpenConsoleSession</a></td>
+                  <td></td>
+                  <td><p>Open requests metal-bmc to open a new console session. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>keepalive</td>
+                  <td><a href="#metalstack.infra.v2.ConsoleKeepalive">ConsoleKeepalive</a></td>
+                  <td></td>
+                  <td><p>Keepalive is sent periodically to keep the stream alive through proxies, it must be ignored. </p></td>
+                </tr>
+              
+            </tbody>
+          </table>
+
+          
+
+        
+      
+
+      
+        <h3 id="metalstack.infra.v2.ConsoleAttachErrorReason">ConsoleAttachErrorReason</h3>
+        <p>ConsoleAttachErrorReason classifies attach failures.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Name</td><td>Number</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>CONSOLE_ATTACH_ERROR_REASON_UNSPECIFIED</td>
+                <td>0</td>
+                <td><p>CONSOLE_ATTACH_ERROR_REASON_UNSPECIFIED is not specified, treated as retryable.</p></td>
+              </tr>
+            
+              <tr>
+                <td>CONSOLE_ATTACH_ERROR_REASON_MACHINE_NOT_IN_PARTITION</td>
+                <td>1</td>
+                <td><p>CONSOLE_ATTACH_ERROR_REASON_MACHINE_NOT_IN_PARTITION the machine is not located in the partition of this metal-bmc, final.</p></td>
+              </tr>
+            
+              <tr>
+                <td>CONSOLE_ATTACH_ERROR_REASON_SOL_BUSY</td>
+                <td>2</td>
+                <td><p>CONSOLE_ATTACH_ERROR_REASON_SOL_BUSY a serial-over-lan session is already active on the machine, final.</p></td>
+              </tr>
+            
+              <tr>
+                <td>CONSOLE_ATTACH_ERROR_REASON_BMC_UNREACHABLE</td>
+                <td>3</td>
+                <td><p>CONSOLE_ATTACH_ERROR_REASON_BMC_UNREACHABLE the BMC of the machine could not be reached, retryable.</p></td>
+              </tr>
+            
+              <tr>
+                <td>CONSOLE_ATTACH_ERROR_REASON_INTERNAL</td>
+                <td>4</td>
+                <td><p>CONSOLE_ATTACH_ERROR_REASON_INTERNAL any other error, retryable.</p></td>
+              </tr>
+            
+          </tbody>
+        </table>
+      
+
+      
+
+      
+        <h3 id="metalstack.infra.v2.ConsoleService">ConsoleService</h3>
+        <p>ConsoleService connects metal-bmc instances in the partitions with metal-console in the control plane.</p><p>It is served by metal-console, not by metal-apiserver.</p><p>Every metal-bmc keeps a WaitForConsoleSession stream open. When a user requests a console for a machine,</p><p>metal-console sends an OpenConsoleSession on the stream of one metal-bmc of the machine's partition.</p><p>That metal-bmc then opens a Session stream, attaches to the serial-over-lan console of the machine</p><p>and both sides exchange console data until either side closes the stream.</p><p>All connections are initiated by metal-bmc, so no listening socket is required in the partition.</p>
+        <table class="enum-table">
+          <thead>
+            <tr><td>Method Name</td><td>Request Type</td><td>Response Type</td><td>Description</td></tr>
+          </thead>
+          <tbody>
+            
+              <tr>
+                <td>WaitForConsoleSession</td>
+                <td><a href="#metalstack.infra.v2.WaitForConsoleSessionRequest">WaitForConsoleSessionRequest</a></td>
+                <td><a href="#metalstack.infra.v2.WaitForConsoleSessionResponse">WaitForConsoleSessionResponse</a> stream</td>
+                <td><p>WaitForConsoleSession must be called by metal-bmc on startup and kept open.
+metal-console sends session open requests and keepalives over this stream.</p></td>
+              </tr>
+            
+              <tr>
+                <td>Session</td>
+                <td><a href="#metalstack.infra.v2.ConsoleServiceSessionRequest">ConsoleServiceSessionRequest</a> stream</td>
+                <td><a href="#metalstack.infra.v2.ConsoleServiceSessionResponse">ConsoleServiceSessionResponse</a> stream</td>
+                <td><p>Session is opened by metal-bmc in response to an OpenConsoleSession.
+The first message sent by metal-bmc must be a ConsoleAttach.
+Cancelling the stream from either side terminates the console session.</p></td>
               </tr>
             
           </tbody>

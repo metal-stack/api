@@ -1,5 +1,5 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { MachineBMC, MachineBMCCommand, MachineBMCReport } from "../../api/v2/machine_pb";
+import type { MachineBMC, MachineBMCCommand, MachineBMCDetails, MachineBMCReport } from "../../api/v2/machine_pb";
 import type { Message } from "@bufbuild/protobuf";
 /**
  * Describes the file metalstack/infra/v2/bmc.proto.
@@ -145,6 +145,42 @@ export type BMCCommandDoneResponse = Message<"metalstack.infra.v2.BMCCommandDone
  */
 export declare const BMCCommandDoneResponseSchema: GenMessage<BMCCommandDoneResponse>;
 /**
+ * GetMachineBMCRequest is the request payload to get the BMC details of a machine.
+ *
+ * @generated from message metalstack.infra.v2.GetMachineBMCRequest
+ */
+export type GetMachineBMCRequest = Message<"metalstack.infra.v2.GetMachineBMCRequest"> & {
+    /**
+     * Uuid of the machine.
+     *
+     * @generated from field: string uuid = 1;
+     */
+    uuid: string;
+};
+/**
+ * Describes the message metalstack.infra.v2.GetMachineBMCRequest.
+ * Use `create(GetMachineBMCRequestSchema)` to create a new message.
+ */
+export declare const GetMachineBMCRequestSchema: GenMessage<GetMachineBMCRequest>;
+/**
+ * GetMachineBMCResponse is the response payload with the BMC details of a machine.
+ *
+ * @generated from message metalstack.infra.v2.GetMachineBMCResponse
+ */
+export type GetMachineBMCResponse = Message<"metalstack.infra.v2.GetMachineBMCResponse"> & {
+    /**
+     * BmcDetails of the machine, including its partition and BMC connection details.
+     *
+     * @generated from field: metalstack.api.v2.MachineBMCDetails bmc_details = 1;
+     */
+    bmcDetails?: MachineBMCDetails | undefined;
+};
+/**
+ * Describes the message metalstack.infra.v2.GetMachineBMCResponse.
+ * Use `create(GetMachineBMCResponseSchema)` to create a new message.
+ */
+export declare const GetMachineBMCResponseSchema: GenMessage<GetMachineBMCResponse>;
+/**
  * BMCService provides BMC management operations.
  *
  * @generated from service metalstack.infra.v2.BMCService
@@ -179,5 +215,15 @@ export declare const BMCService: GenService<{
         methodKind: "unary";
         input: typeof BMCCommandDoneRequestSchema;
         output: typeof BMCCommandDoneResponseSchema;
+    };
+    /**
+     * GetMachineBMC returns the BMC details of a machine, used by metal-bmc to open a machine console.
+     *
+     * @generated from rpc metalstack.infra.v2.BMCService.GetMachineBMC
+     */
+    getMachineBMC: {
+        methodKind: "unary";
+        input: typeof GetMachineBMCRequestSchema;
+        output: typeof GetMachineBMCResponseSchema;
     };
 }>;

@@ -1,0 +1,150 @@
+syntax = "proto3";
+
+package metalstack.infra.v2;
+
+import "buf/validate/validate.proto";
+import "metalstack/api/v2/common.proto";
+import "metalstack/api/v2/predefined_rules.proto";
+
+// ConsoleService connects metal-bmc instances in the partitions with metal-console in the control plane.
+// It is served by metal-console, not by metal-apiserver.
+//
+// Every metal-bmc keeps a WaitForConsoleSession stream open. When a user requests a console for a machine,
+// metal-console sends an OpenConsoleSession on the stream of one metal-bmc of the machine's partition.
+// That metal-bmc then opens a Session stream, attaches to the serial-over-lan console of the machine
+// and both sides exchange console data until either side closes the stream.
+//
+// All connections are initiated by metal-bmc, so no listening socket is required in the partition.
+service ConsoleService {
+  // WaitForConsoleSession must be called by metal-bmc on startup and kept open.
+  // metal-console sends session open requests and keepalives over this stream.
+  rpc WaitForConsoleSession(WaitForConsoleSessionRequest) returns (stream WaitForConsoleSessionResponse) {
+    option (metalstack.api.v2.infra_roles) = INFRA_ROLE_EDITOR;
+    // Session open and close is audited by metal-console itself.
+    option (metalstack.api.v2.auditing) = AUDITING_EXCLUDED;
+  }
+  // Session is opened by metal-bmc in response to an OpenConsoleSession.
+  // The first message sent by metal-bmc must be a ConsoleAttach.
+  // Cancelling the stream from either side terminates the console session.
+  rpc Session(stream ConsoleServiceSessionRequest) returns (stream ConsoleServiceSessionResponse) {
+    option (metalstack.api.v2.infra_roles) = INFRA_ROLE_EDITOR;
+    // Must never be audited, the stream carries keystrokes which may contain secrets.
+    option (metalstack.api.v2.auditing) = AUDITING_EXCLUDED;
+  }
+}
+
+// WaitForConsoleSessionRequest is the request payload to wait for console sessions.
+message WaitForConsoleSessionRequest {
+  // Partition is the partition ID where metal-bmc is running.
+  string partition = 1 [(buf.validate.field).string.(metalstack.api.v2.is_partition) = true];
+}
+
+// WaitForConsoleSessionResponse is sent from metal-console to metal-bmc.
+message WaitForConsoleSessionResponse {
+  // Command sent to metal-bmc.
+  oneof command {
+    option (buf.validate.oneof).required = true;
+    // Open requests metal-bmc to open a new console session.
+    OpenConsoleSession open = 1;
+    // Keepalive is sent periodically to keep the stream alive through proxies, it must be ignored.
+    ConsoleKeepalive keepalive = 2;
+  }
+}
+
+// OpenConsoleSession requests metal-bmc to open a Session stream to the given machine.
+message OpenConsoleSession {
+  // SessionId identifies this session, it must be sent back in ConsoleAttach.
+  string session_id = 1 [(buf.validate.field).string.uuid = true];
+  // MachineUuid of the machine to connect to.
+  // metal-bmc looks up the BMC connection details itself and must reject machines outside of its partition.
+  string machine_uuid = 2 [(buf.validate.field).string.uuid = true];
+  // InitialSize of the user's terminal.
+  TerminalSize initial_size = 3 [(buf.validate.field).required = true];
+  // Force deactivates an already active serial-over-lan session on the machine before activating a new one.
+  bool force = 4;
+}
+
+// ConsoleKeepalive is sent periodically on the WaitForConsoleSession stream.
+message ConsoleKeepalive {}
+
+// ConsoleServiceSessionRequest is sent from metal-bmc to metal-console.
+message ConsoleServiceSessionRequest {
+  // Payload sent to metal-console.
+  oneof payload {
+    option (buf.validate.oneof).required = true;
+    // Attach must be the first message on the stream.
+    ConsoleAttach attach = 1;
+    // Data is console output from the machine.
+    ConsoleData data = 2;
+    // Exit is sent once the console connection on the metal-bmc side has terminated.
+    ConsoleExit exit = 3;
+  }
+}
+
+// ConsoleServiceSessionResponse is sent from metal-console to metal-bmc.
+message ConsoleServiceSessionResponse {
+  // Payload sent to metal-bmc.
+  oneof payload {
+    option (buf.validate.oneof).required = true;
+    // Data is console input from the user.
+    ConsoleData data = 1;
+    // Resize is sent when the user's terminal size changes.
+    TerminalSize resize = 2;
+  }
+}
+
+// ConsoleAttach binds a Session stream to a previously sent OpenConsoleSession.
+message ConsoleAttach {
+  // SessionId from OpenConsoleSession.
+  string session_id = 1 [(buf.validate.field).string.uuid = true];
+  // Error is set if the console could not be attached, metal-bmc closes the stream afterwards.
+  optional ConsoleAttachError error = 2;
+}
+
+// ConsoleAttachError describes why a console could not be attached.
+message ConsoleAttachError {
+  // Reason why attaching failed, metal-console uses it to decide whether to try another metal-bmc.
+  ConsoleAttachErrorReason reason = 1 [(buf.validate.field).enum.defined_only = true];
+  // Message is a human readable error description.
+  string message = 2 [(buf.validate.field).string.max_len = 1024];
+}
+
+// ConsoleAttachErrorReason classifies attach failures.
+enum ConsoleAttachErrorReason {
+  // CONSOLE_ATTACH_ERROR_REASON_UNSPECIFIED is not specified, treated as retryable.
+  CONSOLE_ATTACH_ERROR_REASON_UNSPECIFIED = 0;
+  // CONSOLE_ATTACH_ERROR_REASON_MACHINE_NOT_IN_PARTITION the machine is not located in the partition of this metal-bmc, final.
+  CONSOLE_ATTACH_ERROR_REASON_MACHINE_NOT_IN_PARTITION = 1;
+  // CONSOLE_ATTACH_ERROR_REASON_SOL_BUSY a serial-over-lan session is already active on the machine, final.
+  CONSOLE_ATTACH_ERROR_REASON_SOL_BUSY = 2;
+  // CONSOLE_ATTACH_ERROR_REASON_BMC_UNREACHABLE the BMC of the machine could not be reached, retryable.
+  CONSOLE_ATTACH_ERROR_REASON_BMC_UNREACHABLE = 3;
+  // CONSOLE_ATTACH_ERROR_REASON_INTERNAL any other error, retryable.
+  CONSOLE_ATTACH_ERROR_REASON_INTERNAL = 4;
+}
+
+// ConsoleData carries raw console bytes.
+message ConsoleData {
+  // Data is a chunk of console bytes, larger writes must be split.
+  bytes data = 1 [(buf.validate.field).bytes.max_len = 32768];
+}
+
+// TerminalSize is the size of a terminal in characters.
+message TerminalSize {
+  // Width in columns.
+  uint32 width = 1 [(buf.validate.field).uint32 = {
+    gte: 1
+    lte: 1000
+  }];
+  // Height in rows.
+  uint32 height = 2 [(buf.validate.field).uint32 = {
+    gte: 1
+    lte: 1000
+  }];
+}
+
+// ConsoleExit reports the termination of the console connection on the metal-bmc side.
+message ConsoleExit {
+  // Code is the exit code of the console process.
+  int32 code = 1;
+}

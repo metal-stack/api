@@ -346,6 +346,98 @@ func (*BMCCommandDoneResponse) Descriptor() ([]byte, []int) {
 	return file_metalstack_infra_v2_bmc_proto_rawDescGZIP(), []int{5}
 }
 
+// GetMachineBMCRequest is the request payload to get the BMC details of a machine.
+type GetMachineBMCRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Uuid of the machine.
+	Uuid          string `protobuf:"bytes,1,opt,name=uuid,proto3" json:"uuid,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMachineBMCRequest) Reset() {
+	*x = GetMachineBMCRequest{}
+	mi := &file_metalstack_infra_v2_bmc_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMachineBMCRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMachineBMCRequest) ProtoMessage() {}
+
+func (x *GetMachineBMCRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_metalstack_infra_v2_bmc_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMachineBMCRequest.ProtoReflect.Descriptor instead.
+func (*GetMachineBMCRequest) Descriptor() ([]byte, []int) {
+	return file_metalstack_infra_v2_bmc_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *GetMachineBMCRequest) GetUuid() string {
+	if x != nil {
+		return x.Uuid
+	}
+	return ""
+}
+
+// GetMachineBMCResponse is the response payload with the BMC details of a machine.
+type GetMachineBMCResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// BmcDetails of the machine, including its partition and BMC connection details.
+	BmcDetails    *v2.MachineBMCDetails `protobuf:"bytes,1,opt,name=bmc_details,json=bmcDetails,proto3" json:"bmc_details,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMachineBMCResponse) Reset() {
+	*x = GetMachineBMCResponse{}
+	mi := &file_metalstack_infra_v2_bmc_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMachineBMCResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMachineBMCResponse) ProtoMessage() {}
+
+func (x *GetMachineBMCResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_metalstack_infra_v2_bmc_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMachineBMCResponse.ProtoReflect.Descriptor instead.
+func (*GetMachineBMCResponse) Descriptor() ([]byte, []int) {
+	return file_metalstack_infra_v2_bmc_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *GetMachineBMCResponse) GetBmcDetails() *v2.MachineBMCDetails {
+	if x != nil {
+		return x.BmcDetails
+	}
+	return nil
+}
+
 var File_metalstack_infra_v2_bmc_proto protoreflect.FileDescriptor
 
 const file_metalstack_infra_v2_bmc_proto_rawDesc = "" +
@@ -373,12 +465,18 @@ const file_metalstack_infra_v2_bmc_proto_rawDesc = "" +
 	"command_id\x18\x01 \x01(\tR\tcommandId\x12\x19\n" +
 	"\x05error\x18\x02 \x01(\tH\x00R\x05error\x88\x01\x01B\b\n" +
 	"\x06_error\"\x18\n" +
-	"\x16BMCCommandDoneResponse2\xf6\x02\n" +
+	"\x16BMCCommandDoneResponse\"4\n" +
+	"\x14GetMachineBMCRequest\x12\x1c\n" +
+	"\x04uuid\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x04uuid\"^\n" +
+	"\x15GetMachineBMCResponse\x12E\n" +
+	"\vbmc_details\x18\x01 \x01(\v2$.metalstack.api.v2.MachineBMCDetailsR\n" +
+	"bmcDetails2\xe9\x03\n" +
 	"\n" +
 	"BMCService\x12q\n" +
 	"\rUpdateBMCInfo\x12).metalstack.infra.v2.UpdateBMCInfoRequest\x1a*.metalstack.infra.v2.UpdateBMCInfoResponse\"\t\xe0\xf3\x18\x01\xea\xf3\x18\x01\x01\x12\x7f\n" +
 	"\x11WaitForBMCCommand\x12-.metalstack.infra.v2.WaitForBMCCommandRequest\x1a..metalstack.infra.v2.WaitForBMCCommandResponse\"\t\xe0\xf3\x18\x01\xea\xf3\x18\x01\x010\x01\x12t\n" +
-	"\x0eBMCCommandDone\x12*.metalstack.infra.v2.BMCCommandDoneRequest\x1a+.metalstack.infra.v2.BMCCommandDoneResponse\"\t\xe0\xf3\x18\x01\xea\xf3\x18\x01\x01B\xcc\x01\n" +
+	"\x0eBMCCommandDone\x12*.metalstack.infra.v2.BMCCommandDoneRequest\x1a+.metalstack.infra.v2.BMCCommandDoneResponse\"\t\xe0\xf3\x18\x01\xea\xf3\x18\x01\x01\x12q\n" +
+	"\rGetMachineBMC\x12).metalstack.infra.v2.GetMachineBMCRequest\x1a*.metalstack.infra.v2.GetMachineBMCResponse\"\t\xe0\xf3\x18\x01\xea\xf3\x18\x01\x01B\xcc\x01\n" +
 	"\x17com.metalstack.infra.v2B\bBmcProtoP\x01Z9github.com/metal-stack/api/go/metalstack/infra/v2;infrav2\xa2\x02\x03MIX\xaa\x02\x13Metalstack.Infra.V2\xca\x02\x13Metalstack\\Infra\\V2\xe2\x02\x1fMetalstack\\Infra\\V2\\GPBMetadata\xea\x02\x15Metalstack::Infra::V2b\x06proto3"
 
 var (
@@ -393,7 +491,7 @@ func file_metalstack_infra_v2_bmc_proto_rawDescGZIP() []byte {
 	return file_metalstack_infra_v2_bmc_proto_rawDescData
 }
 
-var file_metalstack_infra_v2_bmc_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_metalstack_infra_v2_bmc_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_metalstack_infra_v2_bmc_proto_goTypes = []any{
 	(*UpdateBMCInfoRequest)(nil),      // 0: metalstack.infra.v2.UpdateBMCInfoRequest
 	(*UpdateBMCInfoResponse)(nil),     // 1: metalstack.infra.v2.UpdateBMCInfoResponse
@@ -401,25 +499,31 @@ var file_metalstack_infra_v2_bmc_proto_goTypes = []any{
 	(*WaitForBMCCommandResponse)(nil), // 3: metalstack.infra.v2.WaitForBMCCommandResponse
 	(*BMCCommandDoneRequest)(nil),     // 4: metalstack.infra.v2.BMCCommandDoneRequest
 	(*BMCCommandDoneResponse)(nil),    // 5: metalstack.infra.v2.BMCCommandDoneResponse
-	(*v2.MachineBMCReport)(nil),       // 6: metalstack.api.v2.MachineBMCReport
-	(v2.MachineBMCCommand)(0),         // 7: metalstack.api.v2.MachineBMCCommand
-	(*v2.MachineBMC)(nil),             // 8: metalstack.api.v2.MachineBMC
+	(*GetMachineBMCRequest)(nil),      // 6: metalstack.infra.v2.GetMachineBMCRequest
+	(*GetMachineBMCResponse)(nil),     // 7: metalstack.infra.v2.GetMachineBMCResponse
+	(*v2.MachineBMCReport)(nil),       // 8: metalstack.api.v2.MachineBMCReport
+	(v2.MachineBMCCommand)(0),         // 9: metalstack.api.v2.MachineBMCCommand
+	(*v2.MachineBMC)(nil),             // 10: metalstack.api.v2.MachineBMC
+	(*v2.MachineBMCDetails)(nil),      // 11: metalstack.api.v2.MachineBMCDetails
 }
 var file_metalstack_infra_v2_bmc_proto_depIdxs = []int32{
-	6, // 0: metalstack.infra.v2.UpdateBMCInfoRequest.bmc_reports:type_name -> metalstack.api.v2.MachineBMCReport
-	7, // 1: metalstack.infra.v2.WaitForBMCCommandResponse.bmc_command:type_name -> metalstack.api.v2.MachineBMCCommand
-	8, // 2: metalstack.infra.v2.WaitForBMCCommandResponse.machine_bmc:type_name -> metalstack.api.v2.MachineBMC
-	0, // 3: metalstack.infra.v2.BMCService.UpdateBMCInfo:input_type -> metalstack.infra.v2.UpdateBMCInfoRequest
-	2, // 4: metalstack.infra.v2.BMCService.WaitForBMCCommand:input_type -> metalstack.infra.v2.WaitForBMCCommandRequest
-	4, // 5: metalstack.infra.v2.BMCService.BMCCommandDone:input_type -> metalstack.infra.v2.BMCCommandDoneRequest
-	1, // 6: metalstack.infra.v2.BMCService.UpdateBMCInfo:output_type -> metalstack.infra.v2.UpdateBMCInfoResponse
-	3, // 7: metalstack.infra.v2.BMCService.WaitForBMCCommand:output_type -> metalstack.infra.v2.WaitForBMCCommandResponse
-	5, // 8: metalstack.infra.v2.BMCService.BMCCommandDone:output_type -> metalstack.infra.v2.BMCCommandDoneResponse
-	6, // [6:9] is the sub-list for method output_type
-	3, // [3:6] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	8,  // 0: metalstack.infra.v2.UpdateBMCInfoRequest.bmc_reports:type_name -> metalstack.api.v2.MachineBMCReport
+	9,  // 1: metalstack.infra.v2.WaitForBMCCommandResponse.bmc_command:type_name -> metalstack.api.v2.MachineBMCCommand
+	10, // 2: metalstack.infra.v2.WaitForBMCCommandResponse.machine_bmc:type_name -> metalstack.api.v2.MachineBMC
+	11, // 3: metalstack.infra.v2.GetMachineBMCResponse.bmc_details:type_name -> metalstack.api.v2.MachineBMCDetails
+	0,  // 4: metalstack.infra.v2.BMCService.UpdateBMCInfo:input_type -> metalstack.infra.v2.UpdateBMCInfoRequest
+	2,  // 5: metalstack.infra.v2.BMCService.WaitForBMCCommand:input_type -> metalstack.infra.v2.WaitForBMCCommandRequest
+	4,  // 6: metalstack.infra.v2.BMCService.BMCCommandDone:input_type -> metalstack.infra.v2.BMCCommandDoneRequest
+	6,  // 7: metalstack.infra.v2.BMCService.GetMachineBMC:input_type -> metalstack.infra.v2.GetMachineBMCRequest
+	1,  // 8: metalstack.infra.v2.BMCService.UpdateBMCInfo:output_type -> metalstack.infra.v2.UpdateBMCInfoResponse
+	3,  // 9: metalstack.infra.v2.BMCService.WaitForBMCCommand:output_type -> metalstack.infra.v2.WaitForBMCCommandResponse
+	5,  // 10: metalstack.infra.v2.BMCService.BMCCommandDone:output_type -> metalstack.infra.v2.BMCCommandDoneResponse
+	7,  // 11: metalstack.infra.v2.BMCService.GetMachineBMC:output_type -> metalstack.infra.v2.GetMachineBMCResponse
+	8,  // [8:12] is the sub-list for method output_type
+	4,  // [4:8] is the sub-list for method input_type
+	4,  // [4:4] is the sub-list for extension type_name
+	4,  // [4:4] is the sub-list for extension extendee
+	0,  // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_metalstack_infra_v2_bmc_proto_init() }
@@ -434,7 +538,7 @@ func file_metalstack_infra_v2_bmc_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_metalstack_infra_v2_bmc_proto_rawDesc), len(file_metalstack_infra_v2_bmc_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

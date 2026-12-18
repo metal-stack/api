@@ -247,6 +247,13 @@ func servicePermissions(root string) (*permissions.ServicePermissions, error) {
 	return sp, nil
 }
 
+// clientExcludedServices are not served by metal-apiserver and are therefore not part of the generated clients,
+// which all use the metal-apiserver base url.
+var clientExcludedServices = map[string]struct{}{
+	// served by metal-console
+	"metalstack.infra.v2.ConsoleService": {},
+}
+
 func svcs(root string) (map[string]api, error) {
 	var (
 		result = map[string]api{}
@@ -286,6 +293,9 @@ func svcs(root string) (map[string]api, error) {
 			}
 		}
 		for _, serviceDesc := range fd.GetService() {
+			if _, excluded := clientExcludedServices[fmt.Sprintf("%s.%s", *fd.Package, *serviceDesc.Name)]; excluded {
+				continue
+			}
 			a.Services = append(a.Services, struct {
 				Name     string
 				FileName string
