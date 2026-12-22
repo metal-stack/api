@@ -165,6 +165,11 @@ message Raid {
   }];
   // Spares number of spares for the raid array.
   int32 spares = 5;
+  // Name the human readable name of the array, can be used like a tag or label.
+  optional string name = 6 [
+    (buf.validate.field).string.max_len = 32,
+    (buf.validate.field).string.(metalstack.api.v2.trimmed) = true
+  ];
 }
 
 // DiskPartition.
@@ -221,6 +226,16 @@ message LogicalVolume {
   uint64 size = 3;
   // LVMType the type of this logical volume can be either linear|striped|raid1.
   LVMType lvm_type = 4 [(buf.validate.field).enum.defined_only = true];
+  // Tags list of tags to add to the logical volume.
+  repeated string tags = 5 [
+    (buf.validate.field).repeated = {
+      max_items: 128
+      items: {
+        string: {[metalstack.api.v2.is_name]: true}
+      }
+    },
+    (buf.validate.field).repeated.(metalstack.api.v2.all_trimmed) = true
+  ];
 }
 
 // LVMType.

@@ -152,18 +152,20 @@ class Disk(_message.Message):
     def __init__(self, device: _Optional[str] = ..., partitions: _Optional[_Iterable[_Union[DiskPartition, _Mapping]]] = ...) -> None: ...
 
 class Raid(_message.Message):
-    __slots__ = ("array_name", "devices", "level", "create_options", "spares")
+    __slots__ = ("array_name", "devices", "level", "create_options", "spares", "name")
     ARRAY_NAME_FIELD_NUMBER: _ClassVar[int]
     DEVICES_FIELD_NUMBER: _ClassVar[int]
     LEVEL_FIELD_NUMBER: _ClassVar[int]
     CREATE_OPTIONS_FIELD_NUMBER: _ClassVar[int]
     SPARES_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
     array_name: str
     devices: _containers.RepeatedScalarFieldContainer[str]
     level: RaidLevel
     create_options: _containers.RepeatedScalarFieldContainer[str]
     spares: int
-    def __init__(self, array_name: _Optional[str] = ..., devices: _Optional[_Iterable[str]] = ..., level: _Optional[_Union[RaidLevel, str]] = ..., create_options: _Optional[_Iterable[str]] = ..., spares: _Optional[int] = ...) -> None: ...
+    name: str
+    def __init__(self, array_name: _Optional[str] = ..., devices: _Optional[_Iterable[str]] = ..., level: _Optional[_Union[RaidLevel, str]] = ..., create_options: _Optional[_Iterable[str]] = ..., spares: _Optional[int] = ..., name: _Optional[str] = ...) -> None: ...
 
 class DiskPartition(_message.Message):
     __slots__ = ("number", "label", "size", "gpt_type")
@@ -188,13 +190,15 @@ class VolumeGroup(_message.Message):
     def __init__(self, name: _Optional[str] = ..., devices: _Optional[_Iterable[str]] = ..., tags: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class LogicalVolume(_message.Message):
-    __slots__ = ("name", "volume_group", "size", "lvm_type")
+    __slots__ = ("name", "volume_group", "size", "lvm_type", "tags")
     NAME_FIELD_NUMBER: _ClassVar[int]
     VOLUME_GROUP_FIELD_NUMBER: _ClassVar[int]
     SIZE_FIELD_NUMBER: _ClassVar[int]
     LVM_TYPE_FIELD_NUMBER: _ClassVar[int]
+    TAGS_FIELD_NUMBER: _ClassVar[int]
     name: str
     volume_group: str
     size: int
     lvm_type: LVMType
-    def __init__(self, name: _Optional[str] = ..., volume_group: _Optional[str] = ..., size: _Optional[int] = ..., lvm_type: _Optional[_Union[LVMType, str]] = ...) -> None: ...
+    tags: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, name: _Optional[str] = ..., volume_group: _Optional[str] = ..., size: _Optional[int] = ..., lvm_type: _Optional[_Union[LVMType, str]] = ..., tags: _Optional[_Iterable[str]] = ...) -> None: ...

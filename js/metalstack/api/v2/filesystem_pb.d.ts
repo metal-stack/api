@@ -300,6 +300,12 @@ export type Raid = Message<"metalstack.api.v2.Raid"> & {
      * @generated from field: int32 spares = 5;
      */
     spares: number;
+    /**
+     * Name the human readable name of the array, can be used like a tag or label.
+     *
+     * @generated from field: optional string name = 6;
+     */
+    name?: string | undefined;
 };
 /**
  * Describes the message metalstack.api.v2.Raid.
@@ -402,6 +408,12 @@ export type LogicalVolume = Message<"metalstack.api.v2.LogicalVolume"> & {
      * @generated from field: metalstack.api.v2.LVMType lvm_type = 4;
      */
     lvmType: LVMType;
+    /**
+     * Tags list of tags to add to the logical volume.
+     *
+     * @generated from field: repeated string tags = 5;
+     */
+    tags: string[];
 };
 /**
  * Describes the message metalstack.api.v2.LogicalVolume.
