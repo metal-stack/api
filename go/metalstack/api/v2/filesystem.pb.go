@@ -809,7 +809,9 @@ type Raid struct {
 	// CreateOptions the options to use to create the raid array.
 	CreateOptions []string `protobuf:"bytes,4,rep,name=create_options,json=createOptions,proto3" json:"create_options,omitempty"`
 	// Spares number of spares for the raid array.
-	Spares        int32 `protobuf:"varint,5,opt,name=spares,proto3" json:"spares,omitempty"`
+	Spares int32 `protobuf:"varint,5,opt,name=spares,proto3" json:"spares,omitempty"`
+	// Name the human readable name of the array, can be used like a tag or label.
+	Name          *string `protobuf:"bytes,6,opt,name=name,proto3,oneof" json:"name,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -877,6 +879,13 @@ func (x *Raid) GetSpares() int32 {
 		return x.Spares
 	}
 	return 0
+}
+
+func (x *Raid) GetName() string {
+	if x != nil && x.Name != nil {
+		return *x.Name
+	}
+	return ""
 }
 
 // DiskPartition.
@@ -1026,7 +1035,9 @@ type LogicalVolume struct {
 	// Size size in mebibytes (MiB) of this volume.
 	Size uint64 `protobuf:"varint,3,opt,name=size,proto3" json:"size,omitempty"`
 	// LVMType the type of this logical volume can be either linear|striped|raid1.
-	LvmType       LVMType `protobuf:"varint,4,opt,name=lvm_type,json=lvmType,proto3,enum=metalstack.api.v2.LVMType" json:"lvm_type,omitempty"`
+	LvmType LVMType `protobuf:"varint,4,opt,name=lvm_type,json=lvmType,proto3,enum=metalstack.api.v2.LVMType" json:"lvm_type,omitempty"`
+	// Tags list of tags to add to the logical volume.
+	Tags          []string `protobuf:"bytes,5,rep,name=tags,proto3" json:"tags,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1089,6 +1100,13 @@ func (x *LogicalVolume) GetLvmType() LVMType {
 	return LVMType_LVM_TYPE_UNSPECIFIED
 }
 
+func (x *LogicalVolume) GetTags() []string {
+	if x != nil {
+		return x.Tags
+	}
+	return nil
+}
+
 var File_metalstack_api_v2_filesystem_proto protoreflect.FileDescriptor
 
 const file_metalstack_api_v2_filesystem_proto_rawDesc = "" +
@@ -1142,14 +1160,17 @@ const file_metalstack_api_v2_filesystem_proto_rawDesc = "" +
 	"\x06device\x18\x01 \x01(\tB\x11\xbaH\x0er\f\xc0\xb3\xae\xb1\x02\x01\U00033bb1\x02\x01R\x06device\x12@\n" +
 	"\n" +
 	"partitions\x18\x02 \x03(\v2 .metalstack.api.v2.DiskPartitionR\n" +
-	"partitions\"\x83\x02\n" +
+	"partitions\"\xb4\x02\n" +
 	"\x04Raid\x120\n" +
 	"\n" +
 	"array_name\x18\x01 \x01(\tB\x11\xbaH\x0er\f\xc0\xb3\xae\xb1\x02\x01\U00033bb1\x02\x01R\tarrayName\x123\n" +
 	"\adevices\x18\x02 \x03(\tB\x19\xbaH\x16\x92\x01\x13Ф\xb3\xb1\x02\x01\x10\x80\x01\"\br\x06\xc0\xb3\xae\xb1\x02\x01R\adevices\x12?\n" +
 	"\x05level\x18\x03 \x01(\x0e2\x1c.metalstack.api.v2.RaidLevelB\v\xbaH\b\xc8\x01\x01\x82\x01\x02\x10\x01R\x05level\x12;\n" +
 	"\x0ecreate_options\x18\x04 \x03(\tB\x14\xbaH\x11\x92\x01\x0e\x10 \x18\x01\"\br\x06\x80\xb4\xae\xb1\x02\x01R\rcreateOptions\x12\x16\n" +
-	"\x06spares\x18\x05 \x01(\x05R\x06spares\"\xc9\x01\n" +
+	"\x06spares\x18\x05 \x01(\x05R\x06spares\x12&\n" +
+	"\x04name\x18\x06 \x01(\tB\r\xbaH\n" +
+	"r\b\U00033bb1\x02\x01\x18 H\x00R\x04name\x88\x01\x01B\a\n" +
+	"\x05_name\"\xc9\x01\n" +
 	"\rDiskPartition\x12\x16\n" +
 	"\x06number\x18\x01 \x01(\rR\x06number\x12,\n" +
 	"\x05label\x18\x02 \x01(\tB\x11\xbaH\x0er\f\xc0\xb3\xae\xb1\x02\x01\U00033bb1\x02\x01H\x00R\x05label\x88\x01\x01\x12\x12\n" +
@@ -1160,12 +1181,13 @@ const file_metalstack_api_v2_filesystem_proto_rawDesc = "" +
 	"\vVolumeGroup\x12\x1f\n" +
 	"\x04name\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x04name\x123\n" +
 	"\adevices\x18\x02 \x03(\tB\x19\xbaH\x16\x92\x01\x13Ф\xb3\xb1\x02\x01\x10\x80\x01\"\br\x06\xc0\xb3\xae\xb1\x02\x01R\adevices\x12-\n" +
-	"\x04tags\x18\x03 \x03(\tB\x19\xbaH\x16\x92\x01\x13Ф\xb3\xb1\x02\x01\x10\x80\x01\"\br\x06\xc0\xb3\xae\xb1\x02\x01R\x04tags\"\xb5\x01\n" +
+	"\x04tags\x18\x03 \x03(\tB\x19\xbaH\x16\x92\x01\x13Ф\xb3\xb1\x02\x01\x10\x80\x01\"\br\x06\xc0\xb3\xae\xb1\x02\x01R\x04tags\"\xe4\x01\n" +
 	"\rLogicalVolume\x12\x1f\n" +
 	"\x04name\x18\x01 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\x04name\x12.\n" +
 	"\fvolume_group\x18\x02 \x01(\tB\v\xbaH\br\x06\xc0\xb3\xae\xb1\x02\x01R\vvolumeGroup\x12\x12\n" +
 	"\x04size\x18\x03 \x01(\x04R\x04size\x12?\n" +
-	"\blvm_type\x18\x04 \x01(\x0e2\x1a.metalstack.api.v2.LVMTypeB\b\xbaH\x05\x82\x01\x02\x10\x01R\alvmType*\x86\x01\n" +
+	"\blvm_type\x18\x04 \x01(\x0e2\x1a.metalstack.api.v2.LVMTypeB\b\xbaH\x05\x82\x01\x02\x10\x01R\alvmType\x12-\n" +
+	"\x04tags\x18\x05 \x03(\tB\x19\xbaH\x16\x92\x01\x13Ф\xb3\xb1\x02\x01\x10\x80\x01\"\br\x06\xc0\xb3\xae\xb1\x02\x01R\x04tags*\x86\x01\n" +
 	"\aLVMType\x12\x18\n" +
 	"\x14LVM_TYPE_UNSPECIFIED\x10\x00\x12\x1f\n" +
 	"\x0fLVM_TYPE_LINEAR\x10\x01\x1a\n" +
@@ -1266,6 +1288,7 @@ func file_metalstack_api_v2_filesystem_proto_init() {
 	file_metalstack_api_v2_filesystem_proto_msgTypes[1].OneofWrappers = []any{}
 	file_metalstack_api_v2_filesystem_proto_msgTypes[4].OneofWrappers = []any{}
 	file_metalstack_api_v2_filesystem_proto_msgTypes[6].OneofWrappers = []any{}
+	file_metalstack_api_v2_filesystem_proto_msgTypes[8].OneofWrappers = []any{}
 	file_metalstack_api_v2_filesystem_proto_msgTypes[9].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{

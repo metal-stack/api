@@ -6808,6 +6808,13 @@ This would match all debian images which are greater or equal 12:
                   <td><p>LVMType the type of this logical volume can be either linear|striped|raid1. </p></td>
                 </tr>
               
+                <tr>
+                  <td>tags</td>
+                  <td><a href="#string">string</a></td>
+                  <td>repeated</td>
+                  <td><p>Tags list of tags to add to the logical volume. </p></td>
+                </tr>
+              
             </tbody>
           </table>
 
@@ -6858,6 +6865,13 @@ This would match all debian images which are greater or equal 12:
                   <td><a href="#int32">int32</a></td>
                   <td></td>
                   <td><p>Spares number of spares for the raid array. </p></td>
+                </tr>
+              
+                <tr>
+                  <td>name</td>
+                  <td><a href="#string">string</a></td>
+                  <td>optional</td>
+                  <td><p>Name the human readable name of the array, can be used like a tag or label. </p></td>
                 </tr>
               
             </tbody>
